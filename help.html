@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Guide · diagram-inator</title>
     <link rel="icon" href="icon-192.png" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-wp2dnXPeUJNrPkhEgmmphfZG+PSEo/7Q5nrNLLwFg/U='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-+bGEOICWQAYSDMhqFILakL8chK+vfbBpmO1nUY89wkU='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <style>
       body {
         margin: 0;
@@ -94,7 +94,9 @@
         border-radius: 8px;
         background: #5034bf;
         color: white;
-        font: 600 15px/1.5 system-ui, sans-serif;
+        font:
+          600 15px/1.5 system-ui,
+          sans-serif;
         cursor: pointer;
       }
       #checkUpdate:disabled {
@@ -186,7 +188,8 @@
           Enable the vault to save your diagram on this device. Without it, new
           edits disappear when you close or reload the tab unless you export
           them or sync to GitHub.
-          <a href="#security">Review the strongest settings</a>.
+          <a href="#device">Keep your project inside the PWA</a> or
+          <a href="#security">review the strongest settings</a>.
         </p>
         <p>
           Seeing an older guide or “Saved locally” in the editor?
@@ -195,6 +198,7 @@
       </div>
       <nav>
         <a href="#start">Setup</a><a href="#security">Security controls</a
+        ><a href="#device">Device storage</a
         ><a href="#vault">Vault &amp; recovery</a><a href="#edit">First edits</a
         ><a href="#model">Model</a><a href="#sync">GitHub</a
         ><a href="#files">Files</a><a href="#limits">Limits</a>
@@ -246,15 +250,15 @@
             Check for updates here and wait for the download to finish.
           </li>
           <li>
-            Close every editor and Help tab, including this page, and quit
-            any installed app windows. Reopen the editor online. A refresh
-            alone can leave an older offline version active.
+            Close every editor and Help tab, including this page, and quit any
+            installed app windows. Reopen the editor online. A refresh alone can
+            leave an older offline version active.
           </li>
           <li>
             Look for <b>Temporary session</b>, <b>Older unencrypted copy</b>
             or a vault unlock prompt. If you see an older copy,
-            <a href="#vault">enable the vault and verify your backup</a>.
-            New edits remain temporary until you do.
+            <a href="#vault">enable the vault and verify your backup</a>. New
+            edits remain temporary until you do.
           </li>
         </ol>
         <p>
@@ -455,6 +459,51 @@ relationships:
           still be opened with the old secret.
         </p>
       </section>
+      <section id="device">
+        <h2>Device storage inside the PWA</h2>
+        <p>
+          Choose this option to edit offline without a cloud account, device
+          folder or exported diagram. The encrypted vault holds one working
+          project in IndexedDB. Leave GitHub disconnected. The offline cache
+          holds the editor and Help.
+        </p>
+        <ol class="steps">
+          <li>
+            Open the installed app on the device where you plan to work. In
+            <b>Settings → Device storage</b>, choose
+            <b>Request persistent storage</b>. You can also request it during
+            vault setup. Your browser may decide without a prompt.
+          </li>
+          <li>
+            Check the status. <b>Persistent storage granted</b> helps protect
+            site data from eviction when space runs low. With standard storage,
+            a denied request or an unavailable check, allow for automatic
+            cleanup. Reopen Settings to check again. The permission applies to
+            this browser’s storage for the site, including other projects on the
+            same GitHub Pages hostname. Browser profiles and installed apps can
+            have separate storage.
+          </li>
+          <li>
+            <a href="#vault">Enable the vault</a>. If you want no diagram files
+            outside the PWA, select <b>Keep the only copy in this PWA</b>
+            and verify your recovery key. If you already have a vault, opening
+            Settings and requesting persistence is enough. The app leaves
+            existing encrypted saves in place.
+          </li>
+          <li>
+            Wait for <b>Offline ready</b> and a completed encrypted save. Reopen
+            offline and confirm your project is available after unlock.
+            Temporary sessions still lose edits on close, even with persistence.
+          </li>
+        </ol>
+        <p>
+          <b>Persistence cannot restore a lost vault.</b> Clearing site data,
+          removing the app or profile, device failure and browser policies can
+          still delete the only copy. A recovery key unlocks a surviving vault.
+          It cannot recreate missing data. If a loss would be unacceptable, keep
+          a separate encrypted backup. Keep the recovery key separate.
+        </p>
+      </section>
       <section id="vault">
         <h2>Enable the vault or migrate an older save</h2>
         <p>
@@ -473,15 +522,18 @@ relationships:
             recovered.
           </li>
           <li>
-            Download the encrypted <code>.vault</code> file, check it was saved
-            and paste the recovery key to verify it. Confirm replacement of the
-            browser copy. The app writes the encrypted record and removes its
-            older IndexedDB project in the same transaction. Cancelling leaves
-            the older record intact. Old downloads, Git history, other tabs and
-            system backups may still hold plaintext.
+            Download and check the encrypted <code>.vault</code> backup, or
+            choose <a href="#device">Keep the only copy in this PWA</a> and
+            accept the risk of losing site data. Paste your recovery key to
+            verify it. Confirm replacement of the browser copy. The app writes
+            the encrypted record and removes its older IndexedDB project in the
+            same transaction. Cancelling leaves the older record intact. Old
+            downloads, Git history, other tabs and system backups may still hold
+            plaintext.
           </li>
           <li>
-            Verify the backup in a separate trusted browser profile using
+            If you downloaded a backup, verify it in a separate trusted browser
+            profile using
             <b>Settings → Restore backup</b>. Enter your passphrase or check
             <b>Use recovery key</b> and enter the saved key. Compare the model
             before replacing the local project. Reopen with the same secret.
@@ -495,11 +547,12 @@ relationships:
           </li>
         </ol>
         <p>
-          Export new encrypted backups regularly, especially before starting
-          another project. The project menu replaces the current working copy.
-          Plaintext exports, clipboard copies and screenshots leave the vault.
-          If device storage fails, keep the tab open and download a recovery
-          copy. Treat browser storage as replaceable.
+          If you keep only a PWA copy, starting another project can replace it.
+          Export an encrypted backup first if you need to keep it. The project
+          menu replaces the current working copy. Plaintext exports, clipboard
+          copies and screenshots leave the vault. If device storage fails, keep
+          the tab open and download a recovery copy. Treat browser storage as
+          replaceable.
         </p>
         <p>
           Under <b>Wasm engine</b>, run a self-test. A worker checks graph rows
