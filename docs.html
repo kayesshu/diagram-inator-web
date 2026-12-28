@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guide · diagram-inator</title>
+    <link rel="icon" href="icon-192.png" />
+    <style>
+      body {
+        margin: 0;
+        color: #24253b;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        background: #f8f9fc;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #e1e3ea;
+      }
+      header div,
+      main {
+        max-width: 780px;
+        padding: 18px 6%;
+        margin: auto;
+      }
+      header div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+      }
+      header a {
+        margin-left: auto;
+      }
+      img {
+        width: 36px;
+      }
+      a {
+        color: #5741d1;
+      }
+      h1 {
+        font-size: clamp(28px, 6vw, 43px);
+        line-height: 1.13;
+        margin-bottom: 12px;
+        letter-spacing: -0.04em;
+      }
+      section {
+        margin: 32px 0;
+        padding-top: 8px;
+        border-top: 1px solid #dddfe6;
+      }
+      code {
+        font-size: 0.92em;
+        color: #583cb3;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        padding: 18px;
+        background: #232138;
+        border-radius: 12px;
+        overflow: auto;
+      }
+      pre code {
+        color: #e4dcff;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-size: 14px;
+      }
+      li {
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="icon-192.png" alt="" />diagram-inator<a
+          href="diagram-inator.html"
+          target="_self"
+          >Editor</a
+        >
+      </div>
+    </header>
+    <main>
+      <h1>Design a system in draw.io</h1>
+      <p>
+        Keep the diagram and its YAML together. This guide ships with the editor
+        and works offline once the app is cached. When opened from Docs, close
+        this tab to return to your work.
+      </p>
+      <nav>
+        <a href="#start">Setup</a><a href="#edit">First edits</a
+        ><a href="#model">Model</a><a href="#sync">GitHub</a
+        ><a href="#files">Files</a><a href="#limits">Limits</a>
+      </nav>
+      <section id="start">
+        <h2>Start and install</h2>
+        <p>
+          Extract the entire portable ZIP. From the directory containing
+          <code>index.html</code>, run the following command and open
+          <a href="http://localhost:8080/">localhost:8080</a> on that computer.
+        </p>
+        <pre><code>python -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>
+          For a phone or tablet, serve the same directory from a trusted HTTPS
+          site. Open it in Safari and use Share → Add to Home Screen, or choose
+          Install app in Chrome. Wait for <b>Offline ready</b> before
+          disconnecting. First load needs the server. Direct file URLs and
+          insecure LAN addresses do not provide the required browser features.
+          Use a dedicated origin, especially with private diagrams.
+        </p>
+        <p>
+          On GitHub Pages the editor is public. Edits stay in this browser
+          until you export or connect GitHub. All project sites under the
+          same hostname share browser storage. Only use this site for private
+          work if you trust every site on that hostname. Keep the diagram
+          repository private and separate from the published app. Never add a
+          token, backup or diagram to the site repository.
+        </p>
+        <p>
+          The editor and WebAssembly module are local assets. GitHub needs
+          connectivity. If the editor fails to start, check that your server
+          returns the actual files for <code>engine.wasm</code> and
+          <code>drawio/index.html</code>. After updating the app, close all its
+          tabs and reopen it.
+        </p>
+      </section>
+      <section id="edit">
+        <h2>Try a round trip</h2>
+        <ol>
+          <li>
+            Open the Checkout System example. Double-click <b>Web App</b>,
+            rename it and finish editing. Its YAML name changes while its ID
+            stays the same.
+          </li>
+          <li>
+            Move the shape or change its fill. Open the file selector above the
+            code to compare the YAML, layout, Mermaid and draw.io XML.
+          </li>
+          <li>
+            Edit a component name in <b>architecture.yaml</b>. The diagram
+            updates after a valid edit. On a phone use the code button and close
+            the panel to return to the canvas.
+          </li>
+          <li>
+            Drag a simple shape from General. Type a label. Drag an arrow
+            between shapes and label the connector. Set the type and technology
+            in YAML or via Edit Data. Leave <code>archId</code> unchanged.
+          </li>
+        </ol>
+        <p>
+          Use the project name menu to import, rename or start over. Use the
+          top-level Export menu for a portable backup. Draw.io's own native undo
+          works between model reloads. Changing YAML reloads the graph and can
+          reset its zoom and undo stack.
+        </p>
+      </section>
+      <section id="model">
+        <h2>What belongs in YAML?</h2>
+        <p>
+          Use a unique, stable component ID beginning with a letter, then
+          letters, numbers, underscores or hyphens. The available types are
+          <code>client</code>, <code>gateway</code>, <code>service</code>,
+          <code>queue</code>, <code>database</code>, <code>cache</code> and
+          <code>external</code>.
+        </p>
+        <pre><code>name: Store
+components:
+  - id: api
+    name: Orders API
+    type: service
+    technology: Go
+  - id: db
+    name: Orders DB
+    type: database
+    technology: PostgreSQL
+relationships:
+  - from: api
+    to: db
+    protocol: SQL</code></pre>
+        <p>
+          The model describes meaning. Layout records positions. Native XML
+          carries visual details. WebAssembly checks the graph and compiles
+          Mermaid in your browser. The last valid version stays saved during
+          validation errors. Repair the input, use native Undo, or restore the
+          valid version. Only valid changes enter automatic sync.
+        </p>
+      </section>
+      <section id="sync">
+        <h2>Automatic GitHub commits</h2>
+        <p>
+          Back up your current project first. Use a trusted HTTPS site or
+          localhost in a top-level tab. Choose Connect GitHub, enter a private
+          <code>owner/repo</code>, an existing writable branch and a
+          fine-grained token limited to that repository with Contents read and
+          write. The token stays in memory until you disconnect or reload. Use
+          only a trusted build. Sync checks repository identity, privacy and
+          write access again before uploading. Confirm that all readers are
+          authorized for the full diagram, including hidden metadata.
+        </p>
+        <p>
+          Check the branch before enabling sync. An existing architecture folder
+          is loaded and replaces the local project. If absent, the current
+          project initializes it. After edits pause for about two seconds, the
+          app commits the YAML, layout, XML and generated Mermaid together.
+          Select the GitHub button to check sync or disconnect.
+        </p>
+        <p>
+          If someone else pushes or you lose connectivity, sync pauses. Export
+          your work, disconnect and compare it with the branch before
+          reconnecting. There is no automatic conflict resolution or background
+          pull.
+        </p>
+      </section>
+      <section id="security">
+        <h2>Protect your diagrams</h2>
+        <p>
+          Use a dedicated browser profile on an encrypted device. The app stores
+          the current model in IndexedDB without application-level encryption.
+          Treat XML, .arch, YAML and exported copies as sensitive. Use only
+          trusted files. Avoid storing secrets in diagrams.
+        </p>
+        <p>
+          Use a short-lived token scoped to one private project repository. Keep
+          diagram data separate from application releases. If access changes,
+          disconnect sync and review the repository. For suspected disclosure,
+          revoke the token and restrict access before investigating.
+        </p>
+        <p>
+          If the cache or an update is unavailable, back up your project before
+          troubleshooting. Check that the host serves one intact release over
+          HTTPS. Site data includes saved diagrams, so clearing it without a
+          backup can lose your work.
+        </p>
+      </section>
+      <section id="files">
+        <h2>Backups and files</h2>
+        <p>
+          IndexedDB saves one valid project per browser origin. Clearing site
+          data, private browsing and storage eviction can lose it. Use one tab
+          at a time. Export <code>.arch</code> regularly. It is a ZIP containing
+          the model, layout, Mermaid, native XML and a manifest. Import the
+          bundle to recover your project, or open a single .drawio or YAML file.
+          YAML alone creates a fresh layout. Use trusted files.
+        </p>
+      </section>
+      <section id="limits">
+        <h2>What the converter supports</h2>
+        <p>
+          Use one page, flat shapes on the default layer and one directed
+          connector per pair with both ends attached. Groups, containers, free
+          arrows, self-links and multiple pages are outside this version's
+          model. Use up to 300 components, 1,000 relationships and 120
+          characters per label. GitHub sync supports XML up to 2 MB. Remote
+          images and online-only libraries are unavailable. Keep original files
+          when importing complex diagrams.
+        </p>
+        <p>
+          Supported shapes keep their native styles, sizes and connector
+          waypoints. Changing a label may replace its rich-text formatting.
+          Structural changes in draw.io can reformat YAML and remove comments.
+          Changing an ID is treated as removing and adding a component.
+        </p>
+        <p>
+          Includes the open-source draw.io editor v33.0.9.
+          <a href="drawio/LICENSE" download>Apache license</a> ·
+          <a href="drawio/README.md" download>Upstream terms</a> ·
+          <a href="drawio/img/LICENSE" download>Asset restrictions</a>. Other
+          software notices are included in the editor HTML.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
