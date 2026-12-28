@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d5qOYECrFQCrQD6h+7GuY7EWyhFOkYP0N+xK3fCJYjk=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AA9A0A5qHQ3og8d8yvnYPIg+nNMmQiCE+kiUXnSriZw=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -683,6 +683,45 @@ dialog pre {
     max-width: calc(100vw - 250px);
   }
 }
+#storageNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  flex-shrink: 0;
+  background: #f6f4ff;
+  border-bottom: 1px solid #e6e1ff;
+  color: #413476;
+  padding: 6px 12px;
+}
+#storageNotice.warning {
+  background: #fffaed;
+  color: #764a0a;
+  border-color: #f6ddad;
+}
+#protect {
+  background: white;
+  border: 1px solid #d5c9ff;
+  color: #4f34b4;
+  font-weight: 600;
+  height: 30px;
+  font-size: 12px;
+  padding: 0 12px;
+}
+#protect:hover {
+  background: #ebe7ff;
+}
+@media (max-width: 600px) {
+  #storageNotice {
+    font-size: 12px;
+    gap: 8px;
+  }
+  #protect {
+    height: 36px;
+  }
+}
 
     </style>
   </head>
@@ -727,6 +766,10 @@ dialog pre {
         <b data-i="download"></b>Export<b data-i="down"></b>
       </button>
     </header>
+    <div id="storageNotice" role="status" hidden>
+      <span id="storageMessage"></span>
+      <button id="protect" type="button">Enable vault</button>
+    </div>
     <main>
       <section id="canvas">
         <div id="loading">
@@ -780,7 +823,7 @@ dialog pre {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-whGpFp7HXwNAIOS6hNA4j5q+4KpWDid27UVYzDvQOuU=";
+      s.integrity="sha256-l3s5SGYlmXxJFC6Va4zjFplob3kQTfuNRMVTiAVizpg=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";

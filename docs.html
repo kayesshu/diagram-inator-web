@@ -73,6 +73,75 @@
       li {
         margin: 6px 0;
       }
+      .notice {
+        border: 1px solid #dcd7f8;
+        border-radius: 14px;
+        padding: 17px 20px;
+        background: #f3f1ff;
+        margin: 20px 0;
+      }
+      .notice p {
+        margin: 4px 0 0;
+        font-size: 15px;
+      }
+      .notice b:first-child {
+        color: #412a9a;
+      }
+      #security h2 {
+        line-height: 1.26;
+        letter-spacing: -0.03em;
+      }
+      #security h3 {
+        margin: 26px 0 8px;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .facts {
+        margin: 14px 0;
+        border: 1px solid #dddfe6;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .facts div {
+        display: grid;
+        grid-template-columns: 155px 1fr;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .facts div + div {
+        border-top: 1px solid #dddfe6;
+      }
+      .facts dt {
+        font-weight: 650;
+        color: #443098;
+      }
+      .facts dd {
+        margin: 0;
+      }
+      .facts,
+      .steps {
+        font-size: 15px;
+      }
+      .steps {
+        padding-left: 22px;
+      }
+      .steps li {
+        padding-left: 4px;
+        margin: 12px 0;
+      }
+      .steps li::marker {
+        font-weight: bold;
+        color: #5741d1;
+      }
+      @media (max-width: 600px) {
+        .facts div {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .notice {
+          padding: 14px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -92,11 +161,20 @@
         and works offline once the app is cached. When opened from Docs, close
         this tab to return to your work.
       </p>
+      <div class="notice">
+        <b>Encrypted local saves</b>
+        <p>
+          Enable the vault to save your diagram on this device. Without it, new
+          edits disappear when you close or reload the tab unless you export
+          them or sync to GitHub.
+          <a href="#security">Review the strongest settings</a>.
+        </p>
+      </div>
       <nav>
-        <a href="#start">Setup</a><a href="#vault">Security &amp; recovery</a
-        ><a href="#edit">First edits</a><a href="#model">Model</a
-        ><a href="#sync">GitHub</a><a href="#files">Files</a
-        ><a href="#limits">Limits</a>
+        <a href="#start">Setup</a><a href="#security">Security controls</a
+        ><a href="#vault">Vault &amp; recovery</a><a href="#edit">First edits</a
+        ><a href="#model">Model</a><a href="#sync">GitHub</a
+        ><a href="#files">Files</a><a href="#limits">Limits</a>
       </nav>
       <section id="start">
         <h2>Start and install</h2>
@@ -126,8 +204,12 @@
           The editor and WebAssembly module are local assets. GitHub needs
           connectivity. If the editor fails to start, check that your server
           returns the actual files for <code>engine.wasm</code> and
-          <code>drawio/index.html</code>. After updating the app, close all its
-          tabs and reopen it.
+          <code>drawio/index.html</code>. If the guide still says the app saves
+          a readable model by default, protect or export your current work
+          first. While online, open the editor, wait for the offline cache
+          update, close every editor and Docs tab and installed app window, then
+          reopen. Look for the Temporary session banner or an unlock prompt.
+          Keep your site data.
         </p>
       </section>
       <section id="edit">
@@ -186,31 +268,167 @@ relationships:
         <p>
           The model describes meaning. Layout records positions. Native XML
           carries visual details. WebAssembly checks the graph and compiles
-          Mermaid in your browser. The last valid version stays saved during
-          validation errors. Repair the input, use native Undo, or restore the
-          valid version. Only valid changes enter automatic sync.
+          Mermaid in your browser. During validation errors the editor keeps the
+          last valid model available. Repair the input, use native Undo, or
+          restore the valid version. Only valid changes enter automatic sync.
+        </p>
+      </section>
+      <section id="security">
+        <h2>Security controls and strongest settings</h2>
+        <p>
+          <b>Local autosave requires encryption.</b> This version only writes
+          encrypted project records to IndexedDB. Check the storage label in
+          Settings before entering private work.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Temporary session</dt>
+            <dd>
+              Your edits stay in the open tab. The app does not save the working
+              model to IndexedDB or localStorage. Closing, reloading or mobile
+              tab eviction can lose unsaved work.
+            </dd>
+          </div>
+          <div>
+            <dt>Older unencrypted copy</dt>
+            <dd>
+              A previous release saved a readable project. The app can open it
+              but leaves the old copy unchanged until you confirm replacement.
+              <a href="#vault">Migrate the project</a> before starting another.
+            </dd>
+          </div>
+          <div>
+            <dt>Vault enabled</dt>
+            <dd>
+              The browser stores an encrypted snapshot of YAML, native XML,
+              layout, Mermaid and any saved draft. It also stores wrapped keys,
+              encryption parameters and sync metadata. Lock timers and display
+              settings are ordinary preferences.
+            </dd>
+          </div>
+        </dl>
+        <h3>For the strongest protection</h3>
+        <ol class="steps">
+          <li>
+            <b>Choose a trusted installation.</b> Use a reviewed release on a
+            dedicated HTTPS origin or a dedicated localhost port in a separate,
+            updated browser profile. Use device encryption and a screen lock.
+            Avoid unnecessary browser extensions. All project sites under one
+            GitHub Pages hostname share browser storage.
+          </li>
+          <li>
+            <b>Enable the vault first.</b> Use a unique passphrase generated by
+            a password manager. Store the recovery key separately from encrypted
+            backups. Verify a restore in a different trusted profile.
+          </li>
+          <li>
+            <b>Minimize unlocked time.</b> Set <b>Idle timeout → 1 min</b> and
+            <b>When hidden → Immediately</b> in Settings. Save settings. Use the
+            lock icon before leaving. Browser suspension can delay timers.
+          </li>
+          <li>
+            <b>Limit sharing.</b> Leave GitHub disconnected for device-only
+            work. For online history, enable the vault before connecting a
+            dedicated private repository. Use MFA and a short-lived,
+            single-repository token with Contents read/write. Check that the
+            diagram is committed as <code>diagram-inator.vault</code>. Readable
+            GitHub sync and plaintext exports expose the underlying files.
+          </li>
+          <li>
+            <b>Check recovery and privacy.</b> Wait for Offline ready. Lock and
+            reopen the editor offline. Confirm that you must unlock before
+            seeing the diagram. Keep a second encrypted backup and never clear
+            browser storage as an update step.
+          </li>
+        </ol>
+        <h3>How the app protects a project</h3>
+        <dl class="facts">
+          <div>
+            <dt>Encryption</dt>
+            <dd>
+              A Web Crypto worker encrypts each snapshot using AES-256-GCM, a
+              fresh random 96-bit IV and a 128-bit authentication tag. Modified
+              or unverifiable data is rejected. A save error keeps plaintext out
+              of IndexedDB.
+            </dd>
+          </div>
+          <div>
+            <dt>Keys</dt>
+            <dd>
+              A random 256-bit vault key is wrapped twice with AES-KW. One
+              protector uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a
+              random 16-byte salt. The other uses a random 256-bit recovery key.
+              Either secret is enough to open a backup. The app does not persist
+              the passphrase, recovery key or GitHub token.
+            </dd>
+          </div>
+          <div>
+            <dt>Startup and Wasm</dt>
+            <dd>
+              A Content Security Policy pins the loader. SHA-256 integrity
+              checks cover the application, Wasm and offline assets. The graph
+              worker exposes only the abort callback to Wasm, caps linear memory
+              at 32 MiB and stops stalled requests after two seconds. These
+              limits apply to graph execution. Only import trusted diagrams.
+            </dd>
+          </div>
+          <div>
+            <dt>Sharing and updates</dt>
+            <dd>
+              The offline cache holds application assets. Sync checks repository
+              visibility and identity and pauses when the branch changes.
+              Commits never force-push. Encrypted history still exposes file
+              sizes, account and commit times.
+            </dd>
+          </div>
+        </dl>
+        <h3>What remains exposed</h3>
+        <p>
+          The editor must see plaintext while unlocked. A compromised software
+          update, same-origin script, extension or device can read it. A hash
+          delivered with the application cannot prove that the publisher is
+          trustworthy. Historical Git commits, other browser profiles, backups,
+          logs, the clipboard and exported files need separate protection.
+          Removing a browser record cannot guarantee forensic erasure.
+        </p>
+        <p>
+          Regression tests cover encryption, recovery, failed integrity checks,
+          offline mode and simulated private sync. This is a personal evaluation
+          build without independent certification. For sensitive production
+          work, obtain an independent review of the release, hosting origin,
+          access rules and recovery process.
+        </p>
+        <p>
+          <b>If a secret leaks</b>, lock the app, revoke the token and restrict
+          repository access. If either unlock secret may have leaked, create a
+          new vault with fresh secrets on a clean device. Old snapshots can
+          still be opened with the old secret.
         </p>
       </section>
       <section id="vault">
-        <h2>Security, backups and recovery</h2>
+        <h2>Enable the vault or migrate an older save</h2>
         <p>
-          Open the gear beside Docs. The storage label shows whether your
-          project is encrypted. Existing projects and new sessions without a
-          vault use readable local saves. One vault holds the current working
-          project. Close all other app tabs before changing storage.
+          One vault holds one working project. Check that the intended project
+          is visible, back up any other work and close all other editor tabs.
+          Disconnect readable GitHub sync first. If you already have a vault,
+          choose <b>Restore backup</b> or <b>Open GitHub vault</b> instead of
+          creating a new one.
         </p>
         <ol>
           <li>
-            Choose <b>Enable vault</b>. Use a unique passphrase of at least 14
-            characters. Keep the recovery key in a password manager separate
-            from the backup. Either secret unlocks the project. Without both
-            options you cannot recover it.
+            Choose <b>Enable vault</b> in the banner or in Settings beside Docs.
+            Use a unique passphrase of at least 14 characters. Keep the recovery
+            key in a password manager separate from the backup. Either secret
+            unlocks the project. If you lose both, the project cannot be
+            recovered.
           </li>
           <li>
             Download the encrypted <code>.vault</code> file, check it was saved
             and paste the recovery key to verify it. Confirm replacement of the
-            browser copy. Old downloads, Git history, other tabs and system
-            backups may still hold plaintext.
+            browser copy. The app writes the encrypted record and removes its
+            older IndexedDB project in the same transaction. Cancelling leaves
+            the older record intact. Old downloads, Git history, other tabs and
+            system backups may still hold plaintext.
           </li>
           <li>
             Verify the backup in a separate trusted browser profile using
@@ -280,46 +498,25 @@ relationships:
           together. Select the GitHub button to check sync or disconnect.
         </p>
         <p>
-          Offline edits are combined in the latest local save. A connected tab
-          retries pending changes when back online. A new session requires
-          unlocking and reconnecting. If the branch changes or a request fails,
-          sync pauses. Export your work, disconnect and compare it with the
-          branch before reconnecting. There is no automatic conflict resolution
-          or background pull.
-        </p>
-      </section>
-      <section id="security">
-        <h2>Protect your diagrams</h2>
-        <p>
-          Use a dedicated browser profile on an encrypted device. Vault mode
-          encrypts the current model before writing IndexedDB. A compromised
-          application update or script on the same origin can still access
-          unlocked data. Treat XML, .arch, YAML and exported copies as
-          sensitive. Use only trusted files. Avoid storing secrets in diagrams.
-        </p>
-        <p>
-          Use a short-lived token scoped to one private project repository. Keep
-          diagram data separate from application releases. If access changes,
-          disconnect sync and review the repository. For suspected disclosure,
-          revoke the token and restrict access before investigating.
-        </p>
-        <p>
-          If the cache or an update is unavailable, back up your project before
-          troubleshooting. Check that the host serves one intact release over
-          HTTPS. Site data includes saved diagrams, so clearing it without a
-          backup can lose your work.
+          In vault mode, offline edits are combined in the latest encrypted
+          local save. In a temporary session, keep the tab open until sync
+          succeeds. A connected tab retries pending changes when back online. A
+          new session requires unlocking and reconnecting. If the branch changes
+          or a request fails, sync pauses. Export your work, disconnect and
+          compare it with the branch before reconnecting. There is no automatic
+          conflict resolution or background pull.
         </p>
       </section>
       <section id="files">
         <h2>Backups and files</h2>
         <p>
-          IndexedDB saves one valid project per browser origin. Clearing site
-          data, private browsing and storage eviction can lose it. Use one tab
-          at a time. Prefer <code>.vault</code> backups in encrypted mode. A
-          readable <code>.arch</code> is a ZIP containing the model, layout,
-          Mermaid, native XML and a manifest. Import the bundle to recover your
-          project, or open a single .drawio or YAML file. YAML alone creates a
-          fresh layout. Use trusted files.
+          The vault stores one encrypted working project per browser origin.
+          Clearing site data, private browsing and storage eviction can lose it.
+          Use one tab at a time. Prefer <code>.vault</code> backups in encrypted
+          mode. A readable <code>.arch</code> is a ZIP containing the model,
+          layout, Mermaid, native XML and a manifest. Import the bundle to
+          recover your project, or open a single .drawio or YAML file. YAML
+          alone creates a fresh layout. Use trusted files.
         </p>
       </section>
       <section id="limits">
