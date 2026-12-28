@@ -93,9 +93,10 @@
         this tab to return to your work.
       </p>
       <nav>
-        <a href="#start">Setup</a><a href="#edit">First edits</a
-        ><a href="#model">Model</a><a href="#sync">GitHub</a
-        ><a href="#files">Files</a><a href="#limits">Limits</a>
+        <a href="#start">Setup</a><a href="#vault">Security &amp; recovery</a
+        ><a href="#edit">First edits</a><a href="#model">Model</a
+        ><a href="#sync">GitHub</a><a href="#files">Files</a
+        ><a href="#limits">Limits</a>
       </nav>
       <section id="start">
         <h2>Start and install</h2>
@@ -114,12 +115,12 @@
           Use a dedicated origin, especially with private diagrams.
         </p>
         <p>
-          On GitHub Pages the editor is public. Edits stay in this browser
-          until you export or connect GitHub. All project sites under the
-          same hostname share browser storage. Only use this site for private
-          work if you trust every site on that hostname. Keep the diagram
-          repository private and separate from the published app. Never add a
-          token, backup or diagram to the site repository.
+          On GitHub Pages the editor is public. Edits stay in this browser until
+          you export or connect GitHub. All project sites under the same
+          hostname share browser storage. Only use this site for private work if
+          you trust every site on that hostname. Keep the diagram repository
+          private and separate from the published app. Never add a token, backup
+          or diagram to the site repository.
         </p>
         <p>
           The editor and WebAssembly module are local assets. GitHub needs
@@ -190,6 +191,56 @@ relationships:
           valid version. Only valid changes enter automatic sync.
         </p>
       </section>
+      <section id="vault">
+        <h2>Security, backups and recovery</h2>
+        <p>
+          Open the gear beside Docs. The storage label shows whether your
+          project is encrypted. Existing projects and new sessions without a
+          vault use readable local saves. One vault holds the current working
+          project. Close all other app tabs before changing storage.
+        </p>
+        <ol>
+          <li>
+            Choose <b>Enable vault</b>. Use a unique passphrase of at least 14
+            characters. Keep the recovery key in a password manager separate
+            from the backup. Either secret unlocks the project. Without both
+            options you cannot recover it.
+          </li>
+          <li>
+            Download the encrypted <code>.vault</code> file, check it was saved
+            and paste the recovery key to verify it. Confirm replacement of the
+            browser copy. Old downloads, Git history, other tabs and system
+            backups may still hold plaintext.
+          </li>
+          <li>
+            Verify the backup in a separate trusted browser profile using
+            <b>Settings → Restore backup</b>. Enter your passphrase or check
+            <b>Use recovery key</b> and enter the saved key. Compare the model
+            before replacing the local project. Reopen with the same secret.
+          </li>
+          <li>
+            Use the lock icon when leaving. The default lock timers are five
+            idle minutes or 30 seconds in the background. The privacy cover
+            appears on hide. Browser suspension can delay timers. Locking
+            reloads the app and disconnects GitHub. Wait for Offline ready
+            before depending on offline unlocking.
+          </li>
+        </ol>
+        <p>
+          Export new encrypted backups regularly, especially before starting
+          another project. The project menu replaces the current working copy.
+          Plaintext exports, clipboard copies and screenshots leave the vault.
+          If device storage fails, keep the tab open and download a recovery
+          copy. Treat browser storage as replaceable.
+        </p>
+        <p>
+          Under <b>Wasm engine</b>, run a self-test. A worker checks graph rows
+          with a two-second deadline and a 32 MiB Wasm ceiling. Startup checks
+          the application bundle and Wasm integrity. If verification fails,
+          close other tabs and retry online in a clean browser profile. Preserve
+          your site data and keep the script policy enabled.
+        </p>
+      </section>
       <section id="sync">
         <h2>Automatic GitHub commits</h2>
         <p>
@@ -203,26 +254,48 @@ relationships:
           authorized for the full diagram, including hidden metadata.
         </p>
         <p>
-          Check the branch before enabling sync. An existing architecture folder
-          is loaded and replaces the local project. If absent, the current
-          project initializes it. After edits pause for about two seconds, the
-          app commits the YAML, layout, XML and generated Mermaid together.
-          Select the GitHub button to check sync or disconnect.
+          <b>Vault enabled.</b> Use a dedicated private branch without a
+          readable architecture directory. The app commits one
+          <code>diagram-inator.vault</code> file containing encrypted YAML,
+          draw.io XML, Mermaid and layout. GitHub can see metadata such as times
+          and sizes. Choose which version to keep on reconnect. To open it on
+          another device choose <b>Settings → Open GitHub vault</b>, verify the
+          backup and reconnect after unlocking. No passphrase or recovery key is
+          sent to GitHub.
         </p>
         <p>
-          If someone else pushes or you lose connectivity, sync pauses. Export
-          your work, disconnect and compare it with the branch before
-          reconnecting. There is no automatic conflict resolution or background
-          pull.
+          <b>Version history.</b> While connected, choose GitHub → Version
+          history to compare a recent revision with the local project. The app
+          shows changed YAML and flags layout and native XML changes. Save a
+          copy or restore the selected version as a new commit. Up to 30 commits
+          are listed. For an older revision, download its .vault from GitHub and
+          restore it from Settings.
+        </p>
+        <p>
+          <b>Vault disabled.</b> GitHub and repository readers can see all four
+          files. Check the branch before enabling sync. An existing architecture
+          folder is loaded and replaces the local project. If absent, the
+          current project initializes it. After edits pause for about two
+          seconds, the app commits the YAML, layout, XML and generated Mermaid
+          together. Select the GitHub button to check sync or disconnect.
+        </p>
+        <p>
+          Offline edits are combined in the latest local save. A connected tab
+          retries pending changes when back online. A new session requires
+          unlocking and reconnecting. If the branch changes or a request fails,
+          sync pauses. Export your work, disconnect and compare it with the
+          branch before reconnecting. There is no automatic conflict resolution
+          or background pull.
         </p>
       </section>
       <section id="security">
         <h2>Protect your diagrams</h2>
         <p>
-          Use a dedicated browser profile on an encrypted device. The app stores
-          the current model in IndexedDB without application-level encryption.
-          Treat XML, .arch, YAML and exported copies as sensitive. Use only
-          trusted files. Avoid storing secrets in diagrams.
+          Use a dedicated browser profile on an encrypted device. Vault mode
+          encrypts the current model before writing IndexedDB. A compromised
+          application update or script on the same origin can still access
+          unlocked data. Treat XML, .arch, YAML and exported copies as
+          sensitive. Use only trusted files. Avoid storing secrets in diagrams.
         </p>
         <p>
           Use a short-lived token scoped to one private project repository. Keep
@@ -242,10 +315,11 @@ relationships:
         <p>
           IndexedDB saves one valid project per browser origin. Clearing site
           data, private browsing and storage eviction can lose it. Use one tab
-          at a time. Export <code>.arch</code> regularly. It is a ZIP containing
-          the model, layout, Mermaid, native XML and a manifest. Import the
-          bundle to recover your project, or open a single .drawio or YAML file.
-          YAML alone creates a fresh layout. Use trusted files.
+          at a time. Prefer <code>.vault</code> backups in encrypted mode. A
+          readable <code>.arch</code> is a ZIP containing the model, layout,
+          Mermaid, native XML and a manifest. Import the bundle to recover your
+          project, or open a single .drawio or YAML file. YAML alone creates a
+          fresh layout. Use trusted files.
         </p>
       </section>
       <section id="limits">
