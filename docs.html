@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Guide · diagram-inator</title>
     <link rel="icon" href="icon-192.png" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-wp2dnXPeUJNrPkhEgmmphfZG+PSEo/7Q5nrNLLwFg/U='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <style>
       body {
         margin: 0;
@@ -86,6 +87,24 @@
       }
       .notice b:first-child {
         color: #412a9a;
+      }
+      #checkUpdate {
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #5034bf;
+        color: white;
+        font: 600 15px/1.5 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      #checkUpdate:disabled {
+        opacity: 0.7;
+        cursor: progress;
+      }
+      #updateResult:not(:empty) {
+        padding: 12px 16px;
+        border-left: 3px solid #5034bf;
+        background: #f3f1ff;
       }
       #security h2 {
         line-height: 1.26;
@@ -169,6 +188,10 @@
           them or sync to GitHub.
           <a href="#security">Review the strongest settings</a>.
         </p>
+        <p>
+          Seeing an older guide or “Saved locally” in the editor?
+          <a href="#update">Check for updates</a> before entering private data.
+        </p>
       </div>
       <nav>
         <a href="#start">Setup</a><a href="#security">Security controls</a
@@ -204,12 +227,39 @@
           The editor and WebAssembly module are local assets. GitHub needs
           connectivity. If the editor fails to start, check that your server
           returns the actual files for <code>engine.wasm</code> and
-          <code>drawio/index.html</code>. If the guide still says the app saves
-          a readable model by default, protect or export your current work
-          first. While online, open the editor, wait for the offline cache
-          update, close every editor and Docs tab and installed app window, then
-          reopen. Look for the Temporary session banner or an unlock prompt.
-          Keep your site data.
+          <code>drawio/index.html</code>.
+        </p>
+      </section>
+      <section id="update">
+        <h2>Update the editor and Help</h2>
+        <p>
+          This guide covers encrypted autosave. Your editor may still be running
+          an older version that saves readable diagrams. Opening this guide
+          alone does not encrypt anything. <b>Keep your site data.</b>
+        </p>
+        <button id="checkUpdate" type="button" hidden>Check for updates</button>
+        <p id="updateResult" role="status"></p>
+        <ol class="steps">
+          <li>
+            Back up any changes first. Keep readable exports private. Open the
+            editor online in the browser or installed app that holds your work.
+            Check for updates here and wait for the download to finish.
+          </li>
+          <li>
+            Close every editor and Help tab, including this page, and quit
+            any installed app windows. Reopen the editor online. A refresh
+            alone can leave an older offline version active.
+          </li>
+          <li>
+            Look for <b>Temporary session</b>, <b>Older unencrypted copy</b>
+            or a vault unlock prompt. If you see an older copy,
+            <a href="#vault">enable the vault and verify your backup</a>.
+            New edits remain temporary until you do.
+          </li>
+        </ol>
+        <p>
+          For a self-hosted ZIP, replace the served application files with the
+          new build first. Keep the same server address and browser profile.
         </p>
       </section>
       <section id="edit">
@@ -545,5 +595,51 @@ relationships:
         </p>
       </section>
     </main>
-  </body>
+  <script>// Ask only the editor's existing worker to update. Leave activation to the
+// browser so open projects, especially unsaved edits, stay on their version.
+const button = document.getElementById("checkUpdate");
+const result = document.getElementById("updateResult");
+const ready =
+  "Update ready. Back up your work, close all editor and Help tabs and installed app windows, then reopen the editor.";
+const retry =
+  "Could not check or download the update. Reconnect and try again. Keep your site data.";
+
+async function checkUpdate() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg || reg.scope !== new URL("./", location.href).href)
+    return "Open the editor online in this browser first. An installed app may have separate storage.";
+  if (!reg.waiting && !reg.installing) await reg.update();
+  const worker = reg.installing || reg.waiting;
+  if (!worker)
+    return "No pending update found for this browser. Check the editor’s storage label below.";
+  if (worker.state === "installing") {
+    result.textContent = "Downloading and verifying the editor and Help…";
+    await new Promise((resolve) => {
+      const changed = () => {
+        if (worker.state === "installing") return;
+        worker.removeEventListener("statechange", changed);
+        resolve();
+      };
+      worker.addEventListener("statechange", changed);
+      changed();
+    });
+  }
+  return worker.state === "redundant" ? retry : ready;
+}
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    result.textContent = "Checking for updates…";
+    try {
+      result.textContent = await checkUpdate();
+    } catch {
+      result.textContent = retry;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script></body>
 </html>

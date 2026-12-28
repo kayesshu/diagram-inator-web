@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AA9A0A5qHQ3og8d8yvnYPIg+nNMmQiCE+kiUXnSriZw=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AxKlr8KjFP/WWsZ9PPEqvrDSAZRpmOBn3j0OIfER7qU=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -745,7 +745,7 @@ dialog pre {
       <button id="project"><strong></strong><b data-i="down"></b></button>
       <span class="space"></span>
       <a
-        href="docs.html"
+        href="help.html"
         id="docs"
         target="_blank"
         rel="noopener"
@@ -773,7 +773,7 @@ dialog pre {
     <main>
       <section id="canvas">
         <div id="loading">
-          <span id="startup">Startup blocked or still loading. Check script policy, extensions and network access. Keep your site data.</span> <a href="docs.html">Setup guide</a>
+          <span id="startup">Startup blocked or still loading. Check script policy, extensions and network access. Keep your site data.</span> <a href="help.html">Setup guide</a>
         </div>
         <iframe
           id="native"
@@ -823,7 +823,7 @@ dialog pre {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-l3s5SGYlmXxJFC6Va4zjFplob3kQTfuNRMVTiAVizpg=";
+      s.integrity="sha256-4JxsgvKSRYWqGSpAEAoP6lb8gyHWTUzhqHHtMqgDQTI=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
