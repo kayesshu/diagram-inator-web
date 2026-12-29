@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NDiqKFEt24UtAC3choJ8ncsWELO5O3ie9D+lwPhfKk4=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ka0ZiqzVnE69HiatI+r6xZprox+PZlXFoOo/Ed/N+v8=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1629,6 +1629,34 @@ dialog.workspace {
   width: 100%;
   accent-color: #5134b8;
 }
+.land .worldCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.land .worldCheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: #5134b8;
+}
+.land textarea {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font: 13px/1.5 monospace;
+  resize: vertical;
+}
+.land details {
+  padding: 10px 0;
+}
+.land summary {
+  cursor: pointer;
+  color: #4b369a;
+  font-weight: 600;
+}
 
     </style>
   </head>
@@ -1741,7 +1769,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-nbkfRjlOvXZtA0g4Z+xbqXD7cbXVeCj2xgMD8CH/6YA=";
+      s.integrity="sha256-rjvGhMA26chA8QWybYfaEkmxo/+B7OQvhvZHALtJ6vc=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
