@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6G6sYVCaU9LZZBeQyREzogt+WBRI3ATp0l4TowK+GjU=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v5G/59HHt84zcRYY1J3hJVcXr18QEPlwfcQ8WxomlP4=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1317,6 +1317,10 @@ dialog.workspace {
 .land .pick{display:block;width:100%;height:auto;white-space:normal;text-align:left;padding:10px;border-bottom:1px solid var(--border)}
 .land [data-land]{cursor:pointer}
 @media(max-width:820px){.landGrid:has(#l-lens){display:flex;flex-direction:column-reverse}.landGrid:has(#l-lens) section{width:100%}}
+.land .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
+.land .metrics div{background:#f4f2ff;color:#51468f;padding:12px;border-radius:12px;font-size:13px}
+.land .metrics strong{display:block;font-size:21px;color:#38218b}
+.land input[type=file]{max-width:100%;width:100%;padding:6px}
 
     </style>
   </head>
@@ -1429,7 +1433,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-/ZzckLmeqttg6RCELHScoC2xWMF/+J97E50ba0oOzeI=";
+      s.integrity="sha256-wbYKuMPR5ky4lu0WWEmFbX2Va1MV4bGrHaNCs6MdSHg=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
