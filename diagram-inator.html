@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2JOhWyw3X7kjz3YvU09F9EYGzxyJDar6yPVMCHmUbls=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ic0ba7UNjp+mQE307qKbO/I7trKOJf4TcxQ08mEQmxE=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1657,6 +1657,106 @@ dialog.workspace {
   color: #4b369a;
   font-weight: 600;
 }
+.land .worldHead {
+  background: linear-gradient(115deg, #231851, #4534a3);
+  color: white;
+  border: 0;
+}
+.land .worldHead p,
+.land .worldHead h2,
+.land .worldHead summary,
+.land .worldHead label {
+  color: white;
+}
+.land .worldHead .metrics div {
+  background: #ffffff18;
+  color: #eeeaff;
+}
+.land .worldHead .metrics strong {
+  color: white;
+}
+.land .worldHead .worldAlert {
+  background: #fff0c7;
+  color: #613c09;
+  padding: 12px;
+  border-radius: 10px;
+}
+.land .worldHead .outline {
+  background: white;
+  color: #352877;
+}
+.land .worldHead .primary {
+  background: #c9f8dd;
+  color: #114226;
+}
+.land .worldHead input[type="file"] {
+  background: white;
+  color: #443098;
+}
+.land #l-focusCard button {
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+  padding: 8px;
+  max-width: 100%;
+}
+.land #l-hits {
+  max-height: 58vh;
+  overflow: auto;
+}
+.land pre {
+  max-width: 100%;
+  overflow: auto;
+}
+.land .worldHead select {
+  color: #222541;
+  background: white;
+}
+#landJump {
+  display: none;
+}
+@media (max-width: 820px) {
+  .land .exploreHead {
+    padding: 7px;
+    gap: 6px;
+  }
+  .land .exploreHead strong {
+    font-size: 14px;
+  }
+  #landJump {
+    display: block;
+    max-width: 34vw;
+    width: 145px;
+    min-width: 100px;
+    border: 1px solid #d5ceff;
+    color: #4130a3;
+    background: #f5f2ff;
+    height: 40px;
+    padding: 4px 6px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+}
+#l-appMap .landMap {
+  max-height: 260px;
+}
+#l-appMap .landViewport:has(input:checked) .landMap {
+  max-height: none;
+}
+
+#l-appMap .tools button {
+  height: auto;
+  min-height: 42px;
+  white-space: normal;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+@media (max-width: 480px) {
+  #l-appMap .tools button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
 
     </style>
   </head>
@@ -1769,7 +1869,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-NhNvltTZvo0nYu5rtTe90uJIJ+qvGrl9tOxhLBlYHv8=";
+      s.integrity="sha256-qrpb3CRxdac2pUdUBx/35xGz/nwpg9EGnhx4CzF86cQ=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
