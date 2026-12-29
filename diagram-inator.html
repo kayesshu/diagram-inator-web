@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+V46Q4RVq6If74hCMSnij+cjsvdSOMRkO5cvqJc2C+w=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wERn0U8/odB/vy7CFLApNItD/FiMqkcJMuHrtl5vh2Q=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1574,6 +1574,19 @@ dialog.workspace {
   font-weight: 600;
   cursor: pointer;
 }
+.landShell nav button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.landShell nav button:focus-visible {
+  outline: 2px solid #5134b8;
+  outline-offset: -2px;
+}
+@media (max-width: 820px) {
+  .landShell nav button {
+    min-height: 44px;
+  }
+}
 
     </style>
   </head>
@@ -1686,7 +1699,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-vuzq2hYuMtQOQHCnBITzyY2nZ2w1cop1C4JgDld1OZw=";
+      s.integrity="sha256-IG3feI3awhXXB+VoEuWVdrvFOZodiqzLxeapiOF4O8U=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
