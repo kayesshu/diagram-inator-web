@@ -1,0 +1,1123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9DaHOnGAfANTu1hiv0iZ2NXJq2VX5Y/jaJLaId0flT4='; style-src 'sha256-b50rlUd59lfxkTviwElfl3iVOqyQt6booxEsdMMLQeE='; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Inside diagram-inator</title><style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #1b2239;
+  --purple: #5135c6;
+  --teal: #086956;
+  --line: #dce1eb;
+  --muted: #4e5e77;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: #f7f8fb;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+header div,
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 16px 3%;
+}
+header div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header strong {
+  letter-spacing: -0.6px;
+  font-size: 19px;
+}
+header small {
+  color: var(--muted);
+}
+header a {
+  margin-left: auto;
+}
+i {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  background: #6342d4;
+  transform: rotate(45deg);
+  border-radius: 3px;
+  margin: 0 12px 0 3px;
+}
+a {
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover {
+  text-decoration: underline;
+}
+main {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 28px 60px;
+}
+nav {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  display: grid;
+  gap: 4px;
+}
+nav a,
+.pills a,
+.download {
+  font-size: 14px;
+  display: block;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+nav a {
+  color: var(--muted);
+}
+nav span {
+  font: 12px monospace;
+  margin-right: 10px;
+}
+nav a[aria-current="page"],
+.download {
+  background: var(--purple);
+  color: white;
+}
+nav a:hover:not([aria-current="page"]),
+.pills a {
+  background: #eae7fc;
+}
+h1 {
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 6px 0 10px;
+}
+p {
+  margin: 8px 0 18px;
+  color: var(--muted);
+}
+section {
+  min-width: 0;
+}
+.canvas,
+.sequence,
+.inspect,
+details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 12px 0;
+  overflow: auto;
+}
+.canvas {
+  background-color: white;
+  background-image: radial-gradient(#e3e5f0 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+#network {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  min-height: 425px;
+  min-width: 670px;
+  text-anchor: middle;
+  font: 650 17px system-ui;
+}
+#network .boundary {
+  fill: #f4f3fc;
+  stroke: #ada4dd;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.zone {
+  fill: #526181;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.edge {
+  stroke: #7662be;
+  stroke-width: 2;
+}
+.edgeLabel {
+  font-size: 14px;
+  fill: #514887;
+  paint-order: stroke;
+  stroke: #f6f7fc;
+  stroke-width: 5;
+}
+#network a {
+  cursor: pointer;
+  fill: var(--ink);
+}
+#network a rect {
+  stroke: #b3b8d5;
+  stroke-width: 1.5;
+  fill: white;
+}
+#network a:hover rect,
+#network a:focus rect {
+  stroke: var(--purple);
+  stroke-width: 3;
+}
+#network .tech {
+  font-size: 14px;
+  font-weight: 500;
+  fill: #55627e;
+}
+#network a.selected rect {
+  fill: var(--purple);
+  stroke: var(--purple);
+}
+#network a.selected,
+#network .selected .tech {
+  fill: white;
+}
+.inspect,
+details,
+aside {
+  padding: 16px 20px;
+}
+label,
+button,
+select {
+  font: 600 14px system-ui;
+}
+button,
+select {
+  max-width: 100%;
+  color: var(--purple);
+  background: white;
+  border: 1px solid #c8cde0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.inspect label {
+  float: right;
+  margin-left: 10px;
+}
+.card strong {
+  display: block;
+  font-size: 18px;
+}
+code,
+.refs {
+  font-size: 13px;
+  color: #625496;
+  overflow-wrap: anywhere;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pills a {
+  padding: 8px 11px;
+}
+.download {
+  display: inline-block;
+}
+summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-weight: 600;
+}
+pre {
+  overflow: auto;
+  font-size: 14px;
+}
+aside {
+  background: #e9f5f2;
+  color: #154e48;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 12px 12px 0;
+  font-size: 15px;
+}
+.actors {
+  display: flex;
+  text-align: center;
+  padding: 11px 0;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.actors b {
+  flex: 1;
+  background: #edf0fa;
+  font-size: 14px;
+  border-radius: 7px;
+  padding: 10px 0;
+  margin: 0 4px;
+}
+.cols4 {
+  --spacing: 25%;
+}
+.cols5 {
+  --spacing: 20%;
+}
+.step {
+  position: relative;
+  text-align: center;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--purple);
+  background-image: linear-gradient(
+    to right,
+    transparent 49.6%,
+    #dfe3ed 49.6% 50.4%,
+    transparent 50.4%
+  );
+  background-size: var(--spacing) 100%;
+}
+.step svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.step small {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  color: #727c97;
+}
+.message {
+  background: white;
+  padding: 2px 6px;
+}
+.reply {
+  color: var(--teal);
+}
+.reply .line {
+  stroke-dasharray: 6 5;
+}
+.note {
+  background: #fff5e0;
+  color: #7a4910;
+  padding: 12px 28px;
+}
+.note .message {
+  background: transparent;
+}
+.route {
+  display: none;
+}
+@media (max-width: 870px) {
+  main {
+    display: block;
+    padding-top: 12px;
+  }
+  nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  nav a {
+    padding: 8px;
+  }
+  nav span {
+    display: none;
+  }
+  header strong {
+    font-size: 16px;
+  }
+  header div {
+    gap: 7px;
+  }
+  .inspect label {
+    float: none;
+    display: block;
+    margin: 0 0 12px;
+  }
+  .actors b {
+    font-size: 12px;
+    margin: 0 2px;
+  }
+}
+@media (max-width: 610px) {
+  .actors {
+    display: none;
+  }
+  .step {
+    padding: 10px 12px 10px 34px;
+    text-align: left;
+    background-image: none;
+    border-top: 1px solid var(--line);
+  }
+  .route {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .message {
+    padding: 0;
+    background: none;
+  }
+  .step svg {
+    display: none;
+  }
+  .canvas {
+    max-height: 380px;
+  }
+  .inspect,
+  details,
+  aside {
+    padding: 14px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+}
+.toolbar,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.toolbar {
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+.play {
+  background: var(--purple);
+  color: white;
+  min-width: 76px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:not(:disabled),
+button:focus-visible {
+  outline: 2px solid #8769ed;
+  outline-offset: -2px;
+}
+output {
+  display: block;
+  color: #41269d;
+  font-weight: 600;
+  background: #ece9ff;
+  margin-top: 12px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.sequence {
+  max-height: clamp(280px, 49vh, 540px);
+  overscroll-behavior: contain;
+}
+.step {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.step[aria-current="step"] {
+  background-color: #eeebff;
+  box-shadow: inset 4px 0 var(--purple);
+}
+.step[aria-current="step"] .message {
+  background: #eeebff;
+}
+.step:hover .message {
+  text-decoration: underline;
+}
+.failure {
+  background: #fff0eb;
+  color: #8f2f17;
+  padding: 15px 20px;
+}
+.failure[aria-current="step"] {
+  box-shadow: inset 4px 0 #b33a20;
+}
+.fine {
+  font-size: 13px;
+}
+@media (max-width: 610px) {
+  .sequence {
+    max-height: 340px;
+  }
+  .step small {
+    top: 12px;
+  }
+  .scenario {
+    display: block;
+    margin-top: 6px;
+  }
+  .toolbar label {
+    width: 100%;
+  }
+  .toolbar select {
+    width: 100%;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls button {
+    flex: 1;
+    padding: 10px 6px;
+  }
+}
+#security {
+  margin-top: 10px;
+}
+#security[aria-pressed="true"] {
+  color: #056150;
+  background: #d9f9ee;
+  border-color: #68baae;
+}
+#network .level,
+.legend,
+.badge {
+  display: none;
+}
+.secure .legend {
+  display: block;
+}
+.secure #network .tech {
+  display: none;
+}
+.secure #network .level {
+  display: inline;
+  font-size: 12px;
+}
+.secure #network .selected .level {
+  fill: white;
+}
+.secure #network .crossing {
+  stroke-dasharray: 6 4;
+  stroke: #9a4806;
+  stroke-width: 3;
+}
+.secure #network .restricted:not(.selected) rect {
+  fill: #fff0e4;
+  stroke: #ae5517;
+}
+.secure #network .public:not(.selected) rect {
+  fill: #e2f6fd;
+  stroke: #5281ac;
+}
+.secure #network .confidential:not(.selected) rect {
+  fill: #ebe7fc;
+  stroke: #705bb9;
+}
+.secure .badge {
+  display: inline-block;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 3px 6px;
+  background: #eef0f6;
+  color: #354568;
+}
+.secure .sealed {
+  color: #075b41;
+  background: #ccf7df;
+}
+.secure .plain,
+.secure .export,
+.secure .secret {
+  color: #90400d;
+  background: #ffe8d9;
+}
+.secure .api,
+.secure .upload {
+  color: #224c94;
+  background: #dfeafa;
+}
+.data h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 14px 0 0;
+}
+.data {
+  margin: 18px 0;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 4px 20px;
+}
+@media (max-width: 870px) {
+  #security {
+    margin: 0;
+    padding: 7px;
+    font-size: 13px;
+  }
+}
+</style></head>
+ <body><header><div><strong><i></i>Inside diagram-inator</strong><small>v2.5.0</small><a href="help.html#inside">Help</a></div></header>
+ <main><nav aria-label="Architecture views"><a href="#map"><span>00</span>Runtime map</a><a href="#launch"><span>01</span>Open &amp; unlock</a><a href="#draw"><span>02</span>Canvas → YAML</a><a href="#code"><span>03</span>YAML → canvas</a><a href="#save"><span>04</span>Save &amp; lock</a><a href="#publish"><span>05</span>GitHub review</a><a href="#compare"><span>06</span>Read-only diff</a><a href="#review"><span>07</span>STRIDE &amp; evidence</a><a href="#lifecycle"><span>08</span>Data lifecycle</a><a href="#decisions"><span>09</span>Decisions</a><button id="security" aria-pressed="false">Security overlay</button></nav>
+ <article><section id="map"><h1>Where does the diagram live?</h1><p>The working project lives in your browser. Select a component to inspect its responsibilities and follow a sequence. Arrows show the main direction of each exchange.</p>
+ <aside class="legend">Dashed arrows cross modeled zones. Labels show each zone and the sensitivity of the data handled there. Worker boundaries separate execution contexts within the same browser origin. Only the public host and private repository are external.</aside>
+ <div class="canvas"><svg viewBox="0 0 972 709" id="network" aria-label="Interactive component map"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#7662be" stroke-width="1.4"/></marker></defs>
+ <rect class="boundary" x="14" y="129" width="944" height="449" rx="18"/>
+ <text x="345" y="57" class="zone">PUBLIC DELIVERY</text><text x="304" y="153" class="zone">ON DEVICE</text><text x="697" y="658" class="zone">OPTIONAL SYNC</text>
+ <path d="M146 94L146 162" class="edge crossing" marker-end="url(#arr)"/><text class="edgeLabel" x="180" y="132">HTTPS</text><path d="M238.93333333333334 244L393.06666666666666 312" class="edge " marker-end="url(#arr)"/><text class="edgeLabel" x="316" y="270">Load</text><path d="M250 353L382 353" class="edge " marker-end="url(#arr)"/><text class="edgeLabel" x="316" y="345">XML</text><path d="M238.93333333333334 462L393.06666666666666 394" class="edge " marker-end="url(#arr)"/><text class="edgeLabel" x="316" y="420">YAML</text><path d="M486 312L486 244" class="edge " marker-end="url(#arr)"/><text class="edgeLabel" x="520" y="282">Model</text><path d="M578.9333333333333 312L733.0666666666667 244" class="edge crossing" marker-end="url(#arr)"/><text class="edgeLabel" x="656" y="270">Rows</text><path d="M590 353L722 353" class="edge crossing" marker-end="url(#arr)"/><text class="edgeLabel" x="656" y="345">Seal / open</text><path d="M578.9333333333333 394L733.0666666666667 462" class="edge crossing" marker-end="url(#arr)"/><text class="edgeLabel" x="656" y="420">Records</text><path d="M486 394L486 462" class="edge " marker-end="url(#arr)"/><text class="edgeLabel" x="520" y="432">Sync</text><path d="M486 544L486 612" class="edge crossing" marker-end="url(#arr)"/><text class="edgeLabel" x="520" y="582">HTTPS</text><a href="#node-pages" data-node="pages" class="public" transform="translate(45 15)"><rect rx="12" width="202" height="76"/><text x="101" y="32">GitHub Pages</text><text x="101" y="55" class="tech">Static hosting</text><text x="101" y="55" class="level">Public host · public</text></a><a href="#node-shell" data-node="shell" class="public" transform="translate(45 165)"><rect rx="12" width="202" height="76"/><text x="101" y="32">PWA and cache</text><text x="101" y="55" class="tech">Service worker</text><text x="101" y="55" class="level">App origin · public</text></a><a href="#node-draw" data-node="draw" class="confidential" transform="translate(45 315)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Bundled draw.io</text><text x="101" y="55" class="tech">Editor iframe</text><text x="101" y="55" class="level">App origin · confidential</text></a><a href="#node-code" data-node="code" class="confidential" transform="translate(45 465)"><rect rx="12" width="202" height="76"/><text x="101" y="32">CodeMirror</text><text x="101" y="55" class="tech">YAML editor</text><text x="101" y="55" class="level">App origin · confidential</text></a><a href="#node-analysis" data-node="analysis" class="confidential" transform="translate(385 165)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Analysis and docs</text><text x="101" y="55" class="tech">TypeScript</text><text x="101" y="55" class="level">App origin · confidential</text></a><a href="#node-app" data-node="app" class="restricted" transform="translate(385 315)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Project controller</text><text x="101" y="55" class="tech">TypeScript</text><text x="101" y="55" class="level">App origin · restricted</text></a><a href="#node-sync" data-node="sync" class="restricted" transform="translate(385 465)"><rect rx="12" width="202" height="76"/><text x="101" y="32">GitHub client</text><text x="101" y="55" class="tech">Git REST API</text><text x="101" y="55" class="level">App origin · restricted</text></a><a href="#node-repo" data-node="repo" class="confidential" transform="translate(385 615)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Private repository</text><text x="101" y="55" class="tech">GitHub</text><text x="101" y="55" class="level">Remote repo · confidential</text></a><a href="#node-graph" data-node="graph" class="confidential" transform="translate(725 165)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Graph worker</text><text x="101" y="55" class="tech">WebAssembly</text><text x="101" y="55" class="level">Graph worker · confidential</text></a><a href="#node-vault" data-node="vault" class="restricted" transform="translate(725 315)"><rect rx="12" width="202" height="76"/><text x="101" y="32">Vault worker</text><text x="101" y="55" class="tech">Web Crypto</text><text x="101" y="55" class="level">Vault worker · restricted</text></a><a href="#node-db" data-node="db" class="confidential" transform="translate(725 465)"><rect rx="12" width="202" height="76"/><text x="101" y="32">IndexedDB</text><text x="101" y="55" class="tech">Browser storage</text><text x="101" y="55" class="level">Device storage · confidential</text></a></svg></div>
+ <div class="inspect"><label>Component <select id="component"><option value="pages">GitHub Pages</option><option value="shell">PWA and cache</option><option value="draw">Bundled draw.io</option><option value="code">CodeMirror</option><option value="analysis">Analysis and docs</option><option value="app">Project controller</option><option value="sync">GitHub client</option><option value="repo">Private repository</option><option value="graph">Graph worker</option><option value="vault">Vault worker</option><option value="db">IndexedDB</option></select></label><div id="node-pages" class="card"><strong>GitHub Pages</strong> <span class="badge">Public host · public</span> <code>src/sw.js</code><p>Supplies the application on first visit and during updates. The host can see requests for assets. It does not receive edits through this path.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a></div></div><div id="node-shell" class="card"><strong>PWA and cache</strong> <span class="badge">App origin · public</span> <code>src/sw.js</code><p>Caches versioned public assets with integrity checks. GitHub API calls and project records bypass this cache. Pages on the same origin share browser storage.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a></div></div><div id="node-draw" class="card"><strong>Bundled draw.io</strong> <span class="badge">App origin · confidential</span> <code>src/app.ts#sendGraph</code><p>Sends drawing XML to the controller using postMessage. The frame shares the app origin. Sender checks and content policies reduce risk but do not isolate compromised same-origin scripts.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a><a href="#draw">Canvas → YAML ↗</a><a href="#code">YAML → canvas ↗</a></div></div><div id="node-code" class="card"><strong>CodeMirror</strong> <span class="badge">App origin · confidential</span> <code>src/app.ts#loadEditor</code><p>Edits architecture.yaml and displays derived files. YAML text can remain an unfinished draft while the last accepted model stays valid.</p><div class="pills"><a href="#draw">Canvas → YAML ↗</a><a href="#code">YAML → canvas ↗</a></div></div><div id="node-analysis" class="card"><strong>Analysis and docs</strong> <span class="badge">App origin · confidential</span> <code>src/generate.ts#generate</code><p>Runs policy checks, traces dependencies and prepares documentation, STRIDE prompts and evidence reports locally. Exports can contain readable project details.</p><div class="pills"><a href="#publish">GitHub review ↗</a><a href="#review">STRIDE &amp; evidence ↗</a></div></div><div id="node-app" class="card"><strong>Project controller</strong> <span class="badge">App origin · restricted</span> <code>src/app.ts#commit</code><p>Coordinates the working model, layout and drawing. The unlocked app holds readable data in memory and can use a session token after explicit connection.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a><a href="#draw">Canvas → YAML ↗</a><a href="#code">YAML → canvas ↗</a><a href="#save">Save &amp; lock ↗</a><a href="#publish">GitHub review ↗</a><a href="#compare">Read-only diff ↗</a><a href="#review">STRIDE &amp; evidence ↗</a></div></div><div id="node-sync" class="card"><strong>GitHub client</strong> <span class="badge">App origin · restricted</span> <code>src/github.ts#publish</code><p>Checks the private repository identity, branch and review state before writing. Tokens remain in the connected session. A compare-only reader never publishes.</p><div class="pills"><a href="#publish">GitHub review ↗</a><a href="#compare">Read-only diff ↗</a></div></div><div id="node-repo" class="card"><strong>Private repository</strong> <span class="badge">Remote repo · confidential</span> <code>src/github.ts#saveSealed</code><p>Receives a sealed file or readable files depending on sync mode. Git history retains earlier commits. Branch names, timestamps and file sizes remain visible to repository readers.</p><div class="pills"><a href="#publish">GitHub review ↗</a><a href="#compare">Read-only diff ↗</a></div></div><div id="node-graph" class="card"><strong>Graph worker</strong> <span class="badge">Graph worker · confidential</span> <code>src/runtime.ts#runGraph</code><p>Receives graph rows with IDs, names, types and protocols. Validates the graph and generates Mermaid. The Wasm module imports only the abort function.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a><a href="#draw">Canvas → YAML ↗</a><a href="#code">YAML → canvas ↗</a><a href="#compare">Read-only diff ↗</a></div></div><div id="node-vault" class="card"><strong>Vault worker</strong> <span class="badge">Vault worker · restricted</span> <code>src/vault.ts#seal</code><p>Handles key operations and authenticated encryption. Opening a record releases readable project data to the app. A worker is a separate execution context within the same origin.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a><a href="#save">Save &amp; lock ↗</a><a href="#publish">GitHub review ↗</a><a href="#compare">Read-only diff ↗</a></div></div><div id="node-db" class="card"><strong>IndexedDB</strong> <span class="badge">Device storage · confidential</span> <code>src/store.ts#write</code><p>Stores sealed workspace data plus synchronization metadata when the vault is enabled. A transaction checks for concurrent edits. Legacy plaintext can exist until migration.</p><div class="pills"><a href="#launch">Open &amp; unlock ↗</a><a href="#save">Save &amp; lock ↗</a></div></div></div>
+ <p>YAML describes the architecture. Layout holds positions and native XML retains visual details. The graph worker generates Mermaid.</p>
+ <a class="download" href="data:application/octet-stream;base64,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" download="diagram-inator.arch">Download model (.arch)</a>
+ <details><summary>YAML model</summary><pre>name: diagram-inator
+components:
+- id: pages
+  name: GitHub Pages
+  type: external
+  technology: Static hosting
+  security:
+    zone: Public host
+    classification: public
+- id: shell
+  name: PWA and cache
+  type: cache
+  technology: Service worker
+  security:
+    zone: App origin
+    classification: public
+- id: draw
+  name: Bundled draw.io
+  type: client
+  technology: Editor iframe
+  security:
+    zone: App origin
+    classification: confidential
+- id: code
+  name: CodeMirror
+  type: client
+  technology: YAML editor
+  security:
+    zone: App origin
+    classification: confidential
+- id: analysis
+  name: Analysis and docs
+  type: service
+  technology: TypeScript
+  security:
+    zone: App origin
+    classification: confidential
+- id: app
+  name: Project controller
+  type: service
+  technology: TypeScript
+  security:
+    zone: App origin
+    classification: restricted
+- id: sync
+  name: GitHub client
+  type: service
+  technology: Git REST API
+  security:
+    zone: App origin
+    classification: restricted
+- id: repo
+  name: Private repository
+  type: external
+  technology: GitHub
+  security:
+    zone: Remote repo
+    classification: confidential
+- id: graph
+  name: Graph worker
+  type: service
+  technology: WebAssembly
+  security:
+    zone: Graph worker
+    classification: confidential
+- id: vault
+  name: Vault worker
+  type: service
+  technology: Web Crypto
+  security:
+    zone: Vault worker
+    classification: restricted
+- id: db
+  name: IndexedDB
+  type: database
+  technology: Browser storage
+  security:
+    zone: Device storage
+    classification: confidential
+    atRest: encrypted
+relationships:
+- from: pages
+  to: shell
+  protocol: HTTPS
+  transport: encrypted
+- from: shell
+  to: app
+  protocol: Load
+- from: draw
+  to: app
+  protocol: XML
+- from: code
+  to: app
+  protocol: YAML
+- from: app
+  to: analysis
+  protocol: Model
+- from: app
+  to: graph
+  protocol: Rows
+- from: app
+  to: vault
+  protocol: Seal / open
+- from: app
+  to: db
+  protocol: Records
+- from: app
+  to: sync
+  protocol: Sync
+- from: sync
+  to: repo
+  protocol: HTTPS
+  transport: encrypted</pre></details><details><summary>Mermaid source</summary><pre>flowchart TD
+    n_pages[&quot;GitHub Pages&quot;]
+    n_shell[&quot;PWA and cache&quot;]
+    n_draw[&quot;Bundled draw.io&quot;]
+    n_code[&quot;CodeMirror&quot;]
+    n_analysis[&quot;Analysis and docs&quot;]
+    n_app[&quot;Project controller&quot;]
+    n_sync[&quot;GitHub client&quot;]
+    n_repo[&quot;Private repository&quot;]
+    n_graph[&quot;Graph worker&quot;]
+    n_vault[&quot;Vault worker&quot;]
+    n_db[&quot;IndexedDB&quot;]
+    n_pages --&gt;|&quot;HTTPS&quot;| n_shell
+    n_shell --&gt;|&quot;Load&quot;| n_app
+    n_draw --&gt;|&quot;XML&quot;| n_app
+    n_code --&gt;|&quot;YAML&quot;| n_app
+    n_app --&gt;|&quot;Model&quot;| n_analysis
+    n_app --&gt;|&quot;Rows&quot;| n_graph
+    n_app --&gt;|&quot;Seal #47; open&quot;| n_vault
+    n_app --&gt;|&quot;Records&quot;| n_db
+    n_app --&gt;|&quot;Sync&quot;| n_sync
+    n_sync --&gt;|&quot;HTTPS&quot;| n_repo</pre></details></section>
+ <section id="launch"><h1>How does the app start offline?</h1><p>This is a returning user with a cached installation and an encrypted project. The installed service worker serves static files. It never caches project records or GitHub API calls.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="12">Normal path</option><option value="3" data-result="Startup stops before reading the vault. Check the installed files and keep browser data intact.">Engine self-test fails</option><option value="8" data-result="The vault stays locked. Retry with the correct passphrase or recovery key. No project is replaced.">Unlock fails</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols5"><div class="actors"><b>PWA</b><b>App cache</b><b>IndexedDB</b><b>Vault worker</b><b>Graph worker</b></div><button type="button" class="step request"><small>1</small><span class="route">PWA → App cache</span><span class="message">Load cached Wasm</span> <span class="badge public">Public asset</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step reply"><small>2</small><span class="route">App cache → PWA</span><span class="message">Integrity-checked bytes</span> <span class="badge public">Public asset</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>3</small><span class="route">PWA → Graph worker</span><span class="message">Compile engine and run a test graph</span> <span class="badge public">Public asset</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>4</small><span class="route">Graph worker → PWA</span><span class="message">Expected Mermaid output</span> <span class="badge public">Public asset</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>5</small><span class="route">PWA → IndexedDB</span><span class="message">Read the active record</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>6</small><span class="route">IndexedDB → PWA</span><span class="message">Sealed project and workspace</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step note"><small>7</small><span class="route">Decision</span><span class="message">Unlock with a passphrase, recovery key or supported device passkey</span> <span class="badge secret">Key operation</span></button><button type="button" class="step request"><small>8</small><span class="route">PWA → Vault worker</span><span class="message">Open the encrypted record</span> <span class="badge secret">Key operation</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H700"/><path d="M690 2L700 9L690 16"/></svg></button><button type="button" class="step reply"><small>9</small><span class="route">Vault worker → PWA</span><span class="message">Authenticated project and saved Mermaid</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>10</small><span class="route">PWA → Graph worker</span><span class="message">Rebuild the graph from the recovered model</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>11</small><span class="route">Graph worker → PWA</span><span class="message">Fresh Mermaid for comparison</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step note"><small>12</small><span class="route">Decision</span><span class="message">On a match, restore the workspace and load the bundled editor</span> <span class="badge plain">Readable data</span></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>The first installation needs a network connection. Wait for Offline ready. A failed self-test or failed unlock stops this path. Unlocking leaves GitHub disconnected.</aside><p class="refs"><code>src/app.ts#restore</code> <code>src/app.ts#unlock</code> <code>src/app.ts#inspect</code> <code>src/runtime.ts#initialize</code> <code>src/sw.js</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant P as PWA
+    participant C as App cache
+    participant D as IndexedDB
+    participant V as Vault worker
+    participant G as Graph worker
+    %% data public
+    P-&gt;&gt;C: Load cached Wasm
+    %% data public
+    C--&gt;&gt;P: Integrity-checked bytes
+    %% data public
+    P-&gt;&gt;G: Compile engine and run a test graph
+    %% data public
+    G--&gt;&gt;P: Expected Mermaid output
+    %% data control
+    P-&gt;&gt;D: Read the active record
+    %% data sealed
+    D--&gt;&gt;P: Sealed project and workspace
+    %% data secret
+    Note over P,G: Unlock with a passphrase, recovery key or supported device passkey
+    %% data secret
+    P-&gt;&gt;V: Open the encrypted record
+    %% data plain
+    V--&gt;&gt;P: Authenticated project and saved Mermaid
+    %% data plain
+    P-&gt;&gt;G: Rebuild the graph from the recovered model
+    %% data plain
+    G--&gt;&gt;P: Fresh Mermaid for comparison
+    %% data plain
+    Note over P,G: On a match, restore the workspace and load the bundled editor</pre></details></section><section id="draw"><h1>What changes when I drag a shape?</h1><p>Move a database and its coordinates change. Rename the same shape and the YAML label changes too. Stable component IDs let the adapter carry forward model metadata.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="8">Normal path</option><option value="3" data-result="The adapter rejects the drawing. Attach both ends or restore the last valid diagram. The invalid change cannot publish.">Unattached arrow</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols5"><div class="actors"><b>draw.io</b><b>Controller</b><b>Model adapter</b><b>Graph worker</b><b>CodeMirror</b></div><button type="button" class="step request"><small>1</small><span class="route">draw.io → Controller</span><span class="message">Autosave XML</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step note"><small>2</small><span class="route">Decision</span><span class="message">Check the sending frame, origin, message size and event type</span> <span class="badge control">Local control</span></button><button type="button" class="step request"><small>3</small><span class="route">Controller → Model adapter</span><span class="message">XML plus prior project</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>4</small><span class="route">Model adapter → Controller</span><span class="message">YAML, layout and XML</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step request"><small>5</small><span class="route">Controller → Graph worker</span><span class="message">Send validated graph rows</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H700"/><path d="M690 2L700 9L690 16"/></svg></button><button type="button" class="step reply"><small>6</small><span class="route">Graph worker → Controller</span><span class="message">Mermaid or graph error</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step note"><small>7</small><span class="route">Decision</span><span class="message">Accept only the latest valid edit and start the save path</span> <span class="badge control">Local control</span></button><button type="button" class="step request"><small>8</small><span class="route">Controller → CodeMirror</span><span class="message">Refresh the selected file if needed</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>Moving a shape can preserve the original YAML byte for byte. Invalid XML or a rejected graph leaves the last accepted project in place. With the vault on, the app can also keep the rejected draft for recovery.</aside><p class="refs"><code>src/app.ts#commit</code> <code>src/model.ts#fromDrawio</code> <code>src/model.ts#graphRows</code> <code>src/graph.worker.ts</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant D as draw.io
+    participant P as Controller
+    participant M as Model adapter
+    participant G as Graph worker
+    participant C as CodeMirror
+    %% data plain
+    D-&gt;&gt;P: Autosave XML
+    %% data control
+    Note over D,C: Check the sending frame, origin, message size and event type
+    %% data plain
+    P-&gt;&gt;M: XML plus prior project
+    %% data plain
+    M--&gt;&gt;P: YAML, layout and XML
+    %% data plain
+    P-&gt;&gt;G: Send validated graph rows
+    %% data plain
+    G--&gt;&gt;P: Mermaid or graph error
+    %% data control
+    Note over D,C: Accept only the latest valid edit and start the save path
+    %% data plain
+    P-&gt;&gt;C: Refresh the selected file if needed</pre></details></section><section id="code"><h1>What happens when I edit YAML?</h1><p>CodeMirror submits a candidate on each text change. The adapter updates matching draw.io cells by ID and retains supported visual details such as styles and connector waypoints.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="8">Normal path</option><option value="2" data-result="Validation rejects the draft. The last valid drawing remains. Correct the duplicate ID to resume.">Duplicate component ID</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols5"><div class="actors"><b>CodeMirror</b><b>Controller</b><b>Model adapter</b><b>Graph worker</b><b>draw.io</b></div><button type="button" class="step request"><small>1</small><span class="route">CodeMirror → Controller</span><span class="message">Edited YAML</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step request"><small>2</small><span class="route">Controller → Model adapter</span><span class="message">Reconcile project</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>3</small><span class="route">Model adapter → Controller</span><span class="message">Model and revised XML</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step request"><small>4</small><span class="route">Controller → Graph worker</span><span class="message">Check rows and compile graph</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H700"/><path d="M690 2L700 9L690 16"/></svg></button><button type="button" class="step reply"><small>5</small><span class="route">Graph worker → Controller</span><span class="message">Generated Mermaid</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step note"><small>6</small><span class="route">Decision</span><span class="message">Ignore superseded results. Accept the current project and start saving.</span> <span class="badge control">Local control</span></button><button type="button" class="step request"><small>7</small><span class="route">Controller → draw.io</span><span class="message">Load the reconciled XML</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>8</small><span class="route">draw.io → Controller</span><span class="message">Load acknowledged</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>An unfinished YAML edit can fail before the graph worker runs. The editor displays the error and pauses publication. Fixing the text starts another pass. A valid project may still have blocking policy findings.</aside><p class="refs"><code>src/app.ts#loadEditor</code> <code>src/app.ts#commit</code> <code>src/app.ts#sendGraph</code> <code>src/model.ts#reconcile</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant C as CodeMirror
+    participant P as Controller
+    participant M as Model adapter
+    participant G as Graph worker
+    participant D as draw.io
+    %% data plain
+    C-&gt;&gt;P: Edited YAML
+    %% data plain
+    P-&gt;&gt;M: Reconcile project
+    %% data plain
+    M--&gt;&gt;P: Model and revised XML
+    %% data plain
+    P-&gt;&gt;G: Check rows and compile graph
+    %% data plain
+    G--&gt;&gt;P: Generated Mermaid
+    %% data control
+    Note over C,D: Ignore superseded results. Accept the current project and start saving.
+    %% data plain
+    P-&gt;&gt;D: Load the reconciled XML
+    %% data control
+    D--&gt;&gt;P: Load acknowledged</pre></details></section><section id="save"><h1>When is an edit safe to close?</h1><p>With the vault enabled, the controller queues local writes in order. The vault worker encrypts the project and workspace index. IndexedDB stores the sealed data and synchronization metadata.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="12">Normal path</option><option value="6" data-result="The transaction aborts and sync pauses. Keep the tab open and export a backup. On lock the app tries to offer an encrypted rescue copy.">Storage full</option><option value="6" data-result="The stored version changed in another tab. The write aborts. Export a copy before reloading the saved project.">Stale tab</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols4"><div class="actors"><b>Controller</b><b>Local store</b><b>Vault worker</b><b>IndexedDB</b></div><button type="button" class="step request"><small>1</small><span class="route">Controller → Local store</span><span class="message">Queue a snapshot</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M125 9H375"/><path d="M365 2L375 9L365 16"/></svg></button><button type="button" class="step request"><small>2</small><span class="route">Local store → Vault worker</span><span class="message">Seal the project</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H625"/><path d="M615 2L625 9L615 16"/></svg></button><button type="button" class="step reply"><small>3</small><span class="route">Vault worker → Local store</span><span class="message">AES-GCM record</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M625 9H375"/><path d="M385 2L375 9L385 16"/></svg></button><button type="button" class="step request"><small>4</small><span class="route">Local store → Vault worker</span><span class="message">Seal workspace index</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H625"/><path d="M615 2L625 9L615 16"/></svg></button><button type="button" class="step reply"><small>5</small><span class="route">Vault worker → Local store</span><span class="message">Encrypted index</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M625 9H375"/><path d="M385 2L375 9L385 16"/></svg></button><button type="button" class="step request"><small>6</small><span class="route">Local store → IndexedDB</span><span class="message">Compare stamp and write in one transaction</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H875"/><path d="M865 2L875 9L865 16"/></svg></button><button type="button" class="step reply"><small>7</small><span class="route">IndexedDB → Local store</span><span class="message">Committed or aborted</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M875 9H375"/><path d="M385 2L375 9L385 16"/></svg></button><button type="button" class="step reply"><small>8</small><span class="route">Local store → Controller</span><span class="message">Report save result</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H125"/><path d="M135 2L125 9L135 16"/></svg></button><button type="button" class="step note"><small>9</small><span class="route">Decision</span><span class="message">A successful save can schedule sync. A stale tab or failed write stops it.</span> <span class="badge control">Local control</span></button><button type="button" class="step request"><small>10</small><span class="route">Controller → Local store</span><span class="message">On lock, flush writes</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M125 9H375"/><path d="M365 2L375 9L365 16"/></svg></button><button type="button" class="step reply"><small>11</small><span class="route">Local store → Controller</span><span class="message">Queue drained</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H125"/><path d="M135 2L125 9L135 16"/></svg></button><button type="button" class="step note"><small>12</small><span class="route">Decision</span><span class="message">On success, stop workers, drop GitHub state and reload behind the lock</span> <span class="badge control">Local control</span></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>In a temporary session, edits stay in the tab unless you export or connect readable sync. If saving fails during lock, the app attempts an encrypted rescue download. Browser storage can still be cleared or lost.</aside><p class="refs"><code>src/app.ts#save</code> <code>src/app.ts#lockNow</code> <code>src/store.ts#save</code> <code>src/store.ts#write</code> <code>src/vault.ts#seal</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant P as Controller
+    participant S as Local store
+    participant V as Vault worker
+    participant D as IndexedDB
+    %% data plain
+    P-&gt;&gt;S: Queue a snapshot
+    %% data plain
+    S-&gt;&gt;V: Seal the project
+    %% data sealed
+    V--&gt;&gt;S: AES-GCM record
+    %% data plain
+    S-&gt;&gt;V: Seal workspace index
+    %% data sealed
+    V--&gt;&gt;S: Encrypted index
+    %% data sealed
+    S-&gt;&gt;D: Compare stamp and write in one transaction
+    %% data control
+    D--&gt;&gt;S: Committed or aborted
+    %% data control
+    S--&gt;&gt;P: Report save result
+    %% data control
+    Note over P,D: A successful save can schedule sync. A stale tab or failed write stops it.
+    %% data control
+    P-&gt;&gt;S: On lock, flush writes
+    %% data control
+    S--&gt;&gt;P: Queue drained
+    %% data control
+    Note over P,D: On success, stop workers, drop GitHub state and reload behind the lock</pre></details></section><section id="publish"><h1>When does GitHub receive a change?</h1><p>This example follows the first changed revision with encrypted sync and automatic pull requests enabled. The app waits about 2.2 seconds after scheduling. It checks for pending edits, storage errors, connectivity and blocking policies.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="16">Normal path</option><option value="1" data-result="A high or critical finding blocks this upload. The encrypted local save remains available. Review the finding under Explore → Policies.">Blocking policy</option><option value="8" data-result="A failed API call pauses sync. Check connectivity and reconnect after reviewing the remote state. A browser already offline would defer the request.">GitHub unavailable</option><option value="8" data-result="The tip differs from the checked commit. No new tree is written. Export a copy and compare the remote branch before reconnecting.">Branch moved</option><option value="13" data-result="The review branch exists but the PR is unconfirmed. Check GitHub for an existing PR before retrying.">PR request fails</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols5"><div class="actors"><b>Controller</b><b>Local checks</b><b>Vault worker</b><b>Git client</b><b>GitHub API</b></div><button type="button" class="step request"><small>1</small><span class="route">Controller → Local checks</span><span class="message">Check project rules</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step reply"><small>2</small><span class="route">Local checks → Controller</span><span class="message">No blocking findings</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>3</small><span class="route">Controller → Local checks</span><span class="message">Generate review docs</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step reply"><small>4</small><span class="route">Local checks → Controller</span><span class="message">Review documents</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>5</small><span class="route">Controller → Vault worker</span><span class="message">Seal project and documents</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>6</small><span class="route">Vault worker → Controller</span><span class="message">Encrypted review package</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>7</small><span class="route">Controller → Git client</span><span class="message">Publish one vault file</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H700"/><path d="M690 2L700 9L690 16"/></svg></button><button type="button" class="step request"><small>8</small><span class="route">Git client → GitHub API</span><span class="message">Check tip and repo</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>9</small><span class="route">GitHub API → Git client</span><span class="message">Expected private base</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H700"/><path d="M710 2L700 9L710 16"/></svg></button><button type="button" class="step request"><small>10</small><span class="route">Git client → GitHub API</span><span class="message">Create tree and commit</span> <span class="badge upload">GitHub API · sealed file</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step request"><small>11</small><span class="route">Git client → GitHub API</span><span class="message">Recheck destination</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step request"><small>12</small><span class="route">Git client → GitHub API</span><span class="message">Create review branch</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step request"><small>13</small><span class="route">Git client → GitHub API</span><span class="message">Open pull request</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>14</small><span class="route">GitHub API → Git client</span><span class="message">PR number</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H700"/><path d="M710 2L700 9L710 16"/></svg></button><button type="button" class="step reply"><small>15</small><span class="route">Git client → Controller</span><span class="message">Record the new revision</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step note"><small>16</small><span class="route">Decision</span><span class="message">Later edits update the same open PR in this connection. A reviewer merges it.</span> <span class="badge control">Local control</span></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>High or critical policy findings pause publication. A moved branch, changed repository or closed PR stops the update. A branch can survive a failed PR request. Direct sync skips the PR and generated review documents.</aside><p class="refs"><code>src/app.ts#schedule</code> <code>src/app.ts#push</code> <code>src/policy.ts#evaluate</code> <code>src/github.ts#publish</code> <code>src/github.ts#checkReview</code> <code>src/generate.ts#generate</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant P as Controller
+    participant L as Local checks
+    participant V as Vault worker
+    participant S as Git client
+    participant R as GitHub API
+    %% data plain
+    P-&gt;&gt;L: Check project rules
+    %% data control
+    L--&gt;&gt;P: No blocking findings
+    %% data plain
+    P-&gt;&gt;L: Generate review docs
+    %% data plain
+    L--&gt;&gt;P: Review documents
+    %% data plain
+    P-&gt;&gt;V: Seal project and documents
+    %% data sealed
+    V--&gt;&gt;P: Encrypted review package
+    %% data sealed
+    P-&gt;&gt;S: Publish one vault file
+    %% data api
+    S-&gt;&gt;R: Check tip and repo
+    %% data api
+    R--&gt;&gt;S: Expected private base
+    %% data upload
+    S-&gt;&gt;R: Create tree and commit
+    %% data api
+    S-&gt;&gt;R: Recheck destination
+    %% data api
+    S-&gt;&gt;R: Create review branch
+    %% data api
+    S-&gt;&gt;R: Open pull request
+    %% data api
+    R--&gt;&gt;S: PR number
+    %% data control
+    S--&gt;&gt;P: Record the new revision
+    %% data control
+    Note over P,R: Later edits update the same open PR in this connection. A reviewer merges it.</pre></details></section><section id="compare"><h1>Can I compare revisions without syncing?</h1><p>Compare only accepts a read-only token for a private repository. The example compares an encrypted branch against the current diagram. A second remote reference repeats the read path.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="11">Normal path</option><option value="5" data-result="Comparison stops. Check the branch, file and permissions. The open diagram and sync revision stay unchanged.">Revision unavailable</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols5"><div class="actors"><b>Compare view</b><b>Git reader</b><b>GitHub API</b><b>Vault worker</b><b>Local model</b></div><button type="button" class="step request"><small>1</small><span class="route">Compare view → Git reader</span><span class="message">Read a branch</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H300"/><path d="M290 2L300 9L290 16"/></svg></button><button type="button" class="step request"><small>2</small><span class="route">Git reader → GitHub API</span><span class="message">Verify private repo</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step request"><small>3</small><span class="route">Git reader → GitHub API</span><span class="message">Resolve branch tip</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>4</small><span class="route">GitHub API → Git reader</span><span class="message">Fixed commit SHA</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step request"><small>5</small><span class="route">Git reader → GitHub API</span><span class="message">Fetch tree and blob</span> <span class="badge api">GitHub API · metadata</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H500"/><path d="M490 2L500 9L490 16"/></svg></button><button type="button" class="step reply"><small>6</small><span class="route">GitHub API → Git reader</span><span class="message">Encrypted file</span> <span class="badge upload">GitHub API · sealed file</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M500 9H300"/><path d="M310 2L300 9L310 16"/></svg></button><button type="button" class="step reply"><small>7</small><span class="route">Git reader → Compare view</span><span class="message">Record and SHA</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M300 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>8</small><span class="route">Compare view → Vault worker</span><span class="message">Open the revision locally</span> <span class="badge sealed">Ciphertext</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H700"/><path d="M690 2L700 9L690 16"/></svg></button><button type="button" class="step reply"><small>9</small><span class="route">Vault worker → Compare view</span><span class="message">Project and saved Mermaid</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M700 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><button type="button" class="step request"><small>10</small><span class="route">Compare view → Local model</span><span class="message">Check graph and compare with current project</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M100 9H900"/><path d="M890 2L900 9L890 16"/></svg></button><button type="button" class="step reply"><small>11</small><span class="route">Local model → Compare view</span><span class="message">Diagram changes, YAML diff and affected callers</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M900 9H100"/><path d="M110 2L100 9L110 16"/></svg></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>The comparison reader has its own revision state. Viewing a diff leaves the active diagram and the sync conflict check unchanged. The impact list shows possible callers inferred from model links.</aside><p class="refs"><code>src/app.ts#visualDiff</code> <code>src/app.ts#inspect</code> <code>src/github.ts#at</code> <code>src/workspace.ts#preview</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant P as Compare view
+    participant S as Git reader
+    participant R as GitHub API
+    participant V as Vault worker
+    participant M as Local model
+    %% data control
+    P-&gt;&gt;S: Read a branch
+    %% data api
+    S-&gt;&gt;R: Verify private repo
+    %% data api
+    S-&gt;&gt;R: Resolve branch tip
+    %% data api
+    R--&gt;&gt;S: Fixed commit SHA
+    %% data api
+    S-&gt;&gt;R: Fetch tree and blob
+    %% data upload
+    R--&gt;&gt;S: Encrypted file
+    %% data sealed
+    S--&gt;&gt;P: Record and SHA
+    %% data sealed
+    P-&gt;&gt;V: Open the revision locally
+    %% data plain
+    V--&gt;&gt;P: Project and saved Mermaid
+    %% data plain
+    P-&gt;&gt;M: Check graph and compare with current project
+    %% data plain
+    M--&gt;&gt;P: Diagram changes, YAML diff and affected callers</pre></details></section><section id="review"><h1>Where do the security findings come from?</h1><p>Explore works from the accepted model. The same directed links that describe dependencies also determine the paths shown from public entry points to sensitive components.</p><div class="player">
+    <div class="toolbar"><label>Simulation <select class="scenario"><option value="10">Normal path</option><option value="4" data-result="The link is marked unknown. Review the declarations at both ends. Analysis and export remain available. This walkthrough stops at the warning.">Missing trust zones</option></select></label>
+    <div class="controls"><button class="prev">Back</button><button class="play">Play</button><button class="next">Next</button><button class="reset">Reset</button></div></div>
+    <output aria-live="polite"></output><div class="sequence cols4"><div class="actors"><b>Explore</b><b>STRIDE rules</b><b>Graph analysis</b><b>Assessment</b></div><button type="button" class="step request"><small>1</small><span class="route">Explore → STRIDE rules</span><span class="message">Analyze current model</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M125 9H375"/><path d="M365 2L375 9L365 16"/></svg></button><button type="button" class="step request"><small>2</small><span class="route">STRIDE rules → Graph analysis</span><span class="message">Trace entry points</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H625"/><path d="M615 2L625 9L615 16"/></svg></button><button type="button" class="step reply"><small>3</small><span class="route">Graph analysis → STRIDE rules</span><span class="message">Reachable services and data</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M625 9H375"/><path d="M385 2L375 9L385 16"/></svg></button><button type="button" class="step note"><small>4</small><span class="route">Decision</span><span class="message">Check zones, exposure, authentication, transport and storage declarations</span> <span class="badge control">Local control</span></button><button type="button" class="step reply"><small>5</small><span class="route">STRIDE rules → Explore</span><span class="message">Findings and paths</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H125"/><path d="M135 2L125 9L135 16"/></svg></button><button type="button" class="step request"><small>6</small><span class="route">Explore → Assessment</span><span class="message">Request assessment export</span> <span class="badge control">Local control</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M125 9H875"/><path d="M865 2L875 9L865 16"/></svg></button><button type="button" class="step request"><small>7</small><span class="route">Assessment → STRIDE rules</span><span class="message">Recompute findings for this model</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M875 9H375"/><path d="M385 2L375 9L385 16"/></svg></button><button type="button" class="step reply"><small>8</small><span class="route">STRIDE rules → Assessment</span><span class="message">STRIDE prompts and related ATT&amp;CK tactics</span> <span class="badge plain">Readable data</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M375 9H875"/><path d="M865 2L875 9L865 16"/></svg></button><button type="button" class="step note"><small>9</small><span class="route">Decision</span><span class="message">Combine these with policy results and self-assessed SHB controls</span> <span class="badge control">Local control</span></button><button type="button" class="step reply"><small>10</small><span class="route">Assessment → Explore</span><span class="message">Readable JSON for download</span> <span class="badge export">Readable export</span><svg viewBox="0 0 1000 18" aria-hidden="true"><path class="line" d="M875 9H125"/><path d="M135 2L125 9L135 16"/></svg></button><div class="failure" hidden></div></div><p class="fine">Illustration only. No project or GitHub access. Select any message to jump to it.</p></div><aside>An unknown zone is a gap in the model. A path is a reason to investigate. Neither proves an exploitable route. No service is contacted to verify the controls. Treat the exported assessment as sensitive.</aside><p class="refs"><code>src/explore.ts</code> <code>src/threats.ts#threats</code> <code>src/threats.ts#assessment</code> <code>src/analysis.ts#analyze</code> <code>src/review.ts#report</code></p><details><summary>Mermaid source</summary><pre>sequenceDiagram
+    participant U as Explore
+    participant T as STRIDE rules
+    participant A as Graph analysis
+    participant E as Assessment
+    %% data plain
+    U-&gt;&gt;T: Analyze current model
+    %% data plain
+    T-&gt;&gt;A: Trace entry points
+    %% data plain
+    A--&gt;&gt;T: Reachable services and data
+    %% data control
+    Note over U,E: Check zones, exposure, authentication, transport and storage declarations
+    %% data plain
+    T--&gt;&gt;U: Findings and paths
+    %% data control
+    U-&gt;&gt;E: Request assessment export
+    %% data plain
+    E-&gt;&gt;T: Recompute findings for this model
+    %% data plain
+    T--&gt;&gt;E: STRIDE prompts and related ATT&amp;CK tactics
+    %% data control
+    Note over U,E: Combine these with policy results and self-assessed SHB controls
+    %% data export
+    E--&gt;&gt;U: Readable JSON for download</pre></details></section><section id="lifecycle">
+  <h1>What leaves my device?</h1>
+  <p>
+    Choose a sync mode to see the data a repository reader can access. This
+    selector only changes the explanation.
+  </p>
+  <label
+    >Storage and publication
+    <select id="mode">
+      <option value="local">Vault · local only</option>
+      <option value="encrypted">Vault · GitHub sync</option>
+      <option value="readable">Readable GitHub sync</option>
+      <option value="temporary">Temporary session</option>
+    </select></label
+  >
+  <div class="data">
+    <h2>01 &nbsp; In the editor</h2>
+    <p>
+      After opening a diagram, the controller, code view and embedded editor
+      work with readable data. The graph worker receives selected fields. A
+      malicious update or compromised browser could read the unlocked project.
+    </p>
+    <h2>02 &nbsp; On this device</h2>
+    <p data-modes="local encrypted">
+      The vault worker encrypts project records and the workspace index.
+      IndexedDB also holds bookkeeping such as revision and dirty state. Older
+      readable copies need migration. A persistent storage grant reduces
+      eviction risk but does not replace a backup.
+    </p>
+    <p data-modes="temporary readable">
+      With the vault disabled, edits stay in the tab until you export or publish
+      them. Closing the tab can lose unsaved work. The app cache only holds
+      editor assets.
+    </p>
+    <h2>03 &nbsp; Across the network</h2>
+    <p data-modes="temporary local">
+      This mode makes no GitHub project writes. The static host still receives
+      requests for initial installation and updates. Compare only can read a
+      private revision when you explicitly connect.
+    </p>
+    <p data-modes="encrypted">
+      HTTPS carries one <code>diagram-inator.vault</code> file. Automatic review
+      includes generated documents inside the encrypted record. Repository
+      readers see commit metadata, file sizes and timing. Review content in the
+      unlocked editor.
+    </p>
+    <p data-modes="readable">
+      HTTPS protects the transfer. Repository readers can read the YAML, layout,
+      native drawing and Mermaid. Automatic review adds Markdown, SVG, PlantUML,
+      validation JSON and assessment JSON. Direct commits can leave older
+      generated docs unchanged.
+    </p>
+    <h2>04 &nbsp; After the session</h2>
+    <p data-modes="encrypted readable">
+      A session token is used for authorized requests. Disconnecting ends the
+      connection. Repository history and outstanding pull requests remain.
+      Merging is a separate GitHub action.
+    </p>
+    <p data-modes="encrypted local">
+      Locking normally drains local writes, stops both workers and reloads the
+      app. A storage failure can require an encrypted rescue download.
+    </p>
+    <p data-modes="temporary">
+      Export a copy before leaving if you need the project again.
+    </p>
+  </div>
+  <aside>
+    Project bundles, readable documents and assessments can include sensitive
+    details even when exported from a vault. Keep them private. Use an encrypted
+    backup for recovery.
+  </aside>
+  <p class="pills">
+    <a href="#save">Save and lock ↗</a><a href="#publish">GitHub review ↗</a
+    ><a href="#compare">Read-only diff ↗</a>
+  </p>
+</section>
+<section id="decisions"><h1>Architecture decisions</h1><p>These records explain the choices behind the current design and where the tradeoffs appear.</p><details><summary>ADR-01 · Keep meaning separate from appearance</summary><p>YAML describes components and relationships. Layout and draw.io XML preserve positions and visual details. Mermaid is derived from graph rows.</p><p>Moving a shape can preserve YAML exactly. Native groups, extra layers and unsupported XML cannot always be represented by the model.</p><code>src/model.ts#fromDrawio</code> · <a href="#draw">View sequence ↗</a></details><details><summary>ADR-02 · Validate away from the editor</summary><p>A dedicated worker compiles the integrity-checked Wasm engine. The controller accepts the latest valid result and can keep rejected drafts in the vault.</p><p>Worker time and memory limits protect responsiveness. A graph can be rejected for its size or validation time.</p><code>src/runtime.ts#runGraph</code> · <a href="#code">View sequence ↗</a></details><details><summary>ADR-03 · Separate the app cache from the vault</summary><p>Cache only listed static assets. Encrypt vault payloads locally and check the stored version before writing to IndexedDB.</p><p>The editor must handle readable data during use. Browser storage can be evicted and other scripts on the same origin share its trust boundary.</p><code>src/store.ts#write</code> · <a href="#save">View sequence ↗</a></details><details><summary>ADR-04 · Make GitHub publication explicit</summary><p>A connected session can publish readable files or a sealed record. Review mode creates a pull request and generates documentation locally.</p><p>Encrypted reviews need a local reader. GitHub history still exposes metadata. Local policy checks require separate protected rules for mandatory enforcement.</p><code>src/github.ts#publish</code> · <a href="#publish">View sequence ↗</a></details><details><summary>ADR-05 · Ship the explorer as an offline document</summary><p>Build the component map and sequence diagrams from reviewed files. Only the prebuilt page and its public example model enter the app cache.</p><p>The walkthrough can illustrate selected paths without access to a project. References and generated files are checked automatically. Behavior and descriptions still need human review.</p><code>src/sw.js</code> · <a href="#launch">View sequence ↗</a></details></section></article></main><script>"use strict";
+const all = (s, root = document) => [...root.querySelectorAll(s)];
+const pick = document.getElementById("component");
+function show() {
+  const key = location.hash.slice(1),
+    node = key.startsWith("node-") ? key : "node-app";
+  const current =
+    all("section").find((s) => s.id === key) || document.getElementById("map");
+  for (const s of all("section")) s.hidden = s !== current;
+  for (const a of all("nav a"))
+    a.setAttribute(
+      "aria-current",
+      a.hash === "#" + current.id ? "page" : "false",
+    );
+  pick.value = all("option", pick).some((o) => "node-" + o.value === node)
+    ? node.slice(5)
+    : "app";
+  for (const card of all(".card"))
+    card.hidden = card.id !== "node-" + pick.value;
+  for (const n of all("[data-node]"))
+    n.classList.toggle("selected", n.dataset.node === pick.value);
+  if (current.id === "map" && key.startsWith("node-")) {
+    document.querySelector(".inspect").scrollIntoView({ block: "nearest" });
+  } else window.scrollTo(0, 0);
+  document.title =
+    current.querySelector("h1").textContent + " · Inside diagram-inator";
+}
+pick.onchange = () => (location.hash = "node-" + pick.value);
+window.addEventListener("hashchange", show);
+show();
+
+let stopPlaying = () => {};
+window.addEventListener("hashchange", () => stopPlaying());
+window.addEventListener("pagehide", () => stopPlaying());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopPlaying();
+});
+for (const player of all(".player")) {
+  const get = (s) => player.querySelector(s);
+  const rows = all(".step", player),
+    failure = get(".failure"),
+    stage = get(".sequence"),
+    choice = get(".scenario");
+  let timer,
+    active = 0,
+    steps = [];
+  const pause = () => {
+    clearInterval(timer);
+    timer = undefined;
+    get(".play").textContent = active === steps.length - 1 ? "Replay" : "Play";
+  };
+  function activate(index) {
+    active = index;
+    const row = steps[active];
+    for (const item of [...rows, failure])
+      item.setAttribute("aria-current", item === row ? "step" : "false");
+    const text =
+      row === failure
+        ? row.textContent
+        : row.querySelector(".route").textContent +
+          " · " +
+          row.querySelector(".message").textContent;
+    get("output").textContent = `${index + 1} / ${steps.length}   ·   ${text}`;
+    get(".prev").disabled = index === 0;
+    get(".next").disabled = index === steps.length - 1;
+    if (get(".next").disabled || !timer) pause();
+    const top =
+      row.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+    const head = get(".actors").offsetHeight;
+    if (index === 0) stage.scrollTop = 0;
+    else if (top < head || top + row.offsetHeight > stage.clientHeight)
+      stage.scrollTop += top - head - 15;
+  }
+  function reset() {
+    pause();
+    const selected = choice.selectedOptions[0];
+    const limit = Number(selected.value);
+    rows.forEach((row, i) => (row.hidden = i >= limit));
+    steps = rows.slice(0, limit);
+    failure.hidden = !selected.dataset.result;
+    if (!failure.hidden) {
+      failure.textContent =
+        selected.textContent + " — " + selected.dataset.result;
+      steps.push(failure);
+    }
+    activate(0);
+  }
+  choice.onchange = reset;
+  get(".reset").onclick = reset;
+  rows.forEach(
+    (row, i) =>
+      (row.onclick = () => {
+        pause();
+        activate(i);
+      }),
+  );
+  get(".prev").onclick = () => {
+    pause();
+    activate(active - 1);
+  };
+  get(".next").onclick = () => {
+    pause();
+    activate(active + 1);
+  };
+  get(".play").onclick = () => {
+    if (timer) return pause();
+    stopPlaying();
+    stopPlaying = pause;
+    if (active === steps.length - 1) activate(0);
+    get(".play").textContent = "Pause";
+    timer = setInterval(() => activate(active + 1), 1900);
+  };
+  reset();
+}
+
+const security = document.getElementById("security");
+security.onclick = () => {
+  const enabled = document.body.classList.toggle("secure");
+  security.setAttribute("aria-pressed", String(enabled));
+  security.textContent = enabled ? "✓ Security overlay" : "Security overlay";
+};
+const mode = document.getElementById("mode");
+mode.onchange = () => {
+  for (const item of all("[data-modes]"))
+    item.hidden = !item.dataset.modes.split(" ").includes(mode.value);
+};
+mode.onchange();
+</script></body></html>
