@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wERn0U8/odB/vy7CFLApNItD/FiMqkcJMuHrtl5vh2Q=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NDiqKFEt24UtAC3choJ8ncsWELO5O3ie9D+lwPhfKk4=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1587,6 +1587,48 @@ dialog.workspace {
     min-height: 44px;
   }
 }
+.worldFrame svg {
+  width: 100%;
+  height: min(40vh, 370px);
+  background: #f6f7fc;
+  border-radius: 12px;
+  padding: 12px;
+}
+.land .worldFrame svg text {
+  fill: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .worldFrame svg {
+    animation: landpulse 0.45s ease-out;
+  }
+}
+.worldTable {
+  overflow: auto;
+  max-height: 48vh;
+}
+.worldTable table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.worldTable th,
+.worldTable td {
+  text-align: left;
+  padding: 9px 13px;
+  border-bottom: 1px solid #e6e9f4;
+  min-width: 100px;
+}
+.worldTable thead th {
+  background: #f1f0ff;
+  color: #4130a3;
+  position: sticky;
+  top: 0;
+}
+.land input[type="range"] {
+  width: 100%;
+  accent-color: #5134b8;
+}
 
     </style>
   </head>
@@ -1699,7 +1741,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-IG3feI3awhXXB+VoEuWVdrvFOZodiqzLxeapiOF4O8U=";
+      s.integrity="sha256-nbkfRjlOvXZtA0g4Z+xbqXD7cbXVeCj2xgMD8CH/6YA=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
