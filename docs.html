@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 4.0.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 4.0.1</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -380,7 +380,7 @@ relationships:
           the GitHub API.</dd></div>
           <div><dt>Messages and imports</dt><dd>The parent checks the sending
           window, origin, event and message size. XML checks reject document
-          types, malformed graphs, unsupported layers and duplicate cell IDs.
+          types, malformed graphs, broken parent or endpoint references, cyclic hierarchies and duplicate cell IDs.
           Import only trusted files. Native rendering can happen before these
           checks.</dd></div>
           <div><dt>Storage</dt><dd>Unlocked diagrams are readable in memory.
@@ -727,6 +727,8 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>4.0.1 · Nested draw.io import and draft recovery</h3>
+        <p>Open single-page groups, tables and additional layers without flattening. Check Import notes for drawing-only details. Download a rejected draft before restoring or retry it after an upgrade.</p>
         <h3>4.0.0 · The Tri-State Area</h3>
         <p>Connect projects, search the component registry, trace dependencies across applications, track lifecycle and export a private offline documentation portal.</p>
         <h3>3.9.0 · Intelligence-Inator</h3>
@@ -953,19 +955,39 @@ relationships:
       <section id="limits">
         <h2>What the converter supports</h2>
         <p>
-          Use one page, flat shapes on the default layer and one directed
-          connector per pair with both ends attached. Groups, containers, free
-          arrows, self-links and multiple pages are outside this version's
-          model. Use up to 300 components, 1,000 relationships and 120
-          characters per label. GitHub sync supports XML up to 2 MB. Remote
-          images and online-only libraries are unavailable. Keep original files
-          when importing complex diagrams.
+          Choose <b>project name → Import file</b> for a trusted, single-page
+          draw.io design. Keep the original file. Groups, containers, tables,
+          labels, layers and routing stay in the native XML. Review <b>Import
+          notes</b> before relying on analysis or sharing a file. Hidden layers
+          can contain private information.
         </p>
         <p>
-          Supported shapes keep their native styles, sizes and connector
-          waypoints. Changing a label may replace its rich-text formatting.
-          Structural changes in draw.io can reformat YAML and remove comments.
-          Changing an ID is treated as removing and adding a component.
+          Ordinary shapes and connected table cells become components.
+          Group frames, table structure, annotations and relative ports normally
+          stay in the drawing unless connected or explicitly marked with
+          <code>archType</code>. The first attached connector between two
+          components provides the relationship. Parallel, reverse, free-ended
+          and self-linked arrows stay in the drawing. Free ends need a point.
+          Grouping alone does not declare a C4 parent or a trust boundary.
+          Use draw.io to remove containers with children or connectors with
+          extra labels. The layout file records canvas coordinates. Native child positions stay relative to their parents.
+        </p>
+        <p>
+          Limits per page are 1,302 native cells including layers and labels,
+          64 levels, 300 modeled components and 1,000 relationships.
+          Long native labels use a 120-character preview in YAML. Editing a
+          label in YAML replaces its full native text and may change rich
+          formatting. Use a project bundle or an encrypted backup to keep the
+          drawing. YAML alone cannot recreate drawing-only details.
+          GitHub sync supports XML up to 2 MB. Remote images and online-only
+          libraries are unavailable.
+        </p>
+        <p>
+          If the embedded editor rejects a change, choose <b>Download draft</b>
+          to keep the raw, readable XML privately. <b>Retry import</b> rechecks
+          it, including a rejected draft recovered from an older vault.
+          <b>Restore diagram</b> discards those edits and reloads the last valid
+          version. Save work before closing a temporary session or updating.
         </p>
         <p>
           Includes the open-source draw.io editor v33.0.9.

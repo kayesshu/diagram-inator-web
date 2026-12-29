@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ic0ba7UNjp+mQE307qKbO/I7trKOJf4TcxQ08mEQmxE=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uLl/E0NTQ6QnY+EHbP/neLl/5V/LoJwfTvEYL9qgIlc=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1757,6 +1757,33 @@ dialog.workspace {
     justify-content: flex-start;
   }
 }
+#drawingInfo,
+#recoverXml,
+#retryXml {
+  color: #5134b8;
+  font-size: 12px;
+  text-decoration: underline;
+  padding: 2px 6px;
+  min-height: 28px;
+}
+#drawError {
+  max-width: calc(100% - 16px);
+  max-height: 40%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#drawError button {
+  display: inline-flex;
+}
+@media (max-width: 680px) {
+  footer:has(#drawingInfo:not([hidden])) #links {
+    display: none;
+  }
+  #drawingInfo {
+    font-size: 10px;
+    padding: 0;
+  }
+}
 
     </style>
   </head>
@@ -1851,7 +1878,7 @@ dialog.workspace {
     </main>
     <footer>
       <span id="valid"></span><i></i><span id="count"></span
-      ><span id="links"></span><span class="space"></span
+      ><span id="links"></span><button hidden id="drawingInfo" type="button">Import notes</button><span class="space"></span
       ><span id="offline">Local build</span><span id="pos"></span><i></i
       ><span id="language">YAML</span>
     </footer>
@@ -1869,7 +1896,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-qrpb3CRxdac2pUdUBx/35xGz/nwpg9EGnhx4CzF86cQ=";
+      s.integrity="sha256-kUlzzxdZ6glXziRwd51A4Cq8GsZJVQH3nGcmOa+mkVo=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
