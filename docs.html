@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 4.6.1</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 4.7.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -677,6 +677,7 @@ relationships:
       </section>
       <section id="policies">
         <h2>Architecture policies</h2>
+        <p>In Inator Land → Packs, preview, append and export portable policy YAML. Component conditions also accept boolean values for <code>backup</code> (a route is recorded), <code>targets</code> (both RPO and RTO), <code>monitoring</code> and <code>priced</code>. These check declarations only.</p>
         <p>Open the project menu and choose <b>Policies → Try starter rules</b>. Preview findings before choosing <b>Apply to YAML</b>. Use <b>Explore → Policies</b> to see affected components. To fix a missing transport declaration, choose the source under <b>Explore → Security &amp; SHB → Security properties</b>, verify the connection, set its transport and apply the edit. A protocol name alone is insufficient evidence.</p>
         <pre>policies:
   - id: SEC-001
@@ -727,6 +728,8 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>4.7.0 · Rule-Inator</h3>
+        <p>Import, preview, append and download policy packs. Check backup routes, recovery targets, monitoring and price coverage in the existing publication gate.</p>
         <h3>4.6.1 · Device import fix</h3>
         <p>The offline package includes the missing draw.io file dialog. Use File → Import from → Device to insert on the current canvas. Use project name → Import file to open a complete drawing including multiple pages. Browser shows legacy draw.io files and a local picker.</p>
         <h3>4.6.0 · Cost-Inator</h3>
