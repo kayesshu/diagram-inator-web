@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 3.0.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 3.1.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -220,6 +220,7 @@
 <h3>Simulation</h3><p>Choose an outage and starting component. Group scenarios affect every matching certificate group, subnet, identity or region. A standby outside the affected group must also be independent of that group. Caller impact propagates one dependency hop per wave. Extra requests assume all degraded callers exhaust their retry budgets. Parallel recovery uses the largest declared target and stays unknown if any are missing. Results are estimates.</p>
 <h3>Security</h3><p>Assign SHB controls, inspect declared trust boundaries and export a prioritized remediation list. Compare an earlier workbench assessment with the same project name. Findings are matched by component ID, severity and message. A removed component can make a finding disappear. Verify evidence independently.</p>
 <h3>Twin</h3><p>The digital twin combines your project declarations and local analysis. Select a component to follow dependencies, C4 relationships, sequences, security concerns and simulation inputs. Time Machine and GitHub use your existing vault and sync options. This is a model, without live telemetry.</p>
+<h3>Infrastructure</h3><p>Load one reviewed file. The static importer reads Terraform resource headers or JSON resources, Bicep resource headers, CloudFormation resources and DependsOn, Compose services and depends_on, Kubernetes objects and matching Service selectors, rendered Helm manifests, OpenAPI operations, CycloneDX components and SPDX JSON packages. No templates, expressions, external references or live providers are evaluated. Unsupported content, unresolved links, Kubernetes Secrets and ConfigMaps are skipped. Compare by generated iac- IDs and export drift for review. Only new items are appended. Collision suffixes depend on input order. Remove secrets and review extracted names before syncing.</p>
 </section>
 <section id="inside"><h2>Inside diagram-inator</h2><p><a href="inside.html">Explore the runtime map and seven sequences</a>. Select a component or choose it from the list. Expand the Mermaid source or download the public architecture model to open a copy in the editor. Back up unsaved work before importing.</p>
         <p>Try <a href="inside.html#publish">GitHub review</a>. Choose <b>Branch moved</b> under Simulation, then Play. Use Back, Next or select a message to step manually. Reset returns to the start of the selected scenario. Choose Normal path to see the complete sequence. On narrow screens each row names its sender and recipient.</p>
@@ -718,6 +719,8 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>3.1.0 · Infrastructure import</h3>
+        <p>Preview static resource declarations and compare them with your model before applying additions.</p>
         <h3>3.0.0 · Architecture digital twin</h3>
         <p>Navigate profiles, relationships, sequences, security and history from one component map.</p>
         <h3>2.9.0 · Security workbench</h3>
