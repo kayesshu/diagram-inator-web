@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v5G/59HHt84zcRYY1J3hJVcXr18QEPlwfcQ8WxomlP4=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EgXEFmpw7E93uxKL1Kd70XZ+xQFCWSUejihX4TH6Jn0=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1321,6 +1321,9 @@ dialog.workspace {
 .land .metrics div{background:#f4f2ff;color:#51468f;padding:12px;border-radius:12px;font-size:13px}
 .land .metrics strong{display:block;font-size:21px;color:#38218b}
 .land input[type=file]{max-width:100%;width:100%;padding:6px}
+.land #l-record .metrics strong{font-size:14px;margin-top:5px}
+.land button{max-width:100%;height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere}
+.land nav button{white-space:nowrap}
 
     </style>
   </head>
@@ -1433,7 +1436,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-wbYKuMPR5ky4lu0WWEmFbX2Va1MV4bGrHaNCs6MdSHg=";
+      s.integrity="sha256-JPxO4Zsetzt/flPaSSm5ndqBKpE6P2P4RjoTIecOer8=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
