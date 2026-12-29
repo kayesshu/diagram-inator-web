@@ -197,6 +197,8 @@
         </p>
       </div>
       <nav>
+        <a href="#changelog">Changelog · 1.7.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#hardening">draw.io hardening</a>
         <a href="#analysis">Analysis</a><a href="#views">C4 diagrams</a
         ><a href="#review">Security &amp; SHB</a>
         <a href="#portable">Unlock &amp; transfer</a>
@@ -329,6 +331,42 @@ relationships:
           last valid model available. Repair the input, use native Undo, or
           restore the valid version. Only valid changes enter automatic sync.
         </p>
+      </section>
+      <section id="hardening">
+        <h2>How we hardened draw.io</h2>
+        <p>diagram-inator bundles draw.io 33.0.9 on the same origin as the
+        app. The frame and the parent can access the same origin. Trust the
+        editor, the publisher and other apps on that hostname before unlocking
+        sensitive content. For sensitive work use a dedicated controlled origin.</p>
+        <dl class="facts">
+          <div><dt>Source and updates</dt><dd>We pin the upstream ZIP by
+          SHA-256, copy selected paths, check the resulting editor tree and
+          verify the offline assets before activating an update. A compromised
+          publisher could replace both the files and their checks.</dd></div>
+          <div><dt>Execution</dt><dd>The parent pins its loader, checks the
+          JavaScript and Wasm, and refuses embedding in another page. The graph
+          worker stops stalled requests after two seconds and limits Wasm memory
+          to 32 MiB. This limit excludes the editor and browser heap.</dd></div>
+          <div><dt>Editor resources</dt><dd>The local frame starts in offline
+          mode with plugins disabled. Its content policy restricts scripts to
+          the same origin and permits Wasm compilation. Image and connection
+          sources are limited to that origin, data and blob URLs. Form submission,
+          objects and base URL changes are blocked. The parent can also contact
+          the GitHub API.</dd></div>
+          <div><dt>Messages and imports</dt><dd>The parent checks the sending
+          window, origin, event and message size. XML checks reject document
+          types, malformed graphs, unsupported layers and duplicate cell IDs.
+          Import only trusted files. Native rendering can happen before these
+          checks.</dd></div>
+          <div><dt>Storage</dt><dd>Unlocked diagrams are readable in memory.
+          The vault worker encrypts local project saves. The offline cache holds
+          application assets. Readable exports, clipboard copies and old Git
+          revisions require separate protection.</dd></div>
+        </dl>
+        <p>Use a locked, encrypted device, keep the vault enabled and review the
+        <a href="#security">strongest settings</a>. Test with a disposable drawing.
+        Wait for Offline ready, reopen offline, then lock and verify that
+        reopening requires an unlock secret or registered passkey.</p>
       </section>
       <section id="security">
         <h2>Security controls and strongest settings</h2>
@@ -481,7 +519,7 @@ relationships:
           retiring it. No transfer includes that local binding.
         </p>
         <p>
-          To copy a saved vault, use <b>Share encrypted vault</b> with a trusted
+          To copy the active encrypted project, use <b>Share encrypted vault</b> with a trusted
           destination, or <b>Download for transfer</b> if file sharing is
           unavailable. Choose Restore backup on the other device and verify it
           locally. Send unlock secrets separately. This explicit action creates
@@ -588,12 +626,44 @@ relationships:
           </li>
         </ol>
       </section>
+      <section id="workspace">
+        <h2>Workspace · projects on this device</h2>
+        <p>Enable the vault, then tap the project name at the top left and choose <b>Workspace</b>. The first time you unlock a single-project vault, that diagram becomes your first project. No file migration or new credentials are needed.</p>
+        <ol>
+          <li>Choose <b>New project</b> for a blank canvas. From the project menu, <b>Import file</b> and <b>Load example</b> also add separate projects. In a temporary session these actions still replace the open diagram.</li>
+          <li>Choose <b>Organize</b>, enter a folder name and comma-separated tags, then save. Star important projects to put them first. Search matches names, folders and tags. Previews are generated locally from decrypted models. Closing the panel removes them from the page.</li>
+          <li>Disconnect GitHub and finish saving before switching or restoring. Choose <b>Open</b> on another card to switch. To delete an inactive project and all its local snapshots, choose <b>Organize → Delete</b> and confirm. This cannot be undone.</li>
+        </ol>
+        <p><b>One vault, one set of credentials.</b> Projects, folder names, tags and the timeline index are encrypted. Storage inspection can still reveal ciphertext sizes, record counts and changes. Storage estimates cover the whole origin. The same passphrase or recovery key unlocks all projects here. Keep unlock secrets private.</p>
+        <p><b>Back up each project separately.</b> GitHub sync, encrypted downloads and device transfer include the active project only. Folders, tags, favorites, other diagrams and local history stay here. Use a separate branch or repository for each project. Restoring a backup into an unlocked vault adds a project under the current vault’s credentials. In a fresh profile the backup’s credentials become the vault credentials.</p>
+        <p>Close older editor tabs before upgrading. An older version can overwrite the workspace when it saves. Clearing site data can erase every project and snapshot. Request persistence in Settings and keep independent encrypted copies of important diagrams.</p>
+      </section>
+      <section id="timeline">
+        <h2>Time Machine · local history</h2>
+        <p>After a saved change, open the project menu and choose <b>Time Machine</b>. Drag the slider from oldest to newest. The preview shows what changed <b>from the selected snapshot to today’s diagram</b>. Green marks additions, red marks removals and amber marks edits or moves. Check the text list for relationship changes and expand the comparison for YAML, layout and XML status.</p>
+        <p>Choose <b>Restore this version</b> and confirm to make that validated model current. The previous version goes into local history subject to the same limits. Restore it again to reverse the change. The timeline does not restore your editor’s undo stack, account settings or rejected drafts.</p>
+        <p>Keep up to 20 previous versions per project within a shared 16 MB limit on encoded snapshot data. Larger or older versions may be skipped. Current projects are kept separately. A keystroke that produces valid YAML can create a version. This is a short editing history. Use encrypted backups for longer retention.</p>
+      </section>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <h3>1.7.0 · Workspace, Time Machine and the Inator</h3>
+        <ul>
+          <li>Added <a href="#workspace">Workspace</a> and <a href="#timeline">Time Machine</a>, the two remaining roadmap features. Existing encrypted project backups still open.</li>
+          <li>Added the <a href="#hardening">draw.io hardening guide</a>, including what the embedded editor can access while the vault is unlocked.</li>
+          <li>Tap the purple ray gun beside Explore. Dr. Doofenshmirtz fires the Diagram-Inator and scatters copies of your labels for ten seconds. Tap anywhere or press Escape to skip. The effect runs locally, leaves the model untouched and uses a short still scene with reduced motion.</li>
+        </ul>
+        <p>Dr. Heinz Doofenshmirtz artwork © Disney. <a href="https://en.wikipedia.org/wiki/File:Heinz_Doofenshmirtz.png" target="_blank" rel="noopener noreferrer">Artwork source</a>. Third-party artwork is excluded from the software license.</p>
+        <h3>1.6.0 · Explore and portability</h3>
+        <p>Added optional passkey unlock, encrypted device transfer and mobile presentation. Explore brought dependency analysis, failure simulation, C4 views and local security and SHB reviews together.</p>
+        <h3>Earlier releases</h3>
+        <p>Bundled draw.io and the WebAssembly graph engine, added offline installation, hardened editor loading, introduced encrypted local saves and recovery, and added optional persistent browser storage.</p>
+      </section>
       <section id="device">
         <h2>Device storage inside the PWA</h2>
         <p>
           Choose this option to edit offline without a cloud account, device
-          folder or exported diagram. The encrypted vault holds one working
-          project in IndexedDB. Leave GitHub disconnected. The offline cache
+          folder or exported diagram. The encrypted vault holds your workspace
+          in IndexedDB. Leave GitHub disconnected. The offline cache
           holds the editor and Help.
         </p>
         <ol class="steps">
@@ -636,7 +706,7 @@ relationships:
       <section id="vault">
         <h2>Enable the vault or migrate an older save</h2>
         <p>
-          One vault holds one working project. Check that the intended project
+          One vault can hold multiple projects. Check that the intended project
           is visible, back up any other work and close all other editor tabs.
           Disconnect readable GitHub sync first. If you already have a vault,
           choose <b>Restore backup</b> or <b>Open GitHub vault</b> instead of
@@ -666,7 +736,7 @@ relationships:
             profile using
             <b>Settings → Restore backup</b>. Enter your passphrase or check
             <b>Use recovery key</b> and enter the saved key. Compare the model
-            before replacing the local project. Reopen with the same secret.
+            before importing. Reopen with the backup secret in a new profile.
           </li>
           <li>
             Use the lock icon when leaving. The default lock timers are five
@@ -677,9 +747,8 @@ relationships:
           </li>
         </ol>
         <p>
-          If you keep only a PWA copy, starting another project can replace it.
-          Export an encrypted backup first if you need to keep it. The project
-          menu replaces the current working copy. Plaintext exports, clipboard
+          Starting another project keeps existing vault projects on this device.
+          Export an encrypted backup of each project you need to keep. Plaintext exports, clipboard
           copies and screenshots leave the vault. If device storage fails, keep
           the tab open and download a recovery copy. Treat browser storage as
           replaceable.
@@ -743,7 +812,7 @@ relationships:
       <section id="files">
         <h2>Backups and files</h2>
         <p>
-          The vault stores one encrypted working project per browser origin.
+          The vault stores an encrypted workspace per browser origin.
           Clearing site data, private browsing and storage eviction can lose it.
           Use one tab at a time. Prefer <code>.vault</code> backups in encrypted
           mode. A readable <code>.arch</code> is a ZIP containing the model,

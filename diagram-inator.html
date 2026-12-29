@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G7NMvqnogLPgCRLFnic4vSqQ733DrOs2L8TWwNDTULM=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3GnF94+LNOSmLA89ExPYcFOirSObZN2DyHX7+1y+0lc=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1003,6 +1003,161 @@ dialog.explorer {
     max-width: 15vw;
   }
 }
+#inator {
+  color: #d5c6ff;
+  padding: 0 6px;
+}
+#inator:hover {
+  background: #47307c;
+  color: white;
+}
+@media (max-width: 760px) {
+  header strong {
+    max-width: max(30px, calc(100vw - 317px));
+  }
+  #inator,
+  #explore {
+    padding: 0 4px;
+  }
+}
+dialog.inatorShow {
+  padding: 0;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: none;
+  cursor: pointer;
+}
+.inatorShow::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.inatorShow canvas {
+  width: 100%;
+  height: 100%;
+}
+.inatorShow button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: 1px solid #ffffff55;
+  background: #191332e0;
+  color: white;
+  border-radius: 24px;
+  padding: 0 16px;
+}
+dialog.workspace {
+  width: min(870px, 94vw);
+  max-height: 92dvh;
+}
+.workspace a {
+  color: var(--violet);
+}
+.workspace .shelfTools {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+.shelfTools input {
+  margin: 0;
+  min-width: 0;
+}
+#addProject,
+#rollback {
+  color: var(--violet);
+  background: #eeeaff;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+#cards article {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+#cards .current {
+  border-color: var(--violet);
+}
+#cards strong {
+  max-width: 100%;
+  white-space: nowrap;
+  min-width: 0;
+}
+#cards p {
+  margin: 10px 0 2px;
+}
+#cards small {
+  color: var(--muted);
+}
+#cards .star {
+  font-size: 23px;
+}
+#cards .star[aria-pressed="true"] {
+  color: #a75f02;
+}
+#cards svg,
+#delta svg,
+.workspace .blank {
+  width: 100%;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background:
+    radial-gradient(#ded9f3 0.9px, transparent 1px) 0 0/14px 14px,
+    #f7f6fe;
+  border-radius: 10px;
+  padding: 10px;
+}
+#cards article > .row:nth-of-type(2),
+#cards small + .row {
+  margin-top: 10px;
+}
+#delta svg {
+  height: min(32dvh, 315px);
+}
+#delta ul {
+  max-height: 120px;
+  overflow: auto;
+  line-height: 1.55;
+}
+#revision {
+  padding: 0;
+  accent-color: var(--violet);
+}
+#rollback {
+  margin-top: 14px;
+}
+/* Let long names yield space to the tools, including when the vault is unlocked. */
+#project {
+  min-width: 0;
+}
+#project strong {
+  min-width: 0;
+  white-space: nowrap;
+}
+@media (min-width: 1021px) and (max-width: 1260px) {
+  header {
+    gap: 7px;
+    padding: 0 14px;
+  }
+  #status {
+    font-size: 0;
+    gap: 0;
+  }
+}
 
     </style>
   </head>
@@ -1023,8 +1178,17 @@ dialog.explorer {
         >diagram-inator
       </div>
       <i></i>
-      <button id="project"><strong></strong><b data-i="down"></b></button>
+      <button id="project" title="Projects, workspace and Time Machine"><strong></strong><b data-i="down"></b></button>
       <span class="space"></span>
+      <button id="inator" aria-label="Fire the Diagram-Inator" title="BEHOLD! The Diagram-Inator!">
+        <svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g transform="rotate(-23 16 16)">
+            <path d="M8 16 4 25h5l4-8M3 10h14v8H3l-2-4z" fill="#7448da"/>
+            <path d="M16 12h8v4h-8M6 10V6h5v4M23 9v10M19 10v8"/>
+            <path stroke="#b6fa5d" d="M26 14h5M26 10l3-2M26 18l3 2M8 14h4"/>
+          </g>
+        </svg>
+      </button>
       <button id="explore" title="Explore architecture" aria-label="Explore architecture"><b data-i="components"></b><span>Explore</span></button>
       <a
         href="help.html"
@@ -1105,7 +1269,7 @@ dialog.explorer {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-Tcm9x0F3OJA0GuOz9wCwFcu/IDKZ09IUTnpmi8tP1B0=";
+      s.integrity="sha256-Xp5UgZKOorU9WIa2zpSAj567ntabDZXJM0y/i3reb5Q=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
