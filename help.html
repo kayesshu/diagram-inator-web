@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 4.0.1</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 4.1.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -727,6 +727,8 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>4.1.0 · Multi-Verse-Inator</h3>
+        <p>Import multiple drawing pages, follow components and add cross-page model relationships in Inator Land → Pages.</p>
         <h3>4.0.1 · Nested draw.io import and draft recovery</h3>
         <p>Open single-page groups, tables and additional layers without flattening. Check Import notes for drawing-only details. Download a rejected draft before restoring or retry it after an upgrade.</p>
         <h3>4.0.0 · The Tri-State Area</h3>
@@ -955,7 +957,7 @@ relationships:
       <section id="limits">
         <h2>What the converter supports</h2>
         <p>
-          Choose <b>project name → Import file</b> for a trusted, single-page
+          Choose <b>project name → Import file</b> for a trusted, single- or multi-page
           draw.io design. Keep the original file. Groups, containers, tables,
           labels, layers and routing stay in the native XML. Review <b>Import
           notes</b> before relying on analysis or sharing a file. Hidden layers
@@ -973,8 +975,8 @@ relationships:
           extra labels. The layout file records canvas coordinates. Native child positions stay relative to their parents.
         </p>
         <p>
-          Limits per page are 1,302 native cells including layers and labels,
-          64 levels, 300 modeled components and 1,000 relationships.
+          Use up to 24 pages. In Inator Land → Pages, add a page, jump to a component or connect two pages. Draw.io tabs switch views. Keep page IDs stable. Cross-page links live in YAML and need a project bundle to travel with the drawing. Limits per page are 1,302 native cells including layers and labels,
+          64 levels. The whole project supports 300 modeled components and 1,000 relationships.
           Long native labels use a 120-character preview in YAML. Editing a
           label in YAML replaces its full native text and may change rich
           formatting. Use a project bundle or an encrypted backup to keep the
