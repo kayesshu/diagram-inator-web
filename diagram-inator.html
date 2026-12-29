@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YWrxqUMPUmk9I03nbtzApyuNM8UcjjAwKPA6Slje+Vc=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q3wVNx9A5LtRDpumSdDlkQDKdVX6uuGXF6tGEU0hbco=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1872,6 +1872,27 @@ dialog.workspace {
 .land svg .lit.lost rect {fill:#a12643}
 .land svg .lit.degraded rect {fill:#985010}
 .land svg .lit.rerouted rect {fill:#007558}
+#command {color:#5536bf;border:1px solid #dad3fd;background:#f4f1ff;gap:6px;position:relative}
+#command.signalOn::after {content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;background:#d12850;border-radius:50%}
+@media(max-width:1120px){#command span{display:none}#command{padding:6px}}
+@media(max-width:760px){#command{display:none}}
+.land .cmdHead{background:linear-gradient(112deg,#221944,#4930a3);display:flex;align-items:center;justify-content:space-between;color:white;padding:22px 26px}
+.cmdHead>div{min-width:0}
+.land .cmdHead h2{color:white;font-size:clamp(22px,3vw,34px);line-height:1.2;margin:6px 0}
+.land .cmdHead small,.land .cmdHead p{color:#d7ceff}
+.land .cmdHead svg{max-width:26%;width:194px}
+.land .cmdHead button.primary{background:#caff9b;color:#212135}
+.land .cmdHead button.outline{color:#fff;border-color:#ac9ce7;background:#ffffff0b}
+.cmdStats,.cmdLayout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.cmdStats div{background:white;border:1px solid var(--border);padding:12px 15px;border-radius:12px}
+.cmdStats strong{display:block;font-size:22px;line-height:1.3}
+.cmdLayout{grid-template-columns:minmax(0,1.8fr) minmax(255px,1fr);margin:0}
+.cmdTasks{display:grid;gap:6px}
+.cmdTasks button{height:auto;min-height:36px;justify-content:start;white-space:normal;text-align:left}
+.land .cmdLayout h3{margin:0 0 8px}
+.land .cmdTasks+h3{margin-top:16px}
+@media(max-width:930px){.cmdLayout{grid-template-columns:1fr}.cmdStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){.cmdStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.land .cmdHead{padding:16px}.land .cmdHead svg{display:none}.cmdStats div:last-child{grid-column:span 2}}
 
     </style>
   </head>
@@ -1894,6 +1915,7 @@ dialog.workspace {
       <i></i>
       <button id="project" title="Projects, workspace and Time Machine"><strong></strong><b data-i="down"></b></button>
       <span class="space"></span>
+      <button id="command" title="Command Center" aria-label="Command Center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Command</span></button>
       <button id="inator" aria-label="Fire the Diagram-Inator" title="BEHOLD! The Diagram-Inator!">
         <svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <g transform="rotate(-23 16 16)">
@@ -1984,7 +2006,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-aWbhewm1oAOgJ1200H/9ZVI/6IMng3Bkx5QyavEhyb8=";
+      s.integrity="sha256-dTeVBk/CPdMsNVSoKf1KACOfSm2nzXU027Z35QuY3rc=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";

@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 5.6.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
+        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 6.0.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -213,6 +213,29 @@
         ><a href="#model">Model</a><a href="#sync">GitHub</a
         ><a href="#files">Files</a><a href="#limits">Limits</a>
       </nav>
+      <section id="command">
+        <h2>6.0 · Command Center</h2>
+        <p>Click <b>Command</b> or choose <b>project name → Command Center</b>. On a phone, use the project menu and the tool selector. You can also <a href="diagram-inator.html#command">start here directly</a>. Turn on <b>Open Command Center on startup</b> at the bottom to make it your default. The vault still requires unlock first.</p>
+        <p>The map shows the active model. Choose a dependency or tap its node to highlight every modeled caller upstream. Simulate opens the selected component. Loaded projects counts the active model and explicitly loaded snapshots. High findings and control counts apply to the active model. A blank assessment means missing scope. Review missing references in Enterprise.</p>
+        <p>Choose <b>World domination</b> for a ten-second victory lap. Tap to skip. Reduced motion waits for you to start playback. Return to editor closes the dashboard.</p>
+        <h3 id="automation">Create an automation</h3>
+        <ol class="steps">
+          <li>Open <b>Automation</b>. Select <b>Encrypted save completed</b> and <b>Prepare documentation</b>, then Add rule. Up to 16 browser-local rules can be active.</li>
+          <li>Change a component, wait for an encrypted save and reopen Automation. Check Session activity. Prepared documents stay in memory and are invalidated on model changes. Download prepared docs when needed.</li>
+          <li>Keep the default <b>Local release approved → Prepare documentation</b> rule to use <b>Approve local release</b>. Publication policies run first. Confirm the readable ZIP containing YAML, native XML, layout, Mermaid and generated documentation. Treat the entire package as sensitive. No GitHub push runs from this button.</li>
+        </ol>
+        <p>Other triggers include component additions, changed relationships, new high findings, inventory comparisons and the seven-day backup reminder. The reminder uses the last export request on this browser, which cannot prove the file was saved. It runs on unlock and daily while open. Rules can flag a review, count suggested types and policy findings, summarize drift or calculate dependency impact. They cannot execute code. Activity is session-only. Rule choices, startup preference, toolbar protections and update preferences are browser-local settings. The workspace backup includes only the preferences listed in <a href="#transfer">Workspace backup</a>.</p>
+        <h3>From a desktop drawing to a release</h3>
+        <ol class="steps">
+          <li>In <b>Compatibility</b>, compare cell identity, geometry, style and endpoints before and after an in-memory reimport. This is a structural check. Check the actual rendering against Desktop. Font names are listed without network downloads. Select a dark editor canvas for the next launch. Preview trusted mxlibrary files up to 2 MB and 500 entries. Insert a supported XML shape or PNG on a chosen page. Only the inserted item becomes part of the drawing. Maps show modeled components. Keep the original.</li>
+          <li>In <b>Assistant</b>, ask about missing relationships, duplicate names, candidate component types or shared backup failure domains. The English classifier uses local WebAssembly. Sequence messages and backup routes can suggest missing links. Confirm the chosen component and review suggestions before editing. Download a readable design review for details.</li>
+          <li>Use <b>Simulation → Additional failures</b> to combine incidents. Red means unavailable, amber degraded and green a proposed failover. The replay reverses dependency waves. Storage exhaustion, containment and backup loss mark selected nodes unavailable. The model counts declared backup destinations lost. Hourly impact times the longest recovery target gives a scenario estimate when all targets exist. These calculations do not predict real recovery time or measure live systems.</li>
+          <li>In <b>Infrastructure</b>, compare one inventory at a time. Use VMware CSV with VM,Host,Datastore columns, Proxmox JSON with vmid,name,node,type, a Windows CSV with ComputerName or a custom inventory with id,name,technology,dependsOn. Separate dependencies with a vertical bar. Unrelated inventory columns are discarded. Review names and technologies for secrets. All discovery uses supplied files.</li>
+          <li>In <b>Drift</b>, freeze a named encrypted project copy before making changes. Retain its YAML. Choose this file or a Time Machine revision as the historical baseline. The current model is desired. Select an observed inventory or YAML file. Review differences, design findings and proposed decisions. Incomplete inventories may show false absences. Changes are never silently applied.</li>
+          <li>Load snapshots through <b>Mission</b> or <b>Enterprise</b>. Use <b>Federation</b> to search by owner, service or technology. Each portfolio’s local references are resolved by project name and component ID. Check gaps before trusting impact. Shared definitions stay in the registry. Copying a component makes a new independent ID and copies only its name, type and technology. No other project is rewritten.</li>
+          <li>Review <a href="#fortress">Security Center</a> and verify your encrypted workspace backup before releasing a readable package.</li>
+        </ol>
+      </section>
       <section id="land"><h2>Inator Land</h2>
 <p>Choose the project name → Inator Land or use the button in Explore. On mobile, use the tool selector in the header. Changes applied to YAML follow your normal vault and GitHub settings. Back up your project before upgrading. An older installation cannot read projects with new fields.</p>
 <h3 id="world">5.0 · World Domination</h3>
@@ -670,6 +693,12 @@ relationships:
           </li>
         </ol>
       </section>
+      <section id="fortress">
+        <h2>Security Center and key rotation</h2>
+        <p>Open Settings → Security Center. Local only blocks GitHub API calls. Disconnect first. Same-origin requests, browser updates and other clients remain possible. For full isolation, use your device offline after the editor is cached. Copy confirmation covers the code toolbar. It cannot police operating system shortcuts or the embedded editor.</p>
+        <p>Use Verify workspace backup to rehearse recovery. Keep a working copy and test on another profile. To change credentials, disconnect GitHub, choose Rotate vault key, unlock the old vault and enter a new unique passphrase. Store the new recovery key separately and download the independently encrypted file. Cancel here to keep using your existing local vault, or confirm replacement and unlock again. Relink your passkey and use a separate private sync destination. Old files still open with the old secrets.</p>
+        <p>Local activity lists up to 100 encrypted workspace changes. A restore or rotation starts a new log. An older valid database can be replayed. Browser storage cannot guarantee physical erasure.</p>
+      </section>
       <section id="transfer">
         <h2>Move or verify a whole workspace</h2>
         <ol class="steps">
@@ -765,6 +794,14 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>6.0.0 · Command Center</h3>
+        <p>Explore the active design and loaded projects, create local automation rules, approve a documentation release and launch World Domination mode.</p>
+        <h3>5.9.0 · Vault hardening</h3>
+        <p>Rotate independent workspace keys, verify backups and review encrypted local activity. Set GitHub and clipboard protections in Security Center.</p>
+        <h3>5.8.0 · Federation</h3>
+        <p>Search across loaded projects, trace dependency impact across portfolio boundaries, check shared services and copy reusable component definitions.</p>
+        <h3>5.7.0 · Three-state drift</h3>
+        <p>Save milestone copies and compare historical, desired and observed architecture. Export a directed change review and identify new findings.</p>
         <h3>5.6.0 · Inventory imports</h3>
         <p>Read VMware CSV, Proxmox JSON, Windows exports, custom inventories and Kubernetes ingress links. Review extracted topology before applying.</p>
         <h3>5.4.0 · Combined failure playback</h3>
