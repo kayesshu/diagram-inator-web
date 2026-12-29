@@ -197,7 +197,10 @@
         </p>
       </div>
       <nav>
-        <a href="#changelog">Changelog · 1.7.1</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 2.1.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#templates">Templates</a><a href="#policies">Policies</a>
+        <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
+        <a href="#stride">STRIDE</a>
         <a href="#hardening">draw.io hardening</a>
         <a href="#analysis">Analysis</a><a href="#views">C4 diagrams</a
         ><a href="#review">Security &amp; SHB</a>
@@ -644,8 +647,72 @@ relationships:
         <p>Choose <b>Restore this version</b> and confirm to make that validated model current. The previous version goes into local history subject to the same limits. Restore it again to reverse the change. The timeline does not restore your editor’s undo stack, account settings or rejected drafts.</p>
         <p>Keep up to 20 previous versions per project within a shared 16 MB limit on encoded snapshot data. Larger or older versions may be skipped. Current projects are kept separately. A keystroke that produces valid YAML can create a version. This is a short editing history. Use encrypted backups for longer retention.</p>
       </section>
+      <section id="templates">
+        <h2>Templates and components</h2>
+        <p>Click the project name in the top left and choose <b>Templates &amp; components</b>. Preview a web application, event processing or cache-aside pattern. Choose <b>New from template</b> to start with its policies. In a temporary session this replaces the current diagram after confirmation.</p>
+        <p>To extend the current model choose a whole pattern or one component, then <b>Insert selection</b>. New shapes appear below the existing drawing. Scroll down or use Fit in Explore. The app creates unique IDs, remaps links and preserves the receiving project’s policies. A single inserted component has no parent or links.</p>
+        <p>Enable the vault to save a personal template. <b>Save current as template</b> stores an independent encrypted model and layout on this device. Native styles and SHB evidence do not carry over. Control decisions reset to unreviewed. Check the copied owner and security declarations before reuse. Choose a personal template to delete it. Personal templates stay outside project backups and GitHub sync. Inserting a template adds the selected data to the project, including its future syncs.</p>
+      </section>
+      <section id="policies">
+        <h2>Architecture policies</h2>
+        <p>Open the project menu and choose <b>Policies → Try starter rules</b>. Preview findings before choosing <b>Apply to YAML</b>. Use <b>Explore → Policies</b> to see affected components. To fix a missing transport declaration, choose the source under <b>Explore → Security &amp; SHB → Security properties</b>, verify the connection, set its transport and apply the edit. A protocol name alone is insufficient evidence.</p>
+        <pre>policies:
+  - id: SEC-001
+    name: Databases must not be public
+    target: database
+    deny:
+      exposure: internet
+    severity: critical
+  - id: SEC-002
+    name: Encrypt cross-zone traffic
+    target: boundary
+    require:
+      encryption: true
+    severity: high</pre>
+        <dl>
+          <div><dt>Scope</dt><dd>Use <code>component</code> for all components or target client, gateway, service, queue, database, cache or external. Use <code>relationship</code> for all links. <code>boundary</code> includes crossings and links with a missing zone.</dd></div>
+          <div><dt>Conditions</dt><dd>Use exactly one of <code>require</code> or <code>deny</code>. All fields must match a requirement. A denial triggers when all its fields match. Values are case sensitive. An unknown value can pass a denial. Require a known value when that matters.</dd></div>
+          <div><dt>Components</dt><dd>Match technology, zone, exposure, authentication, classification or atRest using values from the security form. <code>internet</code> also matches public exposure. <code>owner: true</code> requires an owner name.</dd></div>
+          <div><dt>Links</dt><dd>Match protocol, transport or an encryption boolean. True matches encrypted, false matches cleartext. Unknown transport satisfies neither requirement.</dd></div>
+          <div><dt>Severity</dt><dd>Low and medium warn. High and critical block future GitHub publication and generated documentation until corrected. Local saves and recovery exports remain available. Use lowercase severity values and up to 60 unique rules.</dd></div>
+        </dl>
+        <p>The rules live in the project YAML. <code>policies: []</code> removes them. Project editors can change them. For mandatory organizational controls, protect the base branch and enforce an independently maintained baseline during review. A change already uploading can finish.</p>
+      </section>
+      <section id="diff">
+        <h2>Visual Git diff</h2>
+        <p>Choose <b>GitHub → Compare only</b> with a private repository and a token limited to Contents read. When already connected, choose <b>GitHub → Visual Git diff</b>. Enter a branch or full 40-character commit SHA under Before. Enter a second reference under After, or leave it empty for the open diagram. <b>Load recent commits</b> suggests up to 30 revisions from the chosen branch.</p>
+        <p>Read the diagram from Before to After. Green marks additions, red marks removals, amber marks moves or edits, blue marks modified links and purple marks trust-zone changes. The list includes links and policy changes. Expand the YAML comparison for details. Changes to component IDs count as removal and addition. Upstream impact follows possible callers across the two versions. Confirm runtime consequences separately.</p>
+        <p>The comparison leaves both versions intact. Vault mode requires snapshots encrypted with this vault’s key. Readable comparison uses a temporary session. Both modes contact GitHub for the requested versions. Comparison alone does not enable writes or store credentials.</p>
+      </section>
+      <section id="pipeline">
+        <h2>Review pipeline and generated docs</h2>
+        <ol>
+          <li>Use an existing base branch in a dedicated <b>private</b> repository. Limit a short-lived token to that repository with Contents and Pull requests read and write. Open GitHub, enter the destination and choose <b>Check branch</b>.</li>
+          <li>Review any existing remote diagram. Select <b>Open a pull request automatically</b> before enabling sync. Leaving this unchecked keeps direct commits. With the vault disabled, checking a branch that already has an architecture folder offers to load its project. Back up your work first.</li>
+          <li>After a valid edit pauses for about two seconds, the app checks project policies and generates the documents locally. A new review branch and PR are created on the first change. Subsequent edits update that PR during this connection. The GitHub menu links to it.</li>
+          <li>Review and merge on GitHub. In readable mode the merged branch contains the diagram and documentation together. A merge publishes to the private repository only. No hosted documentation site, automatic merge, server job or Actions minutes are required by the app. Existing repository workflows may still run.</li>
+          <li>Disconnect and reconnect after merge, branch changes or a closed PR. Reconnecting starts a fresh review session. Check outstanding branches and PRs before reconnecting, especially after an interrupted request. A created branch may survive a failed PR request.</li>
+        </ol>
+        <p><b>Readable mode.</b> The four project files go into <code>architecture/</code>. Reserve <code>architecture/generated/</code> for the Markdown guide, SVG, PlantUML, validation JSON and STRIDE assessment. Matching generated files are overwritten on review updates. Direct commits update only the four source files and can leave previously generated docs stale. SVG and PlantUML are model views. Native styling and waypoints remain in draw.io.</p>
+        <p><b>Vault mode.</b> Only <code>diagram-inator.vault</code> goes to GitHub. The review documents are encrypted inside that file. GitHub cannot render a plaintext diff. Compare locally and regenerate documents from the unlocked model. Repository readers still see branch names, timing, file sizes and PR metadata. Other local projects, templates and snapshots stay on this device.</p>
+        <p>For offline generation choose <b>Export → Documentation (.zip)</b>. This creates readable files, including model metadata, owners and SHB evidence references. Share them only with authorized readers.</p>
+      </section>
+      <section id="stride">
+        <h2>STRIDE threat modeling</h2>
+        <p>Choose <b>Explore → STRIDE threats</b>. Select a component and expand a review prompt to see its rationale, mitigation, suggested evidence and a related ATT&amp;CK tactic. The six categories are spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.</p>
+        <p>Use <b>Exposure paths</b> to highlight a declared dependency chain from a client, external service or public component to a data store, queue or sensitive destination. The view computes one shortest directed path per reachable pair and lists the first 60. Dashed connectors cross declared trust zones. The summary distinguishes incomplete zone information.</p>
+        <p><b>Export assessment</b> produces readable JSON with the model’s security declarations, policy results, control decisions, evidence references, zone crossings, paths and STRIDE prompts. Add actual evidence under Security &amp; SHB. Never put secrets into these references. The results are design-review prompts. They cannot establish exploitability, actual network access, runtime control enforcement or compliance. Only project policy severities block publication.</p>
+      </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>2.1.0 · STRIDE threat modeling</h3>
+        <p>Added <a href="#stride">STRIDE</a>, trust-zone checks, exposure paths and evidence prompts. This release bundles the four roadmap updates from 1.8 through 2.1 and retains support for older project files.</p>
+        <h3>2.0 · Architecture pipeline</h3>
+        <p>Added <a href="#pipeline">automatic PRs</a>, generated Markdown, PlantUML, SVG and validation reports, encrypted review bundles and offline documentation ZIP export.</p>
+        <h3>1.9 · Visual Git diff</h3>
+        <p>Compare <a href="#diff">branches, commits and the current diagram</a> locally and trace potentially affected callers.</p>
+        <h3>1.8 · Templates and policies</h3>
+        <p>Added <a href="#templates">built-in and personal patterns</a>, reusable components and <a href="#policies">YAML publication rules</a>.</p>
         <h3>1.7.1 · Firefox animation playback</h3>
         <p>When Firefox or your device requests reduced motion, tap the ray gun and choose <b>Play animation</b> to run the full ten-second effect once. Tap outside that button or press Escape to dismiss the still scene. Your device preferences stay unchanged. The effect also works without the newer canvas rounded-rectangle method.</p>
         <h3>1.7.0 · Workspace, Time Machine and the Inator</h3>

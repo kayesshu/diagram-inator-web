@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZA/Y5A1UhKnfPpCENukhh8Un53LeAx/8fXWy4VDKrvc=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ml5ixhdwW4XakCZV9u7nHjE7ZXrCkgz3HsjZP32WlZg=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1182,6 +1182,99 @@ dialog.workspace {
     gap: 0;
   }
 }
+#policyAlert {
+  position: absolute;
+  z-index: 3;
+  bottom: 12px;
+  left: 12px;
+  font-size: 12px;
+  background: #fff2cf;
+  color: #833d04;
+  border: 1px solid #f3c878;
+  border-radius: 20px;
+  padding: 0 12px;
+  box-shadow: 0 3px 14px #50230016;
+}
+#policySource {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  font:
+    13px/1.6 Jet,
+    monospace;
+  color: #242347;
+  background: #f8f8fd;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid #ced0e5;
+  padding: 12px;
+}
+#policyResult {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#policyResult ul {
+  max-height: 150px;
+  overflow: auto;
+}
+#patternPreview svg {
+  width: 100%;
+  height: min(25vh, 220px);
+  padding: 16px;
+  background:
+    radial-gradient(#ded9f3 0.9px, transparent 1px) 0 0/14px 14px,
+    #f7f6fe;
+  border-radius: 12px;
+}
+#diffView svg {
+  width: 100%;
+  height: min(38vh, 330px);
+  margin-top: 14px;
+  padding: 12px;
+  background: #f7f6fe;
+  border-radius: 12px;
+}
+#diffView h3,
+#diffView li {
+  overflow-wrap: anywhere;
+}
+#diffView ul {
+  max-height: 160px;
+  overflow: auto;
+  line-height: 1.55;
+}
+.diffKeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #06794e;
+}
+.diffKeys span:nth-child(2) {
+  color: #c42c57;
+}
+.diffKeys span:nth-child(3) {
+  color: #a34d00;
+}
+.diffKeys span:nth-child(4) {
+  color: #1761c5;
+}
+.diffKeys span:nth-child(5) {
+  color: #7c3aed;
+}
+#map .wire.riskPath path {
+  stroke: #c22d61;
+  stroke-width: 5;
+}
+#riskPath {
+  max-width: 100%;
+  font-size: 13px;
+}
+#detail .meta p {
+  line-height: 1.55;
+}
 
     </style>
   </head>
@@ -1241,6 +1334,7 @@ dialog.workspace {
       <button id="protect" type="button">Enable vault</button>
     </div>
     <main>
+      <button id="policyAlert" hidden></button>
       <section id="canvas">
         <div id="loading">
           <span id="startup">Startup blocked or still loading. Check script policy, extensions and network access. Keep your site data.</span> <a href="help.html">Setup guide</a>
@@ -1293,7 +1387,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-PGetb35MmvHfa654/jfF9C17KnmEi4plGFL7BiAnXlE=";
+      s.integrity="sha256-pToGNQwdOriHPoqQivuKL9rQYIlEpe1Mrqgb/0UPPno=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
