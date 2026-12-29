@@ -197,6 +197,9 @@
         </p>
       </div>
       <nav>
+        <a href="#analysis">Analysis</a><a href="#views">C4 diagrams</a
+        ><a href="#review">Security &amp; SHB</a>
+        <a href="#portable">Unlock &amp; transfer</a>
         <a href="#start">Setup</a><a href="#security">Security controls</a
         ><a href="#device">Device storage</a
         ><a href="#vault">Vault &amp; recovery</a><a href="#edit">First edits</a
@@ -459,6 +462,132 @@ relationships:
           still be opened with the old secret.
         </p>
       </section>
+      <section id="portable">
+        <h2>Unlock and transfer · v1.6</h2>
+        <p>
+          Enable the vault, then choose
+          <b>Settings → Unlock &amp; transfer → Set up passkey</b>. Enter the
+          vault passphrase and complete both system prompts. When locked, choose
+          <b>Unlock with passkey</b>. Biometrics or a PIN depend on your
+          platform. Use HTTPS or localhost. This requires WebAuthn PRF support.
+          A failed setup can leave an unused credential in your provider.
+        </p>
+        <p>
+          The browser stores a credential ID, random salt and a wrapped vault
+          key locally. Device verification releases a PRF result used to unwrap
+          the key. This adds another unlock method. Passkey providers can sync
+          credentials. Keep the passphrase and recovery key safe. Remove local
+          unlock in the same panel and delete the credential in your provider if
+          retiring it. No transfer includes that local binding.
+        </p>
+        <p>
+          To copy a saved vault, use <b>Share encrypted vault</b> with a trusted
+          destination, or <b>Download for transfer</b> if file sharing is
+          unavailable. Choose Restore backup on the other device and verify it
+          locally. Send unlock secrets separately. This explicit action creates
+          a copy outside the PWA. There is no background transfer or pairing
+          service.
+        </p>
+        <p>
+          Use <b>Explore</b> to present the model on a phone. Drag to pan, pinch
+          to zoom, tap a component or select it by name. Fit shows the full map.
+          Back to editor returns to the drawing.
+        </p>
+      </section>
+      <section id="analysis">
+        <h2>Impact and failure analysis · v1.3</h2>
+        <p>
+          Open <b>Explore</b> beside Docs. The diagram is a read-only projection
+          of the last valid model. Choose a view and select a component. An
+          arrow A → B means A depends on B for this analysis. Event flow arrows
+          may have a different operational meaning. Check the direction before
+          drawing conclusions.
+        </p>
+        <ul>
+          <li>
+            <b>Dependencies</b> follows outgoing links. <b>Impact</b> traces
+            callers in reverse. Select a path to inspect the other endpoint.
+          </li>
+          <li>
+            <b>Chaos mode</b> simulates a failed component. Select Fail selected
+            component and Next wave to highlight callers one hop at a time.
+            Reset clears the simulation. No services are contacted. Retries,
+            redundancy, timing and alternative paths are outside this model.
+          </li>
+          <li>
+            <b>Lint</b> lists circular dependencies, isolated components,
+            unspecified protocols or technology, and direct client-to-database
+            access. The count updates as valid edits reach the editor.
+          </li>
+        </ul>
+      </section>
+      <section id="views">
+        <h2>Linked views and C4 diagrams · v1.5</h2>
+        <p>
+          Technology highlights matching stacks. Data stores highlights
+          databases, queues and caches. C4 diagrams starts with the system
+          context. Select <b>Open diagram</b> to see internal containers or
+          children. Parent view takes you up one level. Boundary links include
+          external neighbours. Parallel relationships with different protocols
+          appear as Multiple.
+        </p>
+        <p>
+          In Overview, select a node and choose <b>Edit C4 hierarchy</b>. Assign
+          parent roles first. Use person or system at context level, then system
+          → container → component → code. The optional YAML fields are
+          <code>c4</code> and <code>parent</code> (the parent ID). Existing
+          projects group internal nodes under a generated system. Unassigned
+          clients and external services appear outside it. Code nodes are
+          manually modelled. These linked views use one model and one drawing.
+        </p>
+        <p>
+          <b>Apply to YAML</b> rewrites the model and can remove comments. Your
+          existing save and sync choices apply. Stable component IDs retain the
+          metadata across draw.io edits. Removing a parent detaches its
+          children. Keep YAML, the .arch bundle or the vault to preserve the
+          extra fields. Standalone XML and Mermaid are incomplete
+          representations.
+        </p>
+      </section>
+      <section id="review">
+        <h2>Security and SHB reviews · v1.4</h2>
+        <ol class="steps">
+          <li>
+            In <b>Explore → Security &amp; SHB</b>, select a component. Expand
+            Security properties to set its trust zone, owner, exposure,
+            authentication, classification, encryption at rest and transport on
+            outgoing links. Apply to YAML before changing selection or view.
+          </li>
+          <li>
+            Dashed lines cross distinct declared zones. Amber marks findings.
+            The selected node stays purple. Review unknown zones and ownership,
+            public access without confirmed authentication, cleartext links,
+            unconfirmed transport at boundaries and sensitive stores without
+            confirmed encryption. These checks use your declarations.
+          </li>
+          <li>
+            Optionally open <b>SHB controls</b> and load a local
+            <code>blueprint.json</code> with a blueprint ID in id or metadata
+            and a controls array containing unique IDs and titles. Up to 300
+            controls per blueprint, 2,000 decisions per model and 2 MB per
+            source. Pick an applicable blueprint. Desktop controls may be
+            irrelevant to a web service.
+          </li>
+          <li>
+            Expand each control, set its decision and reference evidence for met
+            or exception. Avoid secrets. Apply to YAML saves blueprint ID,
+            SHA-256 digest, decisions and evidence references. Reopen the same
+            file to view control text. Changing the digest requires confirming
+            replacement. Review references follow your GitHub sync mode.
+          </li>
+          <li>
+            <b>Export review JSON</b> downloads a readable project-wide
+            self-assessment after confirmation, including the saved control
+            decisions, owners, crossings and outstanding issues. Protect this
+            separate copy. It provides no independent compliance certification.
+          </li>
+        </ol>
+      </section>
       <section id="device">
         <h2>Device storage inside the PWA</h2>
         <p>
@@ -518,8 +647,9 @@ relationships:
             Choose <b>Enable vault</b> in the banner or in Settings beside Docs.
             Use a unique passphrase of at least 14 characters. Keep the recovery
             key in a password manager separate from the backup. Either secret
-            unlocks the project. If you lose both, the project cannot be
-            recovered.
+            unlocks the project. A registered passkey may still open the local
+            vault if you lose both. It cannot unlock a standalone backup on
+            another device.
           </li>
           <li>
             Download and check the encrypted <code>.vault</code> backup, or

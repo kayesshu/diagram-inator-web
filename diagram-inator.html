@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jPFbKAhERw22e0FqLkRsRNEmbMH0uT0P38dT8sAChaY=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G7NMvqnogLPgCRLFnic4vSqQ733DrOs2L8TWwNDTULM=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -723,6 +723,287 @@ dialog pre {
   }
 }
 
+#explore {
+  color: #5033bb;
+  background: #f1eeff;
+  font-weight: 600;
+  padding: 0 12px;
+}
+#explore:hover {
+  background: #e2dbff;
+}
+dialog.explorer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.explorer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.exploreHead,
+.exploreBar {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.exploreHead strong {
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.4px;
+}
+.exploreBar {
+  background: white;
+  flex-wrap: wrap;
+}
+.exploreBar select {
+  width: auto;
+  min-width: 0;
+  max-width: 320px;
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+}
+.exploreBar button,
+.exploreHead button {
+  height: 40px;
+  min-width: 40px;
+}
+.exploreBody {
+  display: grid;
+  grid-template-columns: 1fr minmax(295px, 28vw);
+  flex: 1;
+  min-height: 0;
+}
+#map {
+  background:
+    radial-gradient(#d7d9e8 0.9px, transparent 1px) 0 0/19px 19px,
+    #f7f8fc;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+#map:active {
+  cursor: grabbing;
+}
+#map svg {
+  display: block;
+}
+#map .wire path {
+  stroke: #b5bbd3;
+}
+#map .wire.active path {
+  stroke: #7051dc;
+  stroke-width: 3;
+}
+#map .wire text {
+  text-anchor: middle;
+  fill: #565a79;
+  stroke: #f7f8fc;
+  paint-order: stroke;
+  stroke-width: 5;
+  font: 500 12px Inter;
+}
+#map .tile {
+  cursor: pointer;
+  fill: #252643;
+  font: 650 15px Inter;
+}
+.tile rect {
+  stroke: #c4c9e2;
+  stroke-width: 1.6;
+  fill: white;
+}
+.tile .type,
+.eyebrow {
+  font: 650 11px Inter;
+  letter-spacing: 1px;
+  fill: #6652bd;
+  text-transform: uppercase;
+  color: #6246cf;
+}
+.tile.chosen rect {
+  fill: #5a3fca;
+  stroke: #4526b1;
+}
+.tile.chosen text {
+  fill: white;
+}
+#detail {
+  padding: 22px;
+  border-left: 1px solid var(--border);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#detail h2 {
+  margin-top: 5px;
+  font-size: 22px;
+}
+#detail p {
+  margin: 6px 0 14px;
+}
+@media (max-width: 1120px) {
+  #explore span {
+    display: none;
+  }
+  #explore {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 760px) {
+  header .brand {
+    display: none;
+  }
+  header strong {
+    max-width: calc(100vw - 280px);
+  }
+  .exploreHead,
+  .exploreBar {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .exploreBody {
+    grid-template-columns: 100%;
+    grid-template-rows: 55% 45%;
+  }
+  #detail {
+    padding: 14px 16px 30px;
+    border-top: 1px solid var(--border);
+  }
+  .exploreBar select {
+    font-size: 16px;
+  }
+}
+
+#lens {
+  max-width: 176px;
+  color: #5233b5;
+  font-weight: 600;
+  background: #f5f2ff;
+  border-color: #dbd1ff;
+}
+#map .wire.trace path {
+  stroke: #dd812a;
+  stroke-width: 3;
+}
+#map .tile.affected:not(.chosen) rect,
+.scenario {
+  fill: #fff0d6;
+  stroke: #dd812a;
+  background: #fff0d6;
+}
+#map .tile.failed rect {
+  fill: #b32240;
+  stroke: #93142e;
+}
+#map .tile.failed text {
+  fill: white;
+}
+.scenario {
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+#detail .jump {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid #e4e6f0;
+  margin-top: 6px;
+  color: #423299;
+}
+.jump small {
+  color: #626681;
+}
+@media (max-width: 760px) {
+  #lens {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+  .exploreBar {
+    padding: 5px 10px;
+  }
+  .exploreBar select {
+    padding: 7px;
+  }
+  .exploreBody {
+    grid-template-rows: 51% 49%;
+  }
+}
+.meta {
+  margin: 18px 0;
+  padding: 13px;
+  border: 1px solid #e3e3ed;
+  border-radius: 10px;
+  background: #fafaff;
+}
+.meta summary {
+  cursor: pointer;
+  color: #5433c0;
+  font-weight: 600;
+}
+.meta select,
+.meta input {
+  font-size: 14px;
+}
+#map .wire.boundary path {
+  stroke: #c73954;
+  stroke-dasharray: 7 5;
+  stroke-width: 3;
+}
+#detail input[type="file"] {
+  font-size: 12px;
+  padding: 7px;
+}
+#detail .check {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+#detail .check summary {
+  font-weight: 500;
+  line-height: 1.55;
+}
+#reviewMsg {
+  color: #ac2144;
+}
+
+.exploreHead strong {
+  max-width: none;
+  min-width: 0;
+}
+.explorer button {
+  -webkit-tap-highlight-color: transparent;
+}
+.explorer .exploreHead button {
+  flex-shrink: 0;
+}
+@media (min-width: 1121px) and (max-width: 1320px) {
+  header strong {
+    max-width: 15vw;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -744,6 +1025,7 @@ dialog pre {
       <i></i>
       <button id="project"><strong></strong><b data-i="down"></b></button>
       <span class="space"></span>
+      <button id="explore" title="Explore architecture" aria-label="Explore architecture"><b data-i="components"></b><span>Explore</span></button>
       <a
         href="help.html"
         id="docs"
@@ -823,7 +1105,7 @@ dialog pre {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-4q+l24a6ZO4tN2U6BlevCyxx0S1XdJg+/JvAUpjHZGc=";
+      s.integrity="sha256-Tcm9x0F3OJA0GuOz9wCwFcu/IDKZ09IUTnpmi8tP1B0=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
