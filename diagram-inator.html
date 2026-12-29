@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fc1ZCFm0ps9cR/ZtY8YhkiX9rC5ObLYVOC16qJCyTho=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ENfRAtrZH1tzigdgdLyAoqL1yOpIHcfczPc3ceA9eQQ=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1784,6 +1784,20 @@ dialog.workspace {
     padding: 0;
   }
 }
+.kg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 10px;
+}
+.kg button.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+  white-space: normal;
+  word-break: break-word;
+  border-left: 3px solid #8165eb;
+}
 
     </style>
   </head>
@@ -1896,7 +1910,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-SZgpYdqLHFf4UbYaOqR2lrxcbvwM+SpcyjUUNnQ6Fqk=";
+      s.integrity="sha256-AyUKZGTv53bOVo1IWzYSHjFZalqWRHBX9o6LxILAw2w=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
