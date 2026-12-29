@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Import a drawing</title>
+<link rel="stylesheet" href="styles/grapheditor.css">
+</head>
+<body>
+<h3>Import a local drawing</h3>
+<input id="deviceFile" type="file" accept=".drawio,.xml" aria-label="Local drawing">
+<p id="deviceStatus" role="status">Use the project menu to open a full project.</p>
+<button class="geBtn" id="cancelDevice">Cancel</button>
+<button class="geBtn gePrimaryBtn" disabled id="insertDevice">Insert on canvas</button>
+<div id="browserFiles"></div>
+</body></html>
