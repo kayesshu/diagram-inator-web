@@ -199,7 +199,7 @@
       <nav>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#changelog">Changelog · 5.0.0</a><a href="#workspace">Workspace</a><a href="#timeline">Time Machine</a>
+        <a href="#changelog">Changelog · 5.1.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -283,6 +283,8 @@
       </section>
       <section id="update">
         <h2>Update the editor and Help</h2>
+        <p>Open <b>Settings → App updates</b> to see the running version, check now or set background checks to hourly, every six hours (default), daily or browser only. Choose <b>Save settings</b>. Browser only turns off additional checks. Browsers can still check on navigation, startup or their own schedule. Suspended or closed apps cannot run the editor’s timer.</p>
+        <p>While online, a changed release downloads into a separate cache. The browser verifies the release files before activation. <b>Update ready</b> leaves your open workspace running. Wait for encrypted saves or export temporary work before closing every window, including Help. The next launch uses the staged release. Never clear site data to update.</p>
         <p>
           This guide covers encrypted autosave. Your editor may still be running
           an older version that saves readable diagrams. Opening this guide
@@ -668,6 +670,24 @@ relationships:
           </li>
         </ol>
       </section>
+      <section id="transfer">
+        <h2>Move or verify a whole workspace</h2>
+        <ol class="steps">
+          <li>Enable the vault and wait for <b>Encrypted locally</b>. Save changes to your settings first. Choose <b>Settings → Export workspace</b> to download one <code>.diworkspace</code> file. Keep the passphrase and recovery key separate from the file.</li>
+          <li>Choose <b>Settings → Import workspace</b>. Select a trusted file and enter the original passphrase or select <b>Use recovery key</b>. Verification works offline. Check the project, template and snapshot counts.</li>
+          <li>In an existing workspace or a session with edits, verification stops without writing anything. To restore, open the editor in a fresh browser profile or on another device. Leave GitHub disconnected. Verify again, review the optional settings, then choose <b>Restore &amp; lock</b>. Unlock again and check your projects before retiring the old device. Keep your original site data.</li>
+        </ol>
+        <p><b>Included</b> are all vault projects, the active selection, native drawings, saved drafts and attachments, personal templates, folders, tags, favorites and retained Time Machine snapshots. Settings cover lock timers, font size, whether to sync that size and the background check schedule. Applying settings requires a separate opt-in.</p>
+        <p><b>Excluded</b> are unsaved edits, live undo stacks, browser profiles, cookies, app caches, GitHub connections and tokens, device passkeys and storage permission grants. Reconnect and request persistence separately. The app cannot detect secrets you put inside a diagram or evidence file.</p>
+        <p><b>Security limits.</b> AES-256-GCM protects the records and workspace index. An isolated worker verifies the unlock secret and each record before a single local database write. The file exposes its format, vault identifier, wrapped key material, record count and approximate sizes. A weak passphrase may be guessed offline. A valid older copy can still be restored. Encryption cannot protect an unlocked device from a malicious extension or compromised publisher. Only import backups you trust.</p>
+        <p>Maximum 64 MB and 500 records including history. For larger sets, use separate project backups. <b>Encrypted backup</b> creates a single <code>.vault</code> file that can be added as a separate project to an existing vault.</p>
+      </section>
+      <section id="artwork">
+        <h2>Missing images in imported draw.io files</h2>
+        <p>The editor includes 2,102 local draw.io PNG and SVG assets, including classic locks, servers and firewalls. After updating, reopen the original drawing. Recognized image paths render offline and remain unchanged in the native XML. The light theme may still differ from Desktop.</p>
+        <p>For an unrecognized image style, open <b>Import notes</b> in the footer and choose the missing reference. Select a local PNG up to 512 × 512 pixels and 500 KB. <b>Embed PNG</b> replaces every matching reference across pages and hidden layers. The resulting drawing must fit under 4 MB. This edit can sync with a connected repository. Keep the original file.</p>
+        <p>The editor blocks remote image hosts. Private desktop libraries, unsupported shapes, HTML labels and artwork missing from the source may need to be embedded in draw.io Desktop before import. Avoid disabling the content security policy or posting a private diagram to an online converter.</p>
+      </section>
       <section id="workspace">
         <h2>Workspace · projects on this device</h2>
         <p>Enable the vault, then tap the project name at the top left and choose <b>Workspace</b>. The first time you unlock a single-project vault, that diagram becomes your first project. No file migration or new credentials are needed.</p>
@@ -677,7 +697,7 @@ relationships:
           <li>Disconnect GitHub and finish saving before switching or restoring. Choose <b>Open</b> on another card to switch. To delete an inactive project and all its local snapshots, choose <b>Organize → Delete</b> and confirm. This cannot be undone.</li>
         </ol>
         <p><b>One vault, one set of credentials.</b> Projects, folder names, tags and the timeline index are encrypted. Storage inspection can still reveal ciphertext sizes, record counts and changes. Storage estimates cover the whole origin. The same passphrase or recovery key unlocks all projects here. Keep unlock secrets private.</p>
-        <p><b>Back up each project separately.</b> GitHub sync, encrypted downloads and device transfer include the active project only. Folders, tags, favorites, other diagrams and local history stay here. Use a separate branch or repository for each project. Restoring a backup into an unlocked vault adds a project under the current vault’s credentials. In a fresh profile the backup’s credentials become the vault credentials.</p>
+        <p><b><a href="#transfer">Export workspace</a></b> includes projects, templates and history. GitHub sync, single-project encrypted backups and device transfer include the active project only. Use a separate branch or repository for each project. Restoring a backup into an unlocked vault adds a project under the current vault’s credentials. In a fresh profile the backup’s credentials become the vault credentials.</p>
         <p>Close older editor tabs before upgrading. An older version can overwrite the workspace when it saves. Clearing site data can erase every project and snapshot. Request persistence in Settings and keep independent encrypted copies of important diagrams.</p>
       </section>
       <section id="timeline">
@@ -745,6 +765,8 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>5.1.0 · Workspace recovery and offline icons</h3>
+        <p>Verify and restore encrypted workspaces, schedule background update checks and render 2,102 bundled draw.io icons offline.</p>
         <h3>5.0.0 · World Domination</h3>
         <p>Open Inator Land → Overview for project health and shortcuts. Generate linked documentation offline with a portable index and per-project diagrams. Project documentation now records page membership, backup routes and cross-application dependencies.</p>
         <h3>4.9.0 · Mission-Control-Inator</h3>
@@ -819,7 +841,7 @@ relationships:
         <p>When Firefox or your device requests reduced motion, tap the ray gun and choose <b>Play animation</b> to run the full ten-second effect once. Tap outside that button or press Escape to dismiss the still scene. Your device preferences stay unchanged. The effect also works without the newer canvas rounded-rectangle method.</p>
         <h3>1.7.0 · Workspace, Time Machine and the Inator</h3>
         <ul>
-          <li>Added <a href="#workspace">Workspace</a> and <a href="#timeline">Time Machine</a>, the two remaining roadmap features. Existing encrypted project backups still open.</li>
+          <li>Added <a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a> and <a href="#timeline">Time Machine</a>, the two remaining roadmap features. Existing encrypted project backups still open.</li>
           <li>Added the <a href="#hardening">draw.io hardening guide</a>, including what the embedded editor can access while the vault is unlocked.</li>
           <li>Tap the purple ray gun beside Explore. Dr. Doofenshmirtz fires the Diagram-Inator and scatters copies of your labels for ten seconds. Tap anywhere or press Escape to skip. The effect runs locally, leaves the model untouched and starts with a still scene when reduced motion is enabled.</li>
         </ul>
@@ -919,7 +941,7 @@ relationships:
         </ol>
         <p>
           Starting another project keeps existing vault projects on this device.
-          Export an encrypted backup of each project you need to keep. Plaintext exports, clipboard
+          Export a workspace backup or individual project backups. Plaintext exports, clipboard
           copies and screenshots leave the vault. If device storage fails, keep
           the tab open and download a recovery copy. Treat browser storage as
           replaceable.
