@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Guide · diagram-inator</title>
     <link rel="icon" href="icon-192.png" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-+bGEOICWQAYSDMhqFILakL8chK+vfbBpmO1nUY89wkU='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-Q7JXHXzzMKKK+Kd6WD1CgNVyuL8IMoJqpmRKUIEbfSs='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <style>
       body {
         margin: 0;
@@ -59,11 +59,12 @@
       pre {
         padding: 18px;
         background: #232138;
+        color: #e4dcff;
         border-radius: 12px;
         overflow: auto;
       }
       pre code {
-        color: #e4dcff;
+        color: inherit;
       }
       nav {
         display: flex;
@@ -197,10 +198,11 @@
         </p>
       </div>
       <nav>
+        <a href="#multiverse">8.0 · Lifecycle</a>
         <a href="#universe">7.0 · Universe Dom-Inator</a>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 7.5.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
+        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 8.0.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -214,6 +216,24 @@
         ><a href="#model">Model</a><a href="#sync">GitHub</a
         ><a href="#files">Files</a><a href="#limits">Limits</a>
       </nav>
+      <section id="multiverse">
+        <h2>8.0 · Architecture Intelligence Platform</h2>
+        <p>Open <a href="diagram-inator.html#command">Command Center</a> and choose <b>Lifecycle</b> to get from a drawing to a review package. On a phone, use the project menu and tool selector. The <b>Atom-Inator</b> plays for ten seconds and resets automatically. Tap to skip. Reduced motion waits for you to start playback.</p>
+        <h3>Inspect the model</h3>
+        <ol class="steps">
+          <li><b>Infrastructure</b> reads local exports from AWS Config, Azure Resource Graph and Google Cloud Asset Inventory. Use one provider per JSON file. The importer keeps names, types and supported links between listed resources. Remove sensitive names first. AWS resource IDs may provide missing names. Terraform supports simple literal <code>depends_on</code> lists. Always check the preview before applying additions.</li>
+          <li><b>Fidelity</b> captures the active draw.io page. Compare a desktop PNG at 100% scale with the same crop, theme and border. Equal dimensions are required. The red overlay marks pixels outside your tolerance. Font rendering can differ between devices. Replace unresolved artwork with a local PNG only after reviewing all uses.</li>
+          <li><b>Local research</b> ranks passages from the active model using term weights and Wasm similarity scores. Select a result to inspect the component. Optional WebGPU reranking uses numerical scores and falls back to Wasm. Missing data stays unknown. No cloud model is contacted.</li>
+        </ol>
+        <h3>Compare alternatives</h3>
+        <p>In <b>Multiverse</b>, choose a failed component, add other failures and select <b>Simulate all</b>. In the sample project try <b>Orders DB</b> and create a standby branch. The hypothetical standby has independent capacity and no shared dependencies. Verify that assumption. Estimates exclude unpriced costs. You can compare eight branches from Scenarios. Save a vault copy before closing Inator Land or promote a reviewed branch to the current project. Promotion may trigger configured sync.</p>
+        <h3>Prepare a review</h3>
+        <p>In <b>Governance</b>, preview standards before applying warning or blocking rules. Check attachments and export the evidence register. A digest check verifies a file’s contents against its recorded hash. Review the evidence independently to assess the control.</p>
+        <p><b>Handbook</b> builds a standalone, script-free HTML guide with linked component records, sequences and decisions. Documentation ZIPs and the review pipeline include it. In <b>Lifecycle</b> choose the outage to include and download the review ZIP. It contains readable model data, native XML, documentation, a register and an impact report. After extraction, run <code>sha256sum -c SHA256SUMS</code> inside the folder to detect damage. Check the source separately before trusting a package.</p>
+        <h3>Sync, playback and recovery</h3>
+        <p>With direct encrypted GitHub sync, open GitHub settings and opt into one-minute checks while the tab is visible and online. Checks stop when disconnected. If the branch changes, choose <b>Review device changes</b>, resolve each conflicting field and pick one drawing for styles and positions. Preview the merged YAML before applying. This needs a readable common revision encrypted with the same vault key. A second branch change requires a fresh review.</p>
+        <p><b>Playback</b> shows local vault revisions or up to 30 commits from the connected branch. Restore creates a new revision. <b>Reliability lab</b> measures five runs at each model size. After an interruption, unlock to recover the last completed save. If that fails, the unlock screen can download a previous encrypted project save when available or the latest <a href="#snapshots">workspace snapshot</a>. Restore into a clean browser profile. These local copies cannot protect against clearing browser data.</p>
+      </section>
       <section id="universe">
         <h2>7.0 · Universe Dom-Inator</h2>
         <p><a href="diagram-inator.html#command">Open Command Center</a> from the project menu on a phone or use <b>Command</b> on desktop. The green-outlined <b>Universe Dom-Inator</b> starts a ten-second show. Tap or press Escape to stop. Reduced motion waits for a separate Play action. The show uses labels from the open model and leaves your drawing untouched.</p>
@@ -781,9 +801,10 @@ relationships:
       </section>
       <section id="policies">
         <h2>Architecture policies</h2>
+        <p>In <b>Governance</b>, the <code>modeled</code> condition requires a preset or C4 role, <code>decision</code> checks for a linked accepted decision and <code>evidence</code> checks for at least one met mapping with a proof reference or digest. Use <b>Check evidence</b> separately to verify attached files.</p>
         <p>In Inator Land → Packs, preview, append and export portable policy YAML. Component conditions also accept boolean values for <code>backup</code> (a route is recorded), <code>targets</code> (both RPO and RTO), <code>monitoring</code> and <code>priced</code>. These check declarations only.</p>
         <p>Open the project menu and choose <b>Policies → Try starter rules</b>. Preview findings before choosing <b>Apply to YAML</b>. Use <b>Explore → Policies</b> to see affected components. To fix a missing transport declaration, choose the source under <b>Explore → Security &amp; SHB → Security properties</b>, verify the connection, set its transport and apply the edit. A protocol name alone is insufficient evidence.</p>
-        <pre>policies:
+        <pre><code>policies:
   - id: SEC-001
     name: Databases must not be public
     target: database
@@ -795,7 +816,7 @@ relationships:
     target: boundary
     require:
       encryption: true
-    severity: high</pre>
+    severity: high</code></pre>
         <dl>
           <div><dt>Scope</dt><dd>Use <code>component</code> for all components or target client, gateway, service, queue, database, cache or external. Use <code>relationship</code> for all links. <code>boundary</code> includes crossings and links with a missing zone.</dd></div>
           <div><dt>Conditions</dt><dd>Use exactly one of <code>require</code> or <code>deny</code>. All fields must match a requirement. A denial triggers when all its fields match. Values are case sensitive. An unknown value can pass a denial. Require a known value when that matters.</dd></div>
@@ -832,6 +853,16 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>8.0.0 · Architecture Intelligence Platform</h3>
+        <p>Launch the lifecycle dashboard, package a review with checksums, compare alternatives and fire the Atom-Inator. Fixed low contrast in the Architecture policies YAML example.</p>
+        <h3>7.9.0 · Multiverse</h3>
+        <p>Run the same outage across eight scenario branches, compare impact and cost, save encrypted alternatives or promote one design.</p>
+        <h3>7.8.0 · Governance</h3>
+        <p>Preview and enforce model, ownership, decision and evidence requirements. Export a digest-linked evidence register.</p>
+        <h3>7.7.0 · Cloud discovery</h3>
+        <p>Read local AWS Config, Azure Resource Graph and Google Cloud Asset Inventory JSON and trace explicit Terraform resource dependencies.</p>
+        <h3>7.6.0 · Offline research assistant</h3>
+        <p>Search model facts with a local Wasm relevance model and optional WebGPU reranking. Inspect the sources for each answer.</p>
         <h3>7.5.0 · Architecture handbook</h3>
         <p>Build a script-free interactive HTML handbook with the diagram, component catalog, sequences, decisions and control references.</p>
         <h3>7.4.0 · Revision playback</h3>
