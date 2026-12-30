@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-brAiF1CXA/G4oE0b9qP0d/D10qYFWucqXJ/vf4lbiqU=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FxFSViVX+8Nat7n8pCpn/h9mXMT/PeNU1n+0xnB7Qro=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1934,6 +1934,19 @@ dialog.workspace {
 .land .tools button{white-space:normal;height:auto}
 .land textarea,.land input:not([type=checkbox]),.land select{font-size:16px}
 #menu{max-height:80dvh;overflow:auto}}
+#l-source,#l-signal,#l-peerIn,#l-manifest{font:14px/1.5 ui-monospace,monospace;width:100%;min-height:180px;resize:vertical}
+#l-codeDiff pre,.land .changes{max-height:14rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.land .cmdHead{background:radial-gradient(ellipse at 86% 37%,#5943b4 0%,transparent 56%),linear-gradient(112deg,#1d173c,#372676)}
+.land .cmdHead #l-universe{color:#daffb4;border-color:#caff9b}
+.land .cmdHead .tools{flex-wrap:wrap}
+.land .cmdHead h2,.night .land .cmdHead h2{color:#fff}
+.land .cmdHead p,.land .cmdHead small,.night .land .cmdHead p,.night .land .cmdHead small{color:#e1dbff}
+.land .cmdHead small{letter-spacing:.09em;font-weight:650;font-size:11px}
+.land .station{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.land .station button{height:auto;min-height:42px;white-space:normal}
+.land .station button:after{content:"↗";opacity:.65;margin-left:auto}
+@media(max-width:700px){.land .station{grid-template-columns:1fr 1fr}.land .station button{font-size:13px;padding:8px}}
+@media(max-width:480px){.land .exploreHead strong{display:none}#landJump{width:53vw;max-width:53vw}.land .cmdHead #l-universe{width:100%;justify-content:center}}
 
     </style>
   </head>
@@ -2041,13 +2054,13 @@ dialog.workspace {
     <input
       type="file"
       id="upload"
-      accept=".arch,.drawio,.xml,.yaml,.yml"
+      accept=".arch,.drawio,.xml,.yaml,.yml,.mmd,.puml,.plantuml"
       hidden
     />
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-fcTBoCGbrSa1o068CgGzovb5OGTxdZJSMroywfhp4zc=";
+      s.integrity="sha256-KYmpo40cibsNBXo2PF9wnpMXWn8P20mrlrh8VBl+da8=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";

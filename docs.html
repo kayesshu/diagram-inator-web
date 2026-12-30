@@ -197,9 +197,10 @@
         </p>
       </div>
       <nav>
+        <a href="#universe">7.0 · Universe Dom-Inator</a>
         <a href="#land">Inator Land</a>
         <a href="inside.html">Inside diagram-inator ↗</a>
-        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 6.5.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
+        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 7.0.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
         <a href="#templates">Templates</a><a href="#policies">Policies</a>
         <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
         <a href="#stride">STRIDE</a>
@@ -213,8 +214,45 @@
         ><a href="#model">Model</a><a href="#sync">GitHub</a
         ><a href="#files">Files</a><a href="#limits">Limits</a>
       </nav>
+      <section id="universe">
+        <h2>7.0 · Universe Dom-Inator</h2>
+        <p><a href="diagram-inator.html#command">Open Command Center</a> from the project menu on a phone or use <b>Command</b> on desktop. The green-outlined <b>Universe Dom-Inator</b> starts a ten-second show. Tap or press Escape to stop. Reduced motion waits for a separate Play action. The show uses labels from the open model and leaves your drawing untouched.</p>
+        <h3>Move between the drawing and code</h3>
+        <ol class="steps">
+          <li>In <b>Diagram code</b>, choose Mermaid or PlantUML. Change a quoted label and keep its ID. Choose <b>Preview</b> to see changes. <b>Apply to diagram</b> updates the YAML and the native drawing. Editing the drawing regenerates the source the next time you open this tool.</li>
+          <li>Use these formats for a graph projection. Keep the full project bundle or an encrypted workspace for layout, pages, security data and history. IDs match existing metadata. Changing an ID removes the previous component. A missing line can remove a link or shape. Review deletions before applying. Source drafts are temporary and changing formats discards them.</li>
+          <li>To start a new project from a file, choose <b>Import file</b> and select .mmd or .puml. Declare each component separately. Use the generated syntax below. PlantUML aliases encode underscores as <code>_u</code> and hyphens as <code>_h</code> after <code>N_</code>. Use the standard export menu for generated source. Arbitrary diagram types, includes and styling directives are unsupported.</li>
+        </ol>
+        <pre><code>flowchart TD
+    n_public["Web"]
+    n_api["API"]
+    n_public --&gt;|"HTTPS"| n_api</code></pre>
+        <pre><code>@startuml
+component "Web" as N_public
+component "API" as N_api
+N_public --&gt; N_api : HTTPS
+@enduml</code></pre>
+        <p><b>Modeling profiles</b> adds simplified C4, UML, BPMN and ArchiMate presets to YAML. Insert a new component with a stable ID or assign a shape to an existing one. Check the flow warnings and export an inventory. These are native drawing conventions with limited checks. There is no standards-file interchange or conformance certification.</p>
+        <h3>Find and customize</h3>
+        <p>Choose <b>Search &amp; favorites</b> or press <kbd>Alt + Shift + K</kbd>. Use the arrows and Enter to open tools or a component. Star frequently used tools. Include vault projects to search other saved project names, folders and tags for this search only. Disconnect GitHub before switching. The <b>Component index</b> lists 20 results at a time without drawing the whole map.</p>
+        <p>In <b>Settings</b>, choose light, dark or system colors, compact desktop controls, full-width startup or disable shortcuts. Native canvas colors follow on next launch. Combine Alt + Shift with C for Command Center, E for the code panel, S for Settings or L to lock an unlocked vault. Browser and system shortcuts may take priority.</p>
+        <h3 id="snapshots">Verify a local recovery copy</h3>
+        <p>Enable the vault and open <b>Settings → Recovery snapshots</b>. Choose <b>Create now</b> or save a schedule of 1, 6 or 24 hours. Scheduling starts off. Checks run while the app is open and unlocked. Browser suspension or unsaved edits can delay a check. The newest three encrypted workspace copies stay in this browser, including older copies of projects deleted later. Clear copies to remove them. Rotating the vault key clears them automatically.</p>
+        <p><b>Verify</b> authenticates every record with the unlocked key and validates the model and attachments. It cannot prove you remember the password. <b>Download</b> a copy to a different device and practice <a href="#transfer">Import workspace</a> in an empty profile. Losing site data also loses all local copies. Snapshots use the workspace size limits. Schedule, appearance, favorites and peer sessions stay device-local.</p>
+        <h3 id="peers">Review changes with one peer</h3>
+        <ol class="steps">
+          <li>Use a trusted private network and an agreed project baseline. Local only blocks peer sessions. Both browsers must expose a compatible local WebRTC connection. The app supplies no relay or signaling service. If pairing fails, exchange an encrypted backup instead.</li>
+          <li>Open <b>Peer studio</b> on each device. On A choose <b>Create offer</b>. Privately send the invitation text to B. On B paste it and choose <b>Answer pasted offer</b>. Send the answer back. On A paste it and choose <b>Accept pasted answer</b>. Invitations can reveal network information. Keep them out of public issues and chat logs.</li>
+          <li>Compare all eight pairs of digits in person or over an independently trusted call. Disconnect on any mismatch. Once both confirm, review the generated Mermaid, edit the proposal and choose <b>Send proposal</b>. The encrypted channel carries readable IDs, labels, links and protocols to the other device. A recipient can copy them. Sending does not change your own model.</li>
+          <li>The receiver reviews the full graph difference and accepts or dismisses it. Save local drafts first. This is turn-based editing. There is no automatic concurrent merge. Applying a change can trigger configured GitHub sync. Use <b>Apply my text locally</b> on the sender to keep both copies aligned. Leaving the tool closes the session.</li>
+        </ol>
+        <h3>Build a report extension</h3>
+        <p>In <b>Extensions</b> edit this JSON or load a manifest of up to 8 KB. Select <b>Review permissions</b> and grant one run. This example counts components by technology. Use <code>list</code> for individual rows and optional <code>equals</code> to filter the first column. Only allowlisted fields can be read. Setting <code>download</code> to true enables a separate confirmed plaintext download. Revoke or navigate away to clear results.</p>
+        <pre><code>{"api":1,"id":"technology-count","read":["technology"],"action":"count","download":false}</code></pre>
+        <p>The host interprets data only. It never runs uploaded JavaScript or enables native draw.io plugins. <a href="#changelog">All version notes</a></p>
+      </section>
       <section id="command">
-        <h2>6.0 · Command Center</h2>
+        <h2>Command Center</h2>
         <p>Click <b>Command</b> or choose <b>project name → Command Center</b>. On a phone, use the project menu and the tool selector. You can also <a href="diagram-inator.html#command">start here directly</a>. Turn on <b>Open Command Center on startup</b> at the bottom to make it your default. The vault still requires unlock first.</p>
         <p>The map shows the active model. Choose a dependency or tap its node to highlight every modeled caller upstream. Simulate opens the selected component. Loaded projects counts the active model and explicitly loaded snapshots. High findings and control counts apply to the active model. A blank assessment means missing scope. Review missing references in Enterprise.</p>
         <p>Choose <b>World domination</b> for a ten-second victory lap. Tap to skip. Reduced motion waits for you to start playback. Return to editor closes the dashboard.</p>
@@ -695,7 +733,7 @@ relationships:
       </section>
       <section id="fortress">
         <h2>Security Center and key rotation</h2>
-        <p>Open Settings → Security Center. Local only blocks GitHub API calls. Disconnect first. Same-origin requests, browser updates and other clients remain possible. For full isolation, use your device offline after the editor is cached. Copy confirmation covers the code toolbar. It cannot police operating system shortcuts or the embedded editor.</p>
+        <p>Open Settings → Security Center. Local only blocks GitHub API calls and Peer studio. Disconnect first. Same-origin requests, browser updates and other clients remain possible. For full isolation, use your device offline after the editor is cached. Copy confirmation covers the code toolbar. It cannot police operating system shortcuts or the embedded editor.</p>
         <p>Use Verify workspace backup to rehearse recovery. Keep a working copy and test on another profile. To change credentials, disconnect GitHub, choose Rotate vault key, unlock the old vault and enter a new unique passphrase. Store the new recovery key separately and download the independently encrypted file. Cancel here to keep using your existing local vault, or confirm replacement and unlock again. Relink your passkey and use a separate private sync destination. Old files still open with the old secrets.</p>
         <p>Local activity lists up to 100 encrypted workspace changes. A restore or rotation starts a new log. An older valid database can be replayed. Browser storage cannot guarantee physical erasure.</p>
       </section>
@@ -794,6 +832,16 @@ relationships:
       </section>
       <section id="changelog">
         <h2>Changelog</h2>
+        <h3>7.0.0 · Universe Dom-Inator</h3>
+        <p>Launch diagram code, modeling profiles, peer review and extensions from Command Center. Fire the Universe Dom-Inator for a ten-second victory lap.</p>
+        <h3>6.9.0 · Permissioned report extensions</h3>
+        <p>Load declarative JSON reports, review requested columns, grant one run and revoke access without executing third-party code.</p>
+        <h3>6.8.0 · Peer studio</h3>
+        <p>Pair two browsers on a private LAN, verify the session and exchange reviewed proposals over encrypted WebRTC.</p>
+        <h3>6.7.0 · Modeling profiles</h3>
+        <p>Assign C4, ArchiMate, BPMN and UML presets, insert native shapes, review flow warnings and export an inventory.</p>
+        <h3>6.6.0 · Diagram code</h3>
+        <p>Import, edit, preview and apply Mermaid flowcharts and PlantUML component diagrams using a bounded subset with stable identifiers.</p>
         <h3>6.5.0 · Accessible navigation</h3>
         <p>Browse a paginated component index, navigate interactive maps by keyboard and use larger touch controls.</p>
         <h3>6.4.0 · Command palette</h3>
