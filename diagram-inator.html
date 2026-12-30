@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q3wVNx9A5LtRDpumSdDlkQDKdVX6uuGXF6tGEU0hbco=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-brAiF1CXA/G4oE0b9qP0d/D10qYFWucqXJ/vf4lbiqU=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1894,6 +1894,47 @@ dialog.workspace {
 @media(max-width:930px){.cmdLayout{grid-template-columns:1fr}.cmdStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:580px){.cmdStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.land .cmdHead{padding:16px}.land .cmdHead svg{display:none}.cmdStats div:last-child{grid-column:span 2}}
 
+/* Device appearance. The embedded editor uses its own native dark theme. */
+:root.night {
+ color-scheme:dark;--border:#404458;--paper:#171927;--ink:#f3f4fc;--muted:#c0c6d9;--violet:#a999ff;
+ --surface:#232637;--raised:#2d3046;
+}
+.night body,.night header,.night footer,.night main,.night aside,.night #editor,.night #loading,.night #cover,.night .cm-editor,.night .cm-gutters,.night .landShell,.night .landWork,.night dialog:not(.inatorShow) {
+ background:var(--paper);color:var(--ink);
+}
+.night :is(.float,.setting,.shelf,.shelf article,.landShell nav,.land section:not(.worldHead,.cmdHead),.cmdStats div,.exploreHead,.land .msg,details,pre,code,textarea,input,select,option,.outline,#landJump,.land .metrics div,.land .launch button,#landRoot table,#landRoot td,#landRoot th,#command,#storageNotice,.cm-panels,.cm-tooltip,.cm-search,.cm-activeLineGutter,.cm-activeLine) {
+ background:var(--surface);color:var(--ink);border-color:var(--border)
+}
+.night :is(button:hover,button.active,.land nav button[aria-current],.float button:hover,.cmdTasks button:hover,.land .launch button:hover,.land .worldCheck,.land .msg:hover) {background:var(--raised);color:#e0d9ff}
+.night button.primary {background:#7861e9;color:white}
+.night :is(dialog p,.setting p,small,.land p,.land label,.land .launch span,.land .msg small,.land .metrics div,.land .signal,.land details,.cm-gutters) {color:var(--muted)}
+.night :is(.land h2,.land h3,.land .launch strong,dialog h2,dialog h3,dialog label,.land .msg strong,.land .metrics strong){color:var(--ink)}
+.night :is(a,#docs,#storageMessage,.land .atlasTitle span){color:#c3b9ff}
+.night :is(.bad,#error,#drawError,#problem){color:#ffa7aa}
+.night #landNote:not(:empty){background:#423520;color:#ffe1a1}
+.night :is(#error,#drawError,.land .signal,.land .worldHead,.land .worldHead .metrics div){background:var(--raised)}
+.night .cm-content span {color:#b4dffd}
+.night .cm-cursor {border-left-color:#d6c6ff}
+.night .landMap {background:#eef0fa}
+.night :focus-visible {outline-color:#cebafa}
+@media(min-width:761px){.dense header{height:48px;gap:6px;padding:0 10px}.dense .landShell nav button{height:32px;margin:1px 0}.dense .land section{padding:12px}.dense header button{padding:5px 8px}.dense .landWork{padding:0 14px 26px}}
+
+#results{max-height:48dvh;overflow:auto;margin:10px 0}
+#results>div{display:flex;align-items:center;border-bottom:1px solid #8789a52e}
+#results .result{display:grid;text-align:left;justify-content:start;padding:9px;white-space:normal;height:auto;flex:1;min-width:0;gap:4px;overflow-wrap:anywhere}
+#results .result[aria-current=true]{background:#8570ff2e;box-shadow:inset 3px 0 #8466ff}
+#results [aria-pressed]{font-size:23px}
+#l-indexList{list-style:none;padding:0}
+#l-indexList li{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #8789a52e;overflow-wrap:anywhere}
+#l-indexList button{white-space:normal;height:auto;min-height:44px}
+.landMap g[role=button]:focus-visible rect{stroke:#d14a0e;stroke-width:5}
+@media(max-width:760px){.land .tools button,dialog .row button,#results button,.land .tools select{min-height:44px}
+.land .tools,.land .cmdHead .tools,dialog .row{flex-wrap:wrap}
+.land section,.land .tools>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.land .tools button{white-space:normal;height:auto}
+.land textarea,.land input:not([type=checkbox]),.land select{font-size:16px}
+#menu{max-height:80dvh;overflow:auto}}
+
     </style>
   </head>
   <body>
@@ -2006,7 +2047,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-dTeVBk/CPdMsNVSoKf1KACOfSm2nzXU027Z35QuY3rc=";
+      s.integrity="sha256-fcTBoCGbrSa1o068CgGzovb5OGTxdZJSMroywfhp4zc=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
