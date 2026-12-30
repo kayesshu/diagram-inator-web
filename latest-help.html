@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guide · diagram-inator</title>
+    <link rel="icon" href="icon-192.png" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3LjgWAsB+0xjKLFVqD145skK7koyEtLmwDTCXxmnhk4='; style-src 'sha256-Q7JXHXzzMKKK+Kd6WD1CgNVyuL8IMoJqpmRKUIEbfSs='; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <style>
+      body {
+        margin: 0;
+        color: #24253b;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        background: #f8f9fc;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid #e1e3ea;
+      }
+      header div,
+      main {
+        max-width: 780px;
+        padding: 18px 6%;
+        margin: auto;
+      }
+      header div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+      }
+      header a {
+        margin-left: auto;
+      }
+      img {
+        width: 36px;
+      }
+      a {
+        color: #5741d1;
+      }
+      h1 {
+        font-size: clamp(28px, 6vw, 43px);
+        line-height: 1.13;
+        margin-bottom: 12px;
+        letter-spacing: -0.04em;
+      }
+      section {
+        margin: 32px 0;
+        padding-top: 8px;
+        border-top: 1px solid #dddfe6;
+      }
+      code {
+        font-size: 0.92em;
+        color: #583cb3;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        padding: 18px;
+        background: #232138;
+        color: #e4dcff;
+        border-radius: 12px;
+        overflow: auto;
+      }
+      pre code {
+        color: inherit;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-size: 14px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      .notice {
+        border: 1px solid #dcd7f8;
+        border-radius: 14px;
+        padding: 17px 20px;
+        background: #f3f1ff;
+        margin: 20px 0;
+      }
+      .notice p {
+        margin: 4px 0 0;
+        font-size: 15px;
+      }
+      .notice b:first-child {
+        color: #412a9a;
+      }
+      #checkUpdate {
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #5034bf;
+        color: white;
+        font:
+          600 15px/1.5 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      #checkUpdate:disabled {
+        opacity: 0.7;
+        cursor: progress;
+      }
+      #updateResult:not(:empty) {
+        padding: 12px 16px;
+        border-left: 3px solid #5034bf;
+        background: #f3f1ff;
+      }
+      #security h2 {
+        line-height: 1.26;
+        letter-spacing: -0.03em;
+      }
+      #security h3 {
+        margin: 26px 0 8px;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .facts {
+        margin: 14px 0;
+        border: 1px solid #dddfe6;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .facts div {
+        display: grid;
+        grid-template-columns: 155px 1fr;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .facts div + div {
+        border-top: 1px solid #dddfe6;
+      }
+      .facts dt {
+        font-weight: 650;
+        color: #443098;
+      }
+      .facts dd {
+        margin: 0;
+      }
+      .facts,
+      .steps {
+        font-size: 15px;
+      }
+      .steps {
+        padding-left: 22px;
+      }
+      .steps li {
+        padding-left: 4px;
+        margin: 12px 0;
+      }
+      .steps li::marker {
+        font-weight: bold;
+        color: #5741d1;
+      }
+      @media (max-width: 600px) {
+        .facts div {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .notice {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="icon-192.png" alt="" />diagram-inator<a
+          href="diagram-inator.html"
+          target="_self"
+          >Editor</a
+        >
+      </div>
+    </header>
+    <main>
+      <h1>Design a system in draw.io</h1>
+      <p>
+        Keep the diagram and its YAML together. This guide ships with the editor
+        and works offline once the app is cached. When opened from Docs, close
+        this tab to return to your work.
+      </p>
+      <div class="notice">
+        <b>Encrypted local saves</b>
+        <p>
+          Enable the vault to save your diagram on this device. Without it, new
+          edits disappear when you close or reload the tab unless you export
+          them or sync to GitHub.
+          <a href="#device">Keep your project inside the PWA</a> or
+          <a href="#security">review the strongest settings</a>.
+        </p>
+        <p>
+          Seeing an older guide or “Saved locally” in the editor?
+          <a href="#update">Check for updates</a> before entering private data.
+        </p>
+      </div>
+      <nav>
+        <a href="#multiverse">8.0 · Lifecycle</a>
+        <a href="#universe">7.0 · Universe Dom-Inator</a>
+        <a href="#land">Inator Land</a>
+        <a href="inside.html">Inside diagram-inator ↗</a>
+        <a href="#command">Command Center</a><a href="#automation">Automation</a><a href="#fortress">Security Center</a><a href="#changelog">Changelog · 8.0.0</a><a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a><a href="#timeline">Time Machine</a>
+        <a href="#templates">Templates</a><a href="#policies">Policies</a>
+        <a href="#diff">Visual Git diff</a><a href="#pipeline">Review pipeline</a>
+        <a href="#stride">STRIDE</a>
+        <a href="#hardening">draw.io hardening</a>
+        <a href="#analysis">Analysis</a><a href="#views">C4 diagrams</a
+        ><a href="#review">Security &amp; SHB</a>
+        <a href="#portable">Unlock &amp; transfer</a>
+        <a href="#start">Setup</a><a href="#security">Security controls</a
+        ><a href="#device">Device storage</a
+        ><a href="#vault">Vault &amp; recovery</a><a href="#edit">First edits</a
+        ><a href="#model">Model</a><a href="#sync">GitHub</a
+        ><a href="#files">Files</a><a href="#limits">Limits</a>
+      </nav>
+      <section id="multiverse">
+        <h2>8.0 · Architecture Intelligence Platform</h2>
+        <p>Open <a href="diagram-inator.html#command">Command Center</a> and choose <b>Lifecycle</b> to get from a drawing to a review package. On a phone, use the project menu and tool selector. The <b>Atom-Inator</b> plays for ten seconds and resets automatically. Tap to skip. Reduced motion waits for you to start playback.</p>
+        <h3>Inspect the model</h3>
+        <ol class="steps">
+          <li><b>Infrastructure</b> reads local exports from AWS Config, Azure Resource Graph and Google Cloud Asset Inventory. Use one provider per JSON file. The importer keeps names, types and supported links between listed resources. Remove sensitive names first. AWS resource IDs may provide missing names. Terraform supports simple literal <code>depends_on</code> lists. Always check the preview before applying additions.</li>
+          <li><b>Fidelity</b> captures the active draw.io page. Compare a desktop PNG at 100% scale with the same crop, theme and border. Equal dimensions are required. The red overlay marks pixels outside your tolerance. Font rendering can differ between devices. Replace unresolved artwork with a local PNG only after reviewing all uses.</li>
+          <li><b>Local research</b> ranks passages from the active model using term weights and Wasm similarity scores. Select a result to inspect the component. Optional WebGPU reranking uses numerical scores and falls back to Wasm. Missing data stays unknown. No cloud model is contacted.</li>
+        </ol>
+        <h3>Compare alternatives</h3>
+        <p>In <b>Multiverse</b>, choose a failed component, add other failures and select <b>Simulate all</b>. In the sample project try <b>Orders DB</b> and create a standby branch. The hypothetical standby has independent capacity and no shared dependencies. Verify that assumption. Estimates exclude unpriced costs. You can compare eight branches from Scenarios. Save a vault copy before closing Inator Land or promote a reviewed branch to the current project. Promotion may trigger configured sync.</p>
+        <h3>Prepare a review</h3>
+        <p>In <b>Governance</b>, preview standards before applying warning or blocking rules. Check attachments and export the evidence register. A digest check verifies a file’s contents against its recorded hash. Review the evidence independently to assess the control.</p>
+        <p><b>Handbook</b> builds a standalone, script-free HTML guide with linked component records, sequences and decisions. Documentation ZIPs and the review pipeline include it. In <b>Lifecycle</b> choose the outage to include and download the review ZIP. It contains readable model data, native XML, documentation, a register and an impact report. After extraction, run <code>sha256sum -c SHA256SUMS</code> inside the folder to detect damage. Check the source separately before trusting a package.</p>
+        <h3>Sync, playback and recovery</h3>
+        <p>With direct encrypted GitHub sync, open GitHub settings and opt into one-minute checks while the tab is visible and online. Checks stop when disconnected. If the branch changes, choose <b>Review device changes</b>, resolve each conflicting field and pick one drawing for styles and positions. Preview the merged YAML before applying. This needs a readable common revision encrypted with the same vault key. A second branch change requires a fresh review.</p>
+        <p><b>Playback</b> shows local vault revisions or up to 30 commits from the connected branch. Restore creates a new revision. <b>Reliability lab</b> measures five runs at each model size. After an interruption, unlock to recover the last completed save. If that fails, the unlock screen can download a previous encrypted project save when available or the latest <a href="#snapshots">workspace snapshot</a>. Restore into a clean browser profile. These local copies cannot protect against clearing browser data.</p>
+      </section>
+      <section id="universe">
+        <h2>7.0 · Universe Dom-Inator</h2>
+        <p><a href="diagram-inator.html#command">Open Command Center</a> from the project menu on a phone or use <b>Command</b> on desktop. The green-outlined <b>Universe Dom-Inator</b> starts a ten-second show. Tap or press Escape to stop. Reduced motion waits for a separate Play action. The show uses labels from the open model and leaves your drawing untouched.</p>
+        <h3>Move between the drawing and code</h3>
+        <ol class="steps">
+          <li>In <b>Diagram code</b>, choose Mermaid or PlantUML. Change a quoted label and keep its ID. Choose <b>Preview</b> to see changes. <b>Apply to diagram</b> updates the YAML and the native drawing. Editing the drawing regenerates the source the next time you open this tool.</li>
+          <li>Use these formats for a graph projection. Keep the full project bundle or an encrypted workspace for layout, pages, security data and history. IDs match existing metadata. Changing an ID removes the previous component. A missing line can remove a link or shape. Review deletions before applying. Source drafts are temporary and changing formats discards them.</li>
+          <li>To start a new project from a file, choose <b>Import file</b> and select .mmd or .puml. Declare each component separately. Use the generated syntax below. PlantUML aliases encode underscores as <code>_u</code> and hyphens as <code>_h</code> after <code>N_</code>. Use the standard export menu for generated source. Arbitrary diagram types, includes and styling directives are unsupported.</li>
+        </ol>
+        <pre><code>flowchart TD
+    n_public["Web"]
+    n_api["API"]
+    n_public --&gt;|"HTTPS"| n_api</code></pre>
+        <pre><code>@startuml
+component "Web" as N_public
+component "API" as N_api
+N_public --&gt; N_api : HTTPS
+@enduml</code></pre>
+        <p><b>Modeling profiles</b> adds simplified C4, UML, BPMN and ArchiMate presets to YAML. Insert a new component with a stable ID or assign a shape to an existing one. Check the flow warnings and export an inventory. These are native drawing conventions with limited checks. There is no standards-file interchange or conformance certification.</p>
+        <h3>Find and customize</h3>
+        <p>Choose <b>Search &amp; favorites</b> or press <kbd>Alt + Shift + K</kbd>. Use the arrows and Enter to open tools or a component. Star frequently used tools. Include vault projects to search other saved project names, folders and tags for this search only. Disconnect GitHub before switching. The <b>Component index</b> lists 20 results at a time without drawing the whole map.</p>
+        <p>In <b>Settings</b>, choose light, dark or system colors, compact desktop controls, full-width startup or disable shortcuts. Native canvas colors follow on next launch. Combine Alt + Shift with C for Command Center, E for the code panel, S for Settings or L to lock an unlocked vault. Browser and system shortcuts may take priority.</p>
+        <h3 id="snapshots">Verify a local recovery copy</h3>
+        <p>Enable the vault and open <b>Settings → Recovery snapshots</b>. Choose <b>Create now</b> or save a schedule of 1, 6 or 24 hours. Scheduling starts off. Checks run while the app is open and unlocked. Browser suspension or unsaved edits can delay a check. The newest three encrypted workspace copies stay in this browser, including older copies of projects deleted later. Clear copies to remove them. Rotating the vault key clears them automatically.</p>
+        <p><b>Verify</b> authenticates every record with the unlocked key and validates the model and attachments. It cannot prove you remember the password. <b>Download</b> a copy to a different device and practice <a href="#transfer">Import workspace</a> in an empty profile. Losing site data also loses all local copies. Snapshots use the workspace size limits. Schedule, appearance, favorites and peer sessions stay device-local.</p>
+        <h3 id="peers">Review changes with one peer</h3>
+        <ol class="steps">
+          <li>Use a trusted private network and an agreed project baseline. Local only blocks peer sessions. Both browsers must expose a compatible local WebRTC connection. The app supplies no relay or signaling service. If pairing fails, exchange an encrypted backup instead.</li>
+          <li>Open <b>Peer studio</b> on each device. On A choose <b>Create offer</b>. Privately send the invitation text to B. On B paste it and choose <b>Answer pasted offer</b>. Send the answer back. On A paste it and choose <b>Accept pasted answer</b>. Invitations can reveal network information. Keep them out of public issues and chat logs.</li>
+          <li>Compare all eight pairs of digits in person or over an independently trusted call. Disconnect on any mismatch. Once both confirm, review the generated Mermaid, edit the proposal and choose <b>Send proposal</b>. The encrypted channel carries readable IDs, labels, links and protocols to the other device. A recipient can copy them. Sending does not change your own model.</li>
+          <li>The receiver reviews the full graph difference and accepts or dismisses it. Save local drafts first. This is turn-based editing. There is no automatic concurrent merge. Applying a change can trigger configured GitHub sync. Use <b>Apply my text locally</b> on the sender to keep both copies aligned. Leaving the tool closes the session.</li>
+        </ol>
+        <h3>Build a report extension</h3>
+        <p>In <b>Extensions</b> edit this JSON or load a manifest of up to 8 KB. Select <b>Review permissions</b> and grant one run. This example counts components by technology. Use <code>list</code> for individual rows and optional <code>equals</code> to filter the first column. Only allowlisted fields can be read. Setting <code>download</code> to true enables a separate confirmed plaintext download. Revoke or navigate away to clear results.</p>
+        <pre><code>{"api":1,"id":"technology-count","read":["technology"],"action":"count","download":false}</code></pre>
+        <p>The host interprets data only. It never runs uploaded JavaScript or enables native draw.io plugins. <a href="#changelog">All version notes</a></p>
+      </section>
+      <section id="command">
+        <h2>Command Center</h2>
+        <p>Click <b>Command</b> or choose <b>project name → Command Center</b>. On a phone, use the project menu and the tool selector. You can also <a href="diagram-inator.html#command">start here directly</a>. Turn on <b>Open Command Center on startup</b> at the bottom to make it your default. The vault still requires unlock first.</p>
+        <p>The map shows the active model. Choose a dependency or tap its node to highlight every modeled caller upstream. Simulate opens the selected component. Loaded projects counts the active model and explicitly loaded snapshots. High findings and control counts apply to the active model. A blank assessment means missing scope. Review missing references in Enterprise.</p>
+        <p>Choose <b>World domination</b> for a ten-second victory lap. Tap to skip. Reduced motion waits for you to start playback. Return to editor closes the dashboard.</p>
+        <h3 id="automation">Create an automation</h3>
+        <ol class="steps">
+          <li>Open <b>Automation</b>. Select <b>Encrypted save completed</b> and <b>Prepare documentation</b>, then Add rule. Up to 16 browser-local rules can be active.</li>
+          <li>Change a component, wait for an encrypted save and reopen Automation. Check Session activity. Prepared documents stay in memory and are invalidated on model changes. Download prepared docs when needed.</li>
+          <li>Keep the default <b>Local release approved → Prepare documentation</b> rule to use <b>Approve local release</b>. Publication policies run first. Confirm the readable ZIP containing YAML, native XML, layout, Mermaid and generated documentation. Treat the entire package as sensitive. No GitHub push runs from this button.</li>
+        </ol>
+        <p>Other triggers include component additions, changed relationships, new high findings, inventory comparisons and the seven-day backup reminder. The reminder uses the last export request on this browser, which cannot prove the file was saved. It runs on unlock and daily while open. Rules can flag a review, count suggested types and policy findings, summarize drift or calculate dependency impact. They cannot execute code. Activity is session-only. Rule choices, startup preference, toolbar protections and update preferences are browser-local settings. The workspace backup includes only the preferences listed in <a href="#transfer">Workspace backup</a>.</p>
+        <h3>From a desktop drawing to a release</h3>
+        <ol class="steps">
+          <li>In <b>Compatibility</b>, compare cell identity, geometry, style and endpoints before and after an in-memory reimport. This is a structural check. Check the actual rendering against Desktop. Font names are listed without network downloads. Select a dark editor canvas for the next launch. Preview trusted mxlibrary files up to 2 MB and 500 entries. Insert a supported XML shape or PNG on a chosen page. Only the inserted item becomes part of the drawing. Maps show modeled components. Keep the original.</li>
+          <li>In <b>Assistant</b>, ask about missing relationships, duplicate names, candidate component types or shared backup failure domains. The English classifier uses local WebAssembly. Sequence messages and backup routes can suggest missing links. Confirm the chosen component and review suggestions before editing. Download a readable design review for details.</li>
+          <li>Use <b>Simulation → Additional failures</b> to combine incidents. Red means unavailable, amber degraded and green a proposed failover. The replay reverses dependency waves. Storage exhaustion, containment and backup loss mark selected nodes unavailable. The model counts declared backup destinations lost. Hourly impact times the longest recovery target gives a scenario estimate when all targets exist. These calculations do not predict real recovery time or measure live systems.</li>
+          <li>In <b>Infrastructure</b>, compare one inventory at a time. Use VMware CSV with VM,Host,Datastore columns, Proxmox JSON with vmid,name,node,type, a Windows CSV with ComputerName or a custom inventory with id,name,technology,dependsOn. Separate dependencies with a vertical bar. Unrelated inventory columns are discarded. Review names and technologies for secrets. All discovery uses supplied files.</li>
+          <li>In <b>Drift</b>, freeze a named encrypted project copy before making changes. Retain its YAML. Choose this file or a Time Machine revision as the historical baseline. The current model is desired. Select an observed inventory or YAML file. Review differences, design findings and proposed decisions. Incomplete inventories may show false absences. Changes are never silently applied.</li>
+          <li>Load snapshots through <b>Mission</b> or <b>Enterprise</b>. Use <b>Federation</b> to search by owner, service or technology. Each portfolio’s local references are resolved by project name and component ID. Check gaps before trusting impact. Shared definitions stay in the registry. Copying a component makes a new independent ID and copies only its name, type and technology. No other project is rewritten.</li>
+          <li>Review <a href="#fortress">Security Center</a> and verify your encrypted workspace backup before releasing a readable package.</li>
+        </ol>
+      </section>
+      <section id="land"><h2>Inator Land</h2>
+<p>Choose the project name → Inator Land or use the button in Explore. On mobile, use the tool selector in the header. Changes applied to YAML follow your normal vault and GitHub settings. Back up your project before upgrading. An older installation cannot read projects with new fields.</p>
+<h3 id="world">5.0 · World Domination</h3>
+<p>Choose <b>project name → Inator Land → Overview</b> to see the active model, storage and sync status. Counts describe declarations. Check unpriced resources and missing evidence before relying on totals. On a phone, use the tool selector at the top. Explore still opens the digital twin directly.</p>
+<h3>Bring in a real drawing</h3>
+<ol>
+<li>To open a complete design, choose <b>project name → Import file</b>. To insert shapes into the current drawing, use draw.io <b>File → Import from → Device</b>. The local fallback dialog accepts a single .drawio or XML drawing up to 4 MB. Browser files are legacy draw.io records. Never use Browser as a vault backup.</li>
+<li>Use draw.io tabs to change pages. In <b>Pages</b> create a page or link components across pages. Project-wide IDs distinguish repeated names. Cross-page dependencies live in YAML. Model diagrams use an automatic project layout when page coordinates overlap.</li>
+<li>In <b>Mapping</b>, choose a cell and preview the result. Map an ordinary shape or table cell to a component, choose which arrow represents a pair, or assign a trust zone to a container’s modeled descendants. Review the list before applying. Making an unconnected component drawing-only removes its model metadata. Keep a vault backup or an .arch bundle for native details.</li>
+</ol>
+<h3>Plan a recovery exercise</h3>
+<p>In <b>Recovery</b>, choose the source, set the maximum data loss interval (RPO) and maximum recovery time (RTO) in minutes, and add each backup destination. Use the same failure domain name for copies lost together. For example, record local disk and offsite tape, then simulate losing the local site. Check that one remaining route meets both targets. Include detection and rebuild time in your estimate. An offsite flag does not establish access isolation. The test date and result are self-reported. The tool neither performs restores nor verifies service credentials.</p>
+<p>The 3-2-1-1-0 check assumes the original plus two destinations, two named backup media, an offsite copy, an offline or immutable copy, and a clean recorded test on each surviving copy within 90 days. The scenario removes backup destinations in the selected domain. Review shared dependencies and source availability separately.</p>
+<h3>Review a change</h3>
+<p>Use <b>Merge</b> to compare the open YAML with a common ancestor and incoming revision from GitHub or the vault. You can also paste YAML. Check ancestry yourself. Independent edits combine by component ID and link pair. Resolve competing edits or a deletion against an edit, validate the preview, and download the result before applying. Other lists such as sequences are compared as a unit. The open project provides the drawing and attachments. A connected branch may sync. If the branch moved, review its latest state before reconnecting. This tool never force-pushes.</p>
+<p>Use <b>Packs</b> to check a local policy file before appending rules. Export rules to reuse in another project. High and critical findings block publication. See <a href="#policies">policy conditions</a>. <b>Costs</b> uses USD, compound monthly demand growth and whole equal-capacity stacks. The fee applies once. Prices persist in component profiles. Scenario inputs last until you leave the tool.</p>
+<h3>Connect projects and publish documentation</h3>
+<p>Use <b>Enterprise</b> to load snapshots and link uniquely named applications. <b>Knowledge</b> follows declared dependencies, sequences, decisions and evidence references in this connected set. <b>Mission</b> compares all loaded snapshots, including unlinked ones. Choose metrics, filter by name, sort and save the view. Reading the vault again replaces the loaded snapshot collection. Snapshots stay in memory while Inator Land is open.</p>
+<p>Choose <b>Overview → Generate portfolio ZIP</b> to build documentation offline for the active project and linked applications. Missing snapshots, unresolved references and blocking policies prevent generation. Open README.md first. Each folder includes YAML, Mermaid, SVG, PlantUML, Markdown and review reports. The ZIP is readable and can include sensitive labels, decisions and evidence references. It excludes attachment bytes and native XML. Use encrypted backup for recovery. The uncompressed documentation limit is 32 MB. Project-level GitHub review documents regenerate when you publish changes. The portfolio ZIP is an explicit local export.</p>
+<h3>Sequences</h3><p>Choose two participants, enter a label, add messages and select Save to YAML. Use zero for no timeout. Consecutive loop messages with the same guard share one loop. For consecutive condition or parallel messages, change the guard to start another branch. Playback walks the written order and highlights both endpoints. Guards and timeouts are annotations. Remove linked messages before deleting a component. The Mermaid and PlantUML buttons export the draft. Documentation bundles link to saved sequences and decisions. After removing them, review the generated directory in a readable GitHub pull request for outdated files. Sync does not delete old files. Readable downloads can expose sensitive information.</p>
+<h3>Perspectives</h3><p>Set a component profile and apply it before switching components. The same model powers eight perspectives. Monthly USD totals count only entered values. Availability and recovery are targets, not measurements.</p>
+<h3>Simulation</h3><p>Choose an outage and starting component. Group scenarios affect every matching certificate group, subnet, identity or region. A standby outside the affected group must also be independent of that group. Caller impact propagates one dependency hop per wave. Extra requests assume all degraded callers exhaust their retry budgets. Parallel recovery uses the largest declared target and stays unknown if any are missing. Results are estimates.</p>
+<h3>Security</h3><p>Assign SHB controls, inspect declared trust boundaries and export a prioritized remediation list. Compare an earlier workbench assessment with the same project name. Findings are matched by component ID, severity and message. A removed component can make a finding disappear. Verify evidence independently.</p>
+<h3>Twin</h3><p>The digital twin combines your project declarations and local analysis. Choose Enlarge map to scroll across larger diagrams. Select a component to follow dependencies, C4 relationships, sequences, security concerns and simulation inputs. Time Machine and GitHub use your existing vault and sync options. This is a model, without live telemetry.</p>
+<h3>Infrastructure</h3><p>Load up to 32 reviewed files totaling 1.5 MB. Batch YAML documents together and load Terraform .tf files separately. Ansible inventories rooted at all, literal hosts, roles and selected service and package tasks can be linked by name. The static importer reads Terraform resource headers or JSON resources, Bicep resource headers, CloudFormation resources and DependsOn, Compose services and depends_on, Kubernetes objects and matching Service selectors, rendered Helm manifests, OpenAPI operations, CycloneDX components and SPDX JSON packages. No templates, expressions, external references or live providers are evaluated. Unsupported content, unresolved links, Kubernetes Secrets and ConfigMaps are skipped. Compare by generated iac- IDs and export drift for review. Only new items are appended. Collision suffixes depend on input order. Remove secrets and review extracted names before syncing.</p>
+<h3>Devices</h3><p>Prepare an encrypted snapshot on the sender. Give the receiver the exact file and show the QR image independently. Verify pair checks the file fingerprint and the vault secret. Restore requires a separate confirmation. This pairs a specific transfer, without permanent access. Both devices must connect to the private branch separately for subsequent sync. A recovery rehearsal never replaces the project. Offline saves coalesce into the latest encrypted state while connected. After lock or reload reconnect and review before publishing. Use Merge by component in encrypted sync to apply selected remote records locally. Reconnect after reviewing the result. Device controls manage this browser only.</p>
+<h3>Decisions</h3><p>Create a decision from the twin or decision log. Attach one or more components and record rationale, alternatives, requirements, risks, owner, review date and GitHub issue. Accepted records due today or earlier use the UTC date. The Markdown export and documentation bundles are readable. Use Superseded to retain history.</p>
+<h3 id="land-evolution">Evolution</h3><p>Play the last 20 retained vault checkpoints or request up to 30 commits from the connected branch. Snapshots load on demand. The final frame is your open project. Component IDs link revisions. Renames of an ID start a new lineage. Debt counts lint and policy findings. Restore creates a new local encrypted project in Workspace, leaving the active branch unchanged.</p>
+<h3 id="land-scenarios">Scenarios</h3><p>Fork up to eight in-memory designs per dialog. Apply component edits or validate a replacement YAML model. Compare cost, availability, recovery, single points and high findings. Save a full branch as a separate encrypted Workspace project before closing. Merge replaces only checked components and optionally all links. Inspect the changes first. Normal autosave and GitHub settings apply.</p>
+<h3 id="land-compliance">Compliance</h3><p>Map assigned SHB controls or custom references to selected framework requirements. Examples are a starting point. Verify applicability independently. YAML contains owners, references, digests and assessments. Keep those fields free of secrets. Binary evidence requires the vault and travels inside encrypted backups and encrypted Git sync. Use up to 100 attachments, 500 KB each and 3 MB total. Readable projects contain references only. The review ZIP includes raw evidence only after opt-in. The library includes selected starting references for ISO 27001:2022, NIST CSF 2.0, CIS Controls v8, DORA and NIS2. Use the reference field for other controls from those frameworks. Deleted files may remain in history. Due or missing evidence needs review.</p>
+<h3 id="land-enterprise">Enterprise</h3><p>Open a project to use as the portfolio. Under Manage applications, read vault projects explicitly or load one or more YAML files into memory. Link unique project names, then select components and connect applications. Search by technology or owner, mark shared services, track support dates and follow dependencies to the API sequences. Review the active project’s policy and sync settings before saving. Only the portfolio configuration is saved. Reload sources each session. Member numbers in YAML follow list order, with zero for the active project. Use Unlink to renumber references safely. Impact covers loaded services before failover. Export the private portal only to trusted storage. It includes readable details of all linked, loaded projects.</p>
+<h3 id="land-lab">Lab</h3><p>Try random component failure, dependency knots, spending, removal impact and the scored architecture challenge. Self-destruct replays the reversible visual effect. These previews leave the model untouched.</p>
+<h3 id="land-assistant">Assistant</h3><p>Ask an English question or choose an example. A bundled nearest-centroid classifier uses a WebAssembly scoring kernel to select from eighteen question types. Choose the focus explicitly for callers, downstream links, outages, decisions and sequence drafts. Other queries cover the whole project. Automatic drafts follow the longest of the shortest directed routes from the focus. They assume synchronous delivery and use protocol names as labels. Verify the proposed sequence in the designer before saving. No prompt or project is sent to an AI service. Degree centrality divides the number of direct neighbours by the number of other components. Impact counts reachable upstream callers without failover. Sensitive flows use declared classifications and zones. Monthly comparison uses the latest retained local snapshot at least 30 days old. Under Offline word suggestions, download or open a statistical trigram pack. WebGPU scoring is optional and checked against Wasm. It predicts one word at a time. Answers always come from model queries.</p>
+</section>
+<section id="inside"><h2>Inside diagram-inator</h2><p><a href="inside.html">Explore the runtime map and seven sequences</a>. Select a component or choose it from the list. Expand the Mermaid source or download the public architecture model to open a copy in the editor. Back up unsaved work before importing.</p>
+        <p>Try <a href="inside.html#publish">GitHub review</a>. Choose <b>Branch moved</b> under Simulation, then Play. Use Back, Next or select a message to step manually. Reset returns to the start of the selected scenario. Choose Normal path to see the complete sequence. On narrow screens each row names its sender and recipient.</p>
+        <p>Turn on <b>Security overlay</b> to see trust zones on the map and data labels in the sequences. <a href="inside.html#lifecycle">Data lifecycle</a> compares sync modes. These are illustrated examples. They never read your diagram, change settings or contact GitHub.</p></section>
+      <section id="start">
+        <h2>Start and install</h2>
+        <p>
+          Extract the entire portable ZIP. From the directory containing
+          <code>index.html</code>, run the following command and open
+          <a href="http://localhost:8080/">localhost:8080</a> on that computer.
+        </p>
+        <pre><code>python -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>
+          For a phone or tablet, serve the same directory from a trusted HTTPS
+          site. Open it in Safari and use Share → Add to Home Screen, or choose
+          Install app in Chrome. Wait for <b>Offline ready</b> before
+          disconnecting. First load needs the server. Direct file URLs and
+          insecure LAN addresses do not provide the required browser features.
+          Use a dedicated origin, especially with private diagrams.
+        </p>
+        <p>
+          On GitHub Pages the editor is public. Edits stay in this browser until
+          you export or connect GitHub. All project sites under the same
+          hostname share browser storage. Only use this site for private work if
+          you trust every site on that hostname. Keep the diagram repository
+          private and separate from the published app. Never add a token, backup
+          or diagram to the site repository.
+        </p>
+        <p>
+          The editor and WebAssembly module are local assets. GitHub needs
+          connectivity. If the editor fails to start, check that your server
+          returns the actual files for <code>engine.wasm</code> and
+          <code>drawio/index.html</code>.
+        </p>
+      </section>
+      <section id="update">
+        <h2>Update the editor and Help</h2>
+        <p>Open <b>Settings → App updates</b> to see the running version, check now or set background checks to hourly, every six hours (default), daily or browser only. Choose <b>Save settings</b>. Browser only turns off additional checks. Browsers can still check on navigation, startup or their own schedule. Suspended or closed apps cannot run the editor’s timer.</p>
+        <p>While online, a changed release downloads into a separate cache. The browser verifies the release files before activation. <b>Update ready</b> leaves your open workspace running. Wait for encrypted saves or export temporary work before closing every window, including Help. The next launch uses the staged release. Never clear site data to update.</p>
+        <p>
+          This guide covers encrypted autosave. Your editor may still be running
+          an older version that saves readable diagrams. Opening this guide
+          alone does not encrypt anything. <b>Keep your site data.</b>
+        </p>
+        <button id="checkUpdate" type="button" hidden>Check for updates</button>
+        <p id="updateResult" role="status"></p>
+        <ol class="steps">
+          <li>
+            Back up any changes first. Keep readable exports private. Open the
+            editor online in the browser or installed app that holds your work.
+            Check for updates here and wait for the download to finish.
+          </li>
+          <li>
+            Close every editor and Help tab, including this page, and quit any
+            installed app windows. Reopen the editor online. A refresh alone can
+            leave an older offline version active.
+          </li>
+          <li>
+            Look for <b>Temporary session</b>, <b>Older unencrypted copy</b>
+            or a vault unlock prompt. If you see an older copy,
+            <a href="#vault">enable the vault and verify your backup</a>. New
+            edits remain temporary until you do.
+          </li>
+        </ol>
+        <p>
+          For a self-hosted ZIP, replace the served application files with the
+          new build first. Keep the same server address and browser profile.
+        </p>
+      </section>
+      <section id="edit">
+        <h2>Try a round trip</h2>
+        <ol>
+          <li>
+            Open the Checkout System example. Double-click <b>Web App</b>,
+            rename it and finish editing. Its YAML name changes while its ID
+            stays the same.
+          </li>
+          <li>
+            Move the shape or change its fill. Open the file selector above the
+            code to compare the YAML, layout, Mermaid and draw.io XML.
+          </li>
+          <li>
+            Edit a component name in <b>architecture.yaml</b>. The diagram
+            updates after a valid edit. On a phone use the code button and close
+            the panel to return to the canvas.
+          </li>
+          <li>
+            Drag a simple shape from General. Type a label. Drag an arrow
+            between shapes and label the connector. Set the type and technology
+            in YAML or via Edit Data. Leave <code>archId</code> unchanged.
+          </li>
+        </ol>
+        <p>
+          Use the project name menu to import, rename or start over. Use the
+          top-level Export menu for a portable backup. Draw.io's own native undo
+          works between model reloads. Changing YAML reloads the graph and can
+          reset its zoom and undo stack.
+        </p>
+      </section>
+      <section id="model">
+        <h2>What belongs in YAML?</h2>
+        <p>
+          Use a unique, stable component ID beginning with a letter, then
+          letters, numbers, underscores or hyphens. The available types are
+          <code>client</code>, <code>gateway</code>, <code>service</code>,
+          <code>queue</code>, <code>database</code>, <code>cache</code> and
+          <code>external</code>.
+        </p>
+        <pre><code>name: Store
+components:
+  - id: api
+    name: Orders API
+    type: service
+    technology: Go
+  - id: db
+    name: Orders DB
+    type: database
+    technology: PostgreSQL
+relationships:
+  - from: api
+    to: db
+    protocol: SQL</code></pre>
+        <p>
+          The model describes meaning. Layout records positions. Native XML
+          carries visual details. WebAssembly checks the graph and compiles
+          Mermaid in your browser. During validation errors the editor keeps the
+          last valid model available. Repair the input, use native Undo, or
+          restore the valid version. Only valid changes enter automatic sync.
+        </p>
+      </section>
+      <section id="hardening">
+        <h2>How we hardened draw.io</h2>
+        <p>diagram-inator bundles draw.io 33.0.9 on the same origin as the
+        app. The frame and the parent can access the same origin. Trust the
+        editor, the publisher and other apps on that hostname before unlocking
+        sensitive content. For sensitive work use a dedicated controlled origin.</p>
+        <dl class="facts">
+          <div><dt>Source and updates</dt><dd>We pin the upstream ZIP by
+          SHA-256, copy selected paths, check the resulting editor tree and
+          verify the offline assets before activating an update. A compromised
+          publisher could replace both the files and their checks.</dd></div>
+          <div><dt>Execution</dt><dd>The parent pins its loader, checks the
+          JavaScript and Wasm, and refuses embedding in another page. The graph
+          worker stops stalled requests after two seconds and limits Wasm memory
+          to 32 MiB. This limit excludes the editor and browser heap.</dd></div>
+          <div><dt>Editor resources</dt><dd>The local frame starts in offline
+          mode with plugins disabled. Its content policy restricts scripts to
+          the same origin and permits Wasm compilation. Image and connection
+          sources are limited to that origin, data and blob URLs. Form submission,
+          objects and base URL changes are blocked. The parent can also contact
+          the GitHub API.</dd></div>
+          <div><dt>Messages and imports</dt><dd>The parent checks the sending
+          window, origin, event and message size. XML checks reject document
+          types, malformed graphs, broken parent or endpoint references, cyclic hierarchies and duplicate cell IDs.
+          Import only trusted files. Native rendering can happen before these
+          checks.</dd></div>
+          <div><dt>Storage</dt><dd>Unlocked diagrams are readable in memory.
+          The vault worker encrypts local project saves. The offline cache holds
+          application assets. Readable exports, clipboard copies and old Git
+          revisions require separate protection.</dd></div>
+        </dl>
+        <p>Use a locked, encrypted device, keep the vault enabled and review the
+        <a href="#security">strongest settings</a>. Test with a disposable drawing.
+        Wait for Offline ready, reopen offline, then lock and verify that
+        reopening requires an unlock secret or registered passkey.</p>
+      </section>
+      <section id="security">
+        <h2>Security controls and strongest settings</h2>
+        <p>
+          <b>Local autosave requires encryption.</b> This version only writes
+          encrypted project records to IndexedDB. Check the storage label in
+          Settings before entering private work.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Temporary session</dt>
+            <dd>
+              Your edits stay in the open tab. The app does not save the working
+              model to IndexedDB or localStorage. Closing, reloading or mobile
+              tab eviction can lose unsaved work.
+            </dd>
+          </div>
+          <div>
+            <dt>Older unencrypted copy</dt>
+            <dd>
+              A previous release saved a readable project. The app can open it
+              but leaves the old copy unchanged until you confirm replacement.
+              <a href="#vault">Migrate the project</a> before starting another.
+            </dd>
+          </div>
+          <div>
+            <dt>Vault enabled</dt>
+            <dd>
+              The browser stores an encrypted snapshot of YAML, native XML,
+              layout, Mermaid and any saved draft. It also stores wrapped keys,
+              encryption parameters and sync metadata. Lock timers and display
+              settings are ordinary preferences.
+            </dd>
+          </div>
+        </dl>
+        <h3>For the strongest protection</h3>
+        <ol class="steps">
+          <li>
+            <b>Choose a trusted installation.</b> Use a reviewed release on a
+            dedicated HTTPS origin or a dedicated localhost port in a separate,
+            updated browser profile. Use device encryption and a screen lock.
+            Avoid unnecessary browser extensions. All project sites under one
+            GitHub Pages hostname share browser storage.
+          </li>
+          <li>
+            <b>Enable the vault first.</b> Use a unique passphrase generated by
+            a password manager. Store the recovery key separately from encrypted
+            backups. Verify a restore in a different trusted profile.
+          </li>
+          <li>
+            <b>Minimize unlocked time.</b> Set <b>Idle timeout → 1 min</b> and
+            <b>When hidden → Immediately</b> in Settings. Save settings. Use the
+            lock icon before leaving. Browser suspension can delay timers.
+          </li>
+          <li>
+            <b>Limit sharing.</b> Leave GitHub disconnected for device-only
+            work. For online history, enable the vault before connecting a
+            dedicated private repository. Use MFA and a short-lived,
+            single-repository token with Contents read/write. Check that the
+            diagram is committed as <code>diagram-inator.vault</code>. Readable
+            GitHub sync and plaintext exports expose the underlying files.
+          </li>
+          <li>
+            <b>Check recovery and privacy.</b> Wait for Offline ready. Lock and
+            reopen the editor offline. Confirm that you must unlock before
+            seeing the diagram. Keep a second encrypted backup and never clear
+            browser storage as an update step.
+          </li>
+        </ol>
+        <h3>How the app protects a project</h3>
+        <dl class="facts">
+          <div>
+            <dt>Encryption</dt>
+            <dd>
+              A Web Crypto worker encrypts each snapshot using AES-256-GCM, a
+              fresh random 96-bit IV and a 128-bit authentication tag. Modified
+              or unverifiable data is rejected. A save error keeps plaintext out
+              of IndexedDB.
+            </dd>
+          </div>
+          <div>
+            <dt>Keys</dt>
+            <dd>
+              A random 256-bit vault key is wrapped twice with AES-KW. One
+              protector uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a
+              random 16-byte salt. The other uses a random 256-bit recovery key.
+              Either secret is enough to open a backup. The app does not persist
+              the passphrase, recovery key or GitHub token.
+            </dd>
+          </div>
+          <div>
+            <dt>Startup and Wasm</dt>
+            <dd>
+              A Content Security Policy pins the loader. SHA-256 integrity
+              checks cover the application, Wasm and offline assets. The graph
+              worker exposes only the abort callback to Wasm, caps linear memory
+              at 32 MiB and stops stalled requests after two seconds. These
+              limits apply to graph execution. Only import trusted diagrams.
+            </dd>
+          </div>
+          <div>
+            <dt>Sharing and updates</dt>
+            <dd>
+              The offline cache holds application assets. Sync checks repository
+              visibility and identity and pauses when the branch changes.
+              Commits never force-push. Encrypted history still exposes file
+              sizes, account and commit times.
+            </dd>
+          </div>
+        </dl>
+        <h3>What remains exposed</h3>
+        <p>
+          The editor must see plaintext while unlocked. A compromised software
+          update, same-origin script, extension or device can read it. A hash
+          delivered with the application cannot prove that the publisher is
+          trustworthy. Historical Git commits, other browser profiles, backups,
+          logs, the clipboard and exported files need separate protection.
+          Removing a browser record cannot guarantee forensic erasure.
+        </p>
+        <p>
+          Regression tests cover encryption, recovery, failed integrity checks,
+          offline mode and simulated private sync. This is a personal evaluation
+          build without independent certification. For sensitive production
+          work, obtain an independent review of the release, hosting origin,
+          access rules and recovery process.
+        </p>
+        <p>
+          <b>If a secret leaks</b>, lock the app, revoke the token and restrict
+          repository access. If either unlock secret may have leaked, create a
+          new vault with fresh secrets on a clean device. Old snapshots can
+          still be opened with the old secret.
+        </p>
+      </section>
+      <section id="portable">
+        <h2>Unlock and transfer · v1.6</h2>
+        <p>
+          Enable the vault, then choose
+          <b>Settings → Unlock &amp; transfer → Set up passkey</b>. Enter the
+          vault passphrase and complete both system prompts. When locked, choose
+          <b>Unlock with passkey</b>. Biometrics or a PIN depend on your
+          platform. Use HTTPS or localhost. This requires WebAuthn PRF support.
+          A failed setup can leave an unused credential in your provider.
+        </p>
+        <p>
+          The browser stores a credential ID, random salt and a wrapped vault
+          key locally. Device verification releases a PRF result used to unwrap
+          the key. This adds another unlock method. Passkey providers can sync
+          credentials. Keep the passphrase and recovery key safe. Remove local
+          unlock in the same panel and delete the credential in your provider if
+          retiring it. No transfer includes that local binding.
+        </p>
+        <p>
+          To copy the active encrypted project, use <b>Share encrypted vault</b> with a trusted
+          destination, or <b>Download for transfer</b> if file sharing is
+          unavailable. Choose Restore backup on the other device and verify it
+          locally. Send unlock secrets separately. This explicit action creates
+          a copy outside the PWA. There is no background transfer or pairing
+          service.
+        </p>
+        <p>
+          Use <b>Explore</b> to present the model on a phone. Drag to pan, pinch
+          to zoom, tap a component or select it by name. Fit shows the full map.
+          Back to editor returns to the drawing.
+        </p>
+      </section>
+      <section id="analysis">
+        <h2>Impact and failure analysis · v1.3</h2>
+        <p>
+          Open <b>Explore</b> beside Docs. The diagram is a read-only projection
+          of the last valid model. Choose a view and select a component. An
+          arrow A → B means A depends on B for this analysis. Event flow arrows
+          may have a different operational meaning. Check the direction before
+          drawing conclusions.
+        </p>
+        <ul>
+          <li>
+            <b>Dependencies</b> follows outgoing links. <b>Impact</b> traces
+            callers in reverse. Select a path to inspect the other endpoint.
+          </li>
+          <li>
+            <b>Chaos mode</b> simulates a failed component. Select Fail selected
+            component and Next wave to highlight callers one hop at a time.
+            Reset clears the simulation. No services are contacted. Retries,
+            redundancy, timing and alternative paths are outside this model.
+          </li>
+          <li>
+            <b>Lint</b> lists circular dependencies, isolated components,
+            unspecified protocols or technology, and direct client-to-database
+            access. The count updates as valid edits reach the editor.
+          </li>
+        </ul>
+      </section>
+      <section id="views">
+        <h2>Linked views and C4 diagrams · v1.5</h2>
+        <p>
+          Technology highlights matching stacks. Data stores highlights
+          databases, queues and caches. C4 diagrams starts with the system
+          context. Select <b>Open diagram</b> to see internal containers or
+          children. Parent view takes you up one level. Boundary links include
+          external neighbours. Parallel relationships with different protocols
+          appear as Multiple.
+        </p>
+        <p>
+          In Overview, select a node and choose <b>Edit C4 hierarchy</b>. Assign
+          parent roles first. Use person or system at context level, then system
+          → container → component → code. The optional YAML fields are
+          <code>c4</code> and <code>parent</code> (the parent ID). Existing
+          projects group internal nodes under a generated system. Unassigned
+          clients and external services appear outside it. Code nodes are
+          manually modelled. These linked views use one model and one drawing.
+        </p>
+        <p>
+          <b>Apply to YAML</b> rewrites the model and can remove comments. Your
+          existing save and sync choices apply. Stable component IDs retain the
+          metadata across draw.io edits. Removing a parent detaches its
+          children. Keep YAML, the .arch bundle or the vault to preserve the
+          extra fields. Standalone XML and Mermaid are incomplete
+          representations.
+        </p>
+      </section>
+      <section id="review">
+        <h2>Security and SHB reviews · v1.4</h2>
+        <ol class="steps">
+          <li>
+            In <b>Explore → Security &amp; SHB</b>, select a component. Expand
+            Security properties to set its trust zone, owner, exposure,
+            authentication, classification, encryption at rest and transport on
+            outgoing links. Apply to YAML before changing selection or view.
+          </li>
+          <li>
+            Dashed lines cross distinct declared zones. Amber marks findings.
+            The selected node stays purple. Review unknown zones and ownership,
+            public access without confirmed authentication, cleartext links,
+            unconfirmed transport at boundaries and sensitive stores without
+            confirmed encryption. These checks use your declarations.
+          </li>
+          <li>
+            Optionally open <b>SHB controls</b> and load a local
+            <code>blueprint.json</code> with a blueprint ID in id or metadata
+            and a controls array containing unique IDs and titles. Up to 300
+            controls per blueprint, 2,000 decisions per model and 2 MB per
+            source. Pick an applicable blueprint. Desktop controls may be
+            irrelevant to a web service.
+          </li>
+          <li>
+            Expand each control, set its decision and reference evidence for met
+            or exception. Avoid secrets. Apply to YAML saves blueprint ID,
+            SHA-256 digest, decisions and evidence references. Reopen the same
+            file to view control text. Changing the digest requires confirming
+            replacement. Review references follow your GitHub sync mode.
+          </li>
+          <li>
+            <b>Export review JSON</b> downloads a readable project-wide
+            self-assessment after confirmation, including the saved control
+            decisions, owners, crossings and outstanding issues. Protect this
+            separate copy. It provides no independent compliance certification.
+          </li>
+        </ol>
+      </section>
+      <section id="fortress">
+        <h2>Security Center and key rotation</h2>
+        <p>Open Settings → Security Center. Local only blocks GitHub API calls and Peer studio. Disconnect first. Same-origin requests, browser updates and other clients remain possible. For full isolation, use your device offline after the editor is cached. Copy confirmation covers the code toolbar. It cannot police operating system shortcuts or the embedded editor.</p>
+        <p>Use Verify workspace backup to rehearse recovery. Keep a working copy and test on another profile. To change credentials, disconnect GitHub, choose Rotate vault key, unlock the old vault and enter a new unique passphrase. Store the new recovery key separately and download the independently encrypted file. Cancel here to keep using your existing local vault, or confirm replacement and unlock again. Relink your passkey and use a separate private sync destination. Old files still open with the old secrets.</p>
+        <p>Local activity lists up to 100 encrypted workspace changes. A restore or rotation starts a new log. An older valid database can be replayed. Browser storage cannot guarantee physical erasure.</p>
+      </section>
+      <section id="transfer">
+        <h2>Move or verify a whole workspace</h2>
+        <ol class="steps">
+          <li>Enable the vault and wait for <b>Encrypted locally</b>. Save changes to your settings first. Choose <b>Settings → Export workspace</b> to download one <code>.diworkspace</code> file. Keep the passphrase and recovery key separate from the file.</li>
+          <li>Choose <b>Settings → Import workspace</b>. Select a trusted file and enter the original passphrase or select <b>Use recovery key</b>. Verification works offline. Check the project, template and snapshot counts.</li>
+          <li>In an existing workspace or a session with edits, verification stops without writing anything. To restore, open the editor in a fresh browser profile or on another device. Leave GitHub disconnected. Verify again, review the optional settings, then choose <b>Restore &amp; lock</b>. Unlock again and check your projects before retiring the old device. Keep your original site data.</li>
+        </ol>
+        <p><b>Included</b> are all vault projects, the active selection, native drawings, saved drafts and attachments, personal templates, folders, tags, favorites and retained Time Machine snapshots. Settings cover lock timers, font size, whether to sync that size and the background check schedule. Applying settings requires a separate opt-in.</p>
+        <p><b>Excluded</b> are unsaved edits, live undo stacks, browser profiles, cookies, app caches, GitHub connections and tokens, device passkeys and storage permission grants. Reconnect and request persistence separately. The app cannot detect secrets you put inside a diagram or evidence file.</p>
+        <p><b>Security limits.</b> AES-256-GCM protects the records and workspace index. An isolated worker verifies the unlock secret and each record before a single local database write. The file exposes its format, vault identifier, wrapped key material, record count and approximate sizes. A weak passphrase may be guessed offline. A valid older copy can still be restored. Encryption cannot protect an unlocked device from a malicious extension or compromised publisher. Only import backups you trust.</p>
+        <p>Maximum 64 MB and 500 records including history. For larger sets, use separate project backups. <b>Encrypted backup</b> creates a single <code>.vault</code> file that can be added as a separate project to an existing vault.</p>
+      </section>
+      <section id="artwork">
+        <h2>Missing images in imported draw.io files</h2>
+        <p>The editor includes 2,102 local draw.io PNG and SVG assets, including classic locks, servers and firewalls. After updating, reopen the original drawing. Recognized image paths render offline and remain unchanged in the native XML. The light theme may still differ from Desktop.</p>
+        <p>For an unrecognized image style, open <b>Import notes</b> in the footer and choose the missing reference. Select a local PNG up to 512 × 512 pixels and 500 KB. <b>Embed PNG</b> replaces every matching reference across pages and hidden layers. The resulting drawing must fit under 4 MB. This edit can sync with a connected repository. Keep the original file.</p>
+        <p>The editor blocks remote image hosts. Private desktop libraries, unsupported shapes, HTML labels and artwork missing from the source may need to be embedded in draw.io Desktop before import. Avoid disabling the content security policy or posting a private diagram to an online converter.</p>
+      </section>
+      <section id="workspace">
+        <h2>Workspace · projects on this device</h2>
+        <p>Enable the vault, then tap the project name at the top left and choose <b>Workspace</b>. The first time you unlock a single-project vault, that diagram becomes your first project. No file migration or new credentials are needed.</p>
+        <ol>
+          <li>Choose <b>New project</b> for a blank canvas. From the project menu, <b>Import file</b> and <b>Load example</b> also add separate projects. In a temporary session these actions still replace the open diagram.</li>
+          <li>Choose <b>Organize</b>, enter a folder name and comma-separated tags, then save. Star important projects to put them first. Search matches names, folders and tags. Previews are generated locally from decrypted models. Closing the panel removes them from the page.</li>
+          <li>Disconnect GitHub and finish saving before switching or restoring. Choose <b>Open</b> on another card to switch. To delete an inactive project and all its local snapshots, choose <b>Organize → Delete</b> and confirm. This cannot be undone.</li>
+        </ol>
+        <p><b>One vault, one set of credentials.</b> Projects, folder names, tags and the timeline index are encrypted. Storage inspection can still reveal ciphertext sizes, record counts and changes. Storage estimates cover the whole origin. The same passphrase or recovery key unlocks all projects here. Keep unlock secrets private.</p>
+        <p><b><a href="#transfer">Export workspace</a></b> includes projects, templates and history. GitHub sync, single-project encrypted backups and device transfer include the active project only. Use a separate branch or repository for each project. Restoring a backup into an unlocked vault adds a project under the current vault’s credentials. In a fresh profile the backup’s credentials become the vault credentials.</p>
+        <p>Close older editor tabs before upgrading. An older version can overwrite the workspace when it saves. Clearing site data can erase every project and snapshot. Request persistence in Settings and keep independent encrypted copies of important diagrams.</p>
+      </section>
+      <section id="timeline">
+        <h2>Time Machine · local history</h2>
+        <p>After a saved change, open the project menu and choose <b>Time Machine</b>. Drag the slider from oldest to newest. The preview shows what changed <b>from the selected snapshot to today’s diagram</b>. Green marks additions, red marks removals and amber marks edits or moves. Check the text list for relationship changes and expand the comparison for YAML, layout and XML status.</p>
+        <p>Choose <b>Restore this version</b> and confirm to make that validated model current. The previous version goes into local history subject to the same limits. Restore it again to reverse the change. The timeline does not restore your editor’s undo stack, account settings or rejected drafts.</p>
+        <p>Keep up to 20 previous versions per project within a shared 16 MB limit on encoded snapshot data. Larger or older versions may be skipped. Current projects are kept separately. A keystroke that produces valid YAML can create a version. This is a short editing history. Use encrypted backups for longer retention.</p>
+      </section>
+      <section id="templates">
+        <h2>Templates and components</h2>
+        <p>Click the project name in the top left and choose <b>Templates &amp; components</b>. Preview a web application, event processing or cache-aside pattern. Choose <b>New from template</b> to start with its policies. In a temporary session this replaces the current diagram after confirmation.</p>
+        <p>To extend the current model choose a whole pattern or one component, then <b>Insert selection</b>. New shapes appear below the existing drawing. Scroll down or use Fit in Explore. The app creates unique IDs, remaps links and preserves the receiving project’s policies. A single inserted component has no parent or links.</p>
+        <p>Enable the vault to save a personal template. <b>Save current as template</b> stores an independent encrypted model and layout on this device. Native styles and SHB evidence do not carry over. Control decisions reset to unreviewed. Check the copied owner and security declarations before reuse. Choose a personal template to delete it. Personal templates stay outside project backups and GitHub sync. Inserting a template adds the selected data to the project, including its future syncs.</p>
+      </section>
+      <section id="policies">
+        <h2>Architecture policies</h2>
+        <p>In <b>Governance</b>, the <code>modeled</code> condition requires a preset or C4 role, <code>decision</code> checks for a linked accepted decision and <code>evidence</code> checks for at least one met mapping with a proof reference or digest. Use <b>Check evidence</b> separately to verify attached files.</p>
+        <p>In Inator Land → Packs, preview, append and export portable policy YAML. Component conditions also accept boolean values for <code>backup</code> (a route is recorded), <code>targets</code> (both RPO and RTO), <code>monitoring</code> and <code>priced</code>. These check declarations only.</p>
+        <p>Open the project menu and choose <b>Policies → Try starter rules</b>. Preview findings before choosing <b>Apply to YAML</b>. Use <b>Explore → Policies</b> to see affected components. To fix a missing transport declaration, choose the source under <b>Explore → Security &amp; SHB → Security properties</b>, verify the connection, set its transport and apply the edit. A protocol name alone is insufficient evidence.</p>
+        <pre><code>policies:
+  - id: SEC-001
+    name: Databases must not be public
+    target: database
+    deny:
+      exposure: internet
+    severity: critical
+  - id: SEC-002
+    name: Encrypt cross-zone traffic
+    target: boundary
+    require:
+      encryption: true
+    severity: high</code></pre>
+        <dl>
+          <div><dt>Scope</dt><dd>Use <code>component</code> for all components or target client, gateway, service, queue, database, cache or external. Use <code>relationship</code> for all links. <code>boundary</code> includes crossings and links with a missing zone.</dd></div>
+          <div><dt>Conditions</dt><dd>Use exactly one of <code>require</code> or <code>deny</code>. All fields must match a requirement. A denial triggers when all its fields match. Values are case sensitive. An unknown value can pass a denial. Require a known value when that matters.</dd></div>
+          <div><dt>Components</dt><dd>Match technology, zone, exposure, authentication, classification or atRest using values from the security form. <code>internet</code> also matches public exposure. <code>owner: true</code> requires an owner name.</dd></div>
+          <div><dt>Links</dt><dd>Match protocol, transport or an encryption boolean. True matches encrypted, false matches cleartext. Unknown transport satisfies neither requirement.</dd></div>
+          <div><dt>Severity</dt><dd>Low and medium warn. High and critical block future GitHub publication and generated documentation until corrected. Local saves and recovery exports remain available. Use lowercase severity values and up to 60 unique rules.</dd></div>
+        </dl>
+        <p>The rules live in the project YAML. <code>policies: []</code> removes them. Project editors can change them. For mandatory organizational controls, protect the base branch and enforce an independently maintained baseline during review. A change already uploading can finish.</p>
+      </section>
+      <section id="diff">
+        <h2>Visual Git diff</h2>
+        <p>Choose <b>GitHub → Compare only</b> with a private repository and a token limited to Contents read. When already connected, choose <b>GitHub → Visual Git diff</b>. Enter a branch or full 40-character commit SHA under Before. Enter a second reference under After, or leave it empty for the open diagram. <b>Load recent commits</b> suggests up to 30 revisions from the chosen branch.</p>
+        <p>Read the diagram from Before to After. Green marks additions, red marks removals, amber marks moves or edits, blue marks modified links and purple marks trust-zone changes. The list includes links and policy changes. Expand the YAML comparison for details. Changes to component IDs count as removal and addition. Upstream impact follows possible callers across the two versions. Confirm runtime consequences separately.</p>
+        <p>The comparison leaves both versions intact. Vault mode requires snapshots encrypted with this vault’s key. Readable comparison uses a temporary session. Both modes contact GitHub for the requested versions. Comparison alone does not enable writes or store credentials.</p>
+      </section>
+      <section id="pipeline">
+        <h2>Review pipeline and generated docs</h2>
+        <ol>
+          <li>Use an existing base branch in a dedicated <b>private</b> repository. Limit a short-lived token to that repository with Contents and Pull requests read and write. Open GitHub, enter the destination and choose <b>Check branch</b>.</li>
+          <li>Review any existing remote diagram. Select <b>Open a pull request automatically</b> before enabling sync. Leaving this unchecked keeps direct commits. With the vault disabled, checking a branch that already has an architecture folder offers to load its project. Back up your work first.</li>
+          <li>After a valid edit pauses for about two seconds, the app checks project policies and generates the documents locally. A new review branch and PR are created on the first change. Subsequent edits update that PR during this connection. The GitHub menu links to it.</li>
+          <li>Review and merge on GitHub. In readable mode the merged branch contains the diagram and documentation together. A merge publishes to the private repository only. No hosted documentation site, automatic merge, server job or Actions minutes are required by the app. Existing repository workflows may still run.</li>
+          <li>Disconnect and reconnect after merge, branch changes or a closed PR. Reconnecting starts a fresh review session. Check outstanding branches and PRs before reconnecting, especially after an interrupted request. A created branch may survive a failed PR request.</li>
+        </ol>
+        <p><b>Readable mode.</b> The four project files go into <code>architecture/</code>. Reserve <code>architecture/generated/</code> for the Markdown guide, SVG, PlantUML, validation JSON and STRIDE assessment. Matching generated files are overwritten on review updates. Direct commits update only the four source files and can leave previously generated docs stale. SVG and PlantUML are model views. Native styling and waypoints remain in draw.io.</p>
+        <p><b>Vault mode.</b> Only <code>diagram-inator.vault</code> goes to GitHub. The review documents are encrypted inside that file. GitHub cannot render a plaintext diff. Compare locally and regenerate documents from the unlocked model. Repository readers still see branch names, timing, file sizes and PR metadata. Other local projects, templates and snapshots stay on this device.</p>
+        <p>For offline generation choose <b>Export → Documentation (.zip)</b>. This creates readable files, including model metadata, owners and SHB evidence references. Share them only with authorized readers.</p>
+      </section>
+      <section id="stride">
+        <h2>STRIDE threat modeling</h2>
+        <p>Choose <b>Explore → STRIDE threats</b>. Select a component and expand a review prompt to see its rationale, mitigation, suggested evidence and a related ATT&amp;CK tactic. The six categories are spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.</p>
+        <p>Use <b>Exposure paths</b> to highlight a declared dependency chain from a client, external service or public component to a data store, queue or sensitive destination. The view computes one shortest directed path per reachable pair and lists the first 60. Dashed connectors cross declared trust zones. The summary distinguishes incomplete zone information.</p>
+        <p><b>Export assessment</b> produces readable JSON with the model’s security declarations, policy results, control decisions, evidence references, zone crossings, paths and STRIDE prompts. Add actual evidence under Security &amp; SHB. Never put secrets into these references. The results are design-review prompts. They cannot establish exploitability, actual network access, runtime control enforcement or compliance. Only project policy severities block publication.</p>
+      </section>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <h3>8.0.0 · Architecture Intelligence Platform</h3>
+        <p>Launch the lifecycle dashboard, package a review with checksums, compare alternatives and fire the Atom-Inator. Fixed low contrast in the Architecture policies YAML example.</p>
+        <h3>7.9.0 · Multiverse</h3>
+        <p>Run the same outage across eight scenario branches, compare impact and cost, save encrypted alternatives or promote one design.</p>
+        <h3>7.8.0 · Governance</h3>
+        <p>Preview and enforce model, ownership, decision and evidence requirements. Export a digest-linked evidence register.</p>
+        <h3>7.7.0 · Cloud discovery</h3>
+        <p>Read local AWS Config, Azure Resource Graph and Google Cloud Asset Inventory JSON and trace explicit Terraform resource dependencies.</p>
+        <h3>7.6.0 · Offline research assistant</h3>
+        <p>Search model facts with a local Wasm relevance model and optional WebGPU reranking. Inspect the sources for each answer.</p>
+        <h3>7.5.0 · Architecture handbook</h3>
+        <p>Build a script-free interactive HTML handbook with the diagram, component catalog, sequences, decisions and control references.</p>
+        <h3>7.4.0 · Revision playback</h3>
+        <p>Play or scrub local and GitHub history, inspect changes against the open model and restore a revision without rewriting history.</p>
+        <h3>7.3.0 · Device sync</h3>
+        <p>Watch a connected encrypted branch for changes and resolve concurrent edits with a three-way merge and a reviewed layout choice.</p>
+        <h3>7.2.0 · Drawing fidelity</h3>
+        <p>Capture a native page, compare its pixels against a desktop PNG and replace missing artwork locally.</p>
+        <h3>7.1.0 · Reliability lab</h3>
+        <p>Run local Wasm and model checks at three sizes and recover the previous encrypted save or latest scheduled snapshot from the unlock screen.</p>
+        <h3>7.0.0 · Universe Dom-Inator</h3>
+        <p>Launch diagram code, modeling profiles, peer review and extensions from Command Center. Fire the Universe Dom-Inator for a ten-second victory lap.</p>
+        <h3>6.9.0 · Permissioned report extensions</h3>
+        <p>Load declarative JSON reports, review requested columns, grant one run and revoke access without executing third-party code.</p>
+        <h3>6.8.0 · Peer studio</h3>
+        <p>Pair two browsers on a private LAN, verify the session and exchange reviewed proposals over encrypted WebRTC.</p>
+        <h3>6.7.0 · Modeling profiles</h3>
+        <p>Assign C4, ArchiMate, BPMN and UML presets, insert native shapes, review flow warnings and export an inventory.</p>
+        <h3>6.6.0 · Diagram code</h3>
+        <p>Import, edit, preview and apply Mermaid flowcharts and PlantUML component diagrams using a bounded subset with stable identifiers.</p>
+        <h3>6.5.0 · Accessible navigation</h3>
+        <p>Browse a paginated component index, navigate interactive maps by keyboard and use larger touch controls.</p>
+        <h3>6.4.0 · Command palette</h3>
+        <p>Use Alt + Shift + K to find tools and components, star tools or opt into unlocked vault search.</p>
+        <h3>6.3.0 · Verified recovery snapshots</h3>
+        <p>Schedule up to three encrypted local workspace copies, check every record and download a portable recovery file.</p>
+        <h3>6.2.0 · Interface preferences</h3>
+        <p>Select a theme, compact controls and keyboard shortcuts.</p>
+        <h3>6.1.0 · Browser reliability</h3>
+        <p>Add a Firefox and Chromium regression harness, reduce allocations for large dependency graphs and update tests for strict script policies.</p>
+        <h3>6.0.0 · Command Center</h3>
+        <p>Explore the active design and loaded projects, create local automation rules, approve a documentation release and launch World Domination mode.</p>
+        <h3>5.9.0 · Vault hardening</h3>
+        <p>Rotate independent workspace keys, verify backups and review encrypted local activity. Set GitHub and clipboard protections in Security Center.</p>
+        <h3>5.8.0 · Federation</h3>
+        <p>Search across loaded projects, trace dependency impact across portfolio boundaries, check shared services and copy reusable component definitions.</p>
+        <h3>5.7.0 · Three-state drift</h3>
+        <p>Save milestone copies and compare historical, desired and observed architecture. Export a directed change review and identify new findings.</p>
+        <h3>5.6.0 · Inventory imports</h3>
+        <p>Read VMware CSV, Proxmox JSON, Windows exports, custom inventories and Kubernetes ingress links. Review extracted topology before applying.</p>
+        <h3>5.4.0 · Combined failure playback</h3>
+        <p>Combine simultaneous incidents, review remaining backup routes, estimate business impact and replay recovery on a local map.</p>
+        <h3>5.3.0 · Local design review</h3>
+        <p>Ask Assistant about duplicate names, missing relationships, classification and shared backup domains. Generate a readable design review locally.</p>
+        <h3>5.2.0 · Drawing compatibility</h3>
+        <p>Compare XML structure, inspect fonts and image references, select a dark canvas and preview trusted draw.io library shapes.</p>
+        <h3>5.1.0 · Workspace recovery and offline icons</h3>
+        <p>Verify and restore encrypted workspaces, schedule background update checks and render 2,102 bundled draw.io icons offline.</p>
+        <h3>5.0.0 · World Domination</h3>
+        <p>Open Inator Land → Overview for project health and shortcuts. Generate linked documentation offline with a portable index and per-project diagrams. Project documentation now records page membership, backup routes and cross-application dependencies.</p>
+        <h3>4.9.0 · Mission-Control-Inator</h3>
+        <p>Choose dashboard metrics in Mission, compare loaded projects, sort and filter by project and export the selected columns. Save your view in project YAML. Reload vault snapshots after edits.</p>
+        <h3>4.8.0 · Knowledge-Inator</h3>
+        <p>In Knowledge, search across linked snapshots, browse adjacent components, sequences, decisions and controls, and trace evidence references. Attachments are excluded. Load linked projects through Enterprise.</p>
+        <h3>4.7.0 · Rule-Inator</h3>
+        <p>Import, preview, append and download policy packs. Check backup routes, recovery targets, monitoring and price coverage in the existing publication gate.</p>
+        <h3>4.6.1 · Device import fix</h3>
+        <p>The offline package includes the missing draw.io file dialog. Use File → Import from → Device to insert on the current canvas. Use project name → Import file to open a complete drawing including multiple pages. Browser shows legacy draw.io files and a local picker.</p>
+        <h3>4.6.0 · Cost-Inator</h3>
+        <p>In Costs, set monthly prices, then compare two equal-capacity stacks with demand growth and a one-time migration fee. Export assumptions, total spend and break-even estimates. Unpriced resources stay visible.</p>
+        <h3>4.5.0 · Discover-Inator</h3>
+        <p>Infrastructure accepts batches of YAML declarations or Terraform resource files. Combine static Ansible inventories rooted at all with playbooks to trace groups, hosts, roles, literal package and service names. Variables, commands and templates are never executed. Review names before applying.</p>
+        <h3>4.4.0 · Merge-Inator</h3>
+        <p>In Inator Land → Merge, choose a common ancestor and an incoming GitHub or vault revision, or paste two YAML files. Review drift and resolve conflicts. Components and links merge by identity. Unkeyed lists are replaced as a unit. Save the validated YAML before reconnecting a paused branch. No force pushes.</p>
+        <h3>4.3.0 · Recover-Inator</h3>
+        <p>In Inator Land → Recovery, record backup routes, failure domains and restore tests. Simulate losing a domain. Estimates compare the same surviving route against both time targets. 3-2-1-1-0 assumes one original, two backup destinations with different media, one offsite copy, one offline or immutable copy and clean recorded tests within 90 days. No backup service is contacted.</p>
+        <h3>4.2.0 · Understand-Inator</h3>
+        <p>In Inator Land → Mapping, select a cell, set its type, assign a trust zone to descendants, keep unconnected decorations drawing-only or choose a primary arrow. Preview before applying.</p>
+        <h3>4.1.0 · Multi-Verse-Inator</h3>
+        <p>Import multiple drawing pages, follow components and add cross-page model relationships in Inator Land → Pages.</p>
+        <h3>4.0.1 · Nested draw.io import and draft recovery</h3>
+        <p>Open single-page groups, tables and additional layers without flattening. Check Import notes for drawing-only details. Download a rejected draft before restoring or retry it after an upgrade.</p>
+        <h3>4.0.0 · The Tri-State Area</h3>
+        <p>Connect projects, search the component registry, trace dependencies across applications, track lifecycle and export a private offline documentation portal.</p>
+        <h3>3.9.0 · Intelligence-Inator</h3>
+        <p>Explore dependency reach, centrality, coupling, remediation priorities and security trends. Download a local language pack for offline word suggestions.</p>
+        <h3>3.8.0 · Compliance-Inator</h3>
+        <p>Map controls, review gaps, manage expiry dates and export self-assessments with optional vault evidence.</p>
+        <h3>3.6.0 · What-If-Inator</h3>
+        <p>Fork designs, compare migrations, save encrypted alternatives and selectively merge changes.</p>
+        <h3>3.5.0 · Time-Inator</h3>
+        <p>Play local and GitHub revisions, inspect security and debt trends, track component changes and restore a separate encrypted copy.</p>
+        <h3>3.4.1 · Stability and privacy</h3>
+        <p>Improved mobile navigation and large map rendering. Closing Inator Land now releases form contents.</p>
+        <h3>3.4.0 · Inator Land · Offline assistant</h3>
+        <p>Use an experimental local Wasm classifier for project questions, evidence checks and sequence drafts.</p>
+        <h3>3.3.0 · Architecture decision records</h3>
+        <p>Link decisions to components and track owners, rationale, risk, issue URLs and review dates.</p>
+        <h3>3.2.0 · Encrypted device transfers</h3>
+        <p>Match an encrypted snapshot with its sender QR, rehearse recovery and resolve competing revisions component by component.</p>
+        <h3>3.1.0 · Infrastructure import</h3>
+        <p>Preview static resource declarations and compare them with your model before applying additions.</p>
+        <h3>3.0.0 · Architecture digital twin</h3>
+        <p>Navigate profiles, relationships, sequences, security and history from one component map.</p>
+        <h3>2.9.0 · Security workbench</h3>
+        <p>Review coverage, evidence, exceptions and changes between security assessments.</p>
+        <h3>2.8.0 · Failure simulation</h3>
+        <p>Explore five outage scenarios, caller waves, standbys and retry estimates in Inator Land.</p>
+        <h3>2.7.0 · Architecture perspectives</h3>
+        <p>Switch between logical, physical, network, security, data, identity, operational and cost views.</p>
+        <h3>2.6.0 · Sequence designer</h3>
+        <p>Create and replay component-linked messages in Inator Land. Export Mermaid and PlantUML.</p>
+        <h3>2.5.0 · Architecture as code</h3>
+        <p>Added <a href="inside.html#decisions">architecture decisions</a> and build checks for source references, classifications, scenarios and generated documents. This update includes all four milestones from 2.2 through 2.5.</p>
+        <h3>2.4 · Security overlay</h3>
+        <p>Show modeled zone crossings, data sensitivity and per-message labels. Compare four <a href="inside.html#lifecycle">storage and publication modes</a>.</p>
+        <h3>2.3 · Sequence playback</h3>
+        <p>Play, pause or step through seven flows and twelve simulated alternatives, including failed saves and branch conflicts.</p>
+        <h3>2.2 · Runtime explorer</h3>
+        <p>Added a clickable, offline <a href="inside.html">runtime map</a>, source views and a downloadable project model.</p>
+        <h3>2.1.0 · STRIDE threat modeling</h3>
+        <p>Added <a href="#stride">STRIDE</a>, trust-zone checks, exposure paths and evidence prompts. This release bundles the four roadmap updates from 1.8 through 2.1 and retains support for older project files.</p>
+        <h3>2.0 · Architecture pipeline</h3>
+        <p>Added <a href="#pipeline">automatic PRs</a>, generated Markdown, PlantUML, SVG and validation reports, encrypted review bundles and offline documentation ZIP export.</p>
+        <h3>1.9 · Visual Git diff</h3>
+        <p>Compare <a href="#diff">branches, commits and the current diagram</a> locally and trace potentially affected callers.</p>
+        <h3>1.8 · Templates and policies</h3>
+        <p>Added <a href="#templates">built-in and personal patterns</a>, reusable components and <a href="#policies">YAML publication rules</a>.</p>
+        <h3>1.7.1 · Firefox animation playback</h3>
+        <p>When Firefox or your device requests reduced motion, tap the ray gun and choose <b>Play animation</b> to run the full ten-second effect once. Tap outside that button or press Escape to dismiss the still scene. Your device preferences stay unchanged. The effect also works without the newer canvas rounded-rectangle method.</p>
+        <h3>1.7.0 · Workspace, Time Machine and the Inator</h3>
+        <ul>
+          <li>Added <a href="#workspace">Workspace</a><a href="#transfer">Workspace backup</a><a href="#artwork">Missing icons</a> and <a href="#timeline">Time Machine</a>, the two remaining roadmap features. Existing encrypted project backups still open.</li>
+          <li>Added the <a href="#hardening">draw.io hardening guide</a>, including what the embedded editor can access while the vault is unlocked.</li>
+          <li>Tap the purple ray gun beside Explore. Dr. Doofenshmirtz fires the Diagram-Inator and scatters copies of your labels for ten seconds. Tap anywhere or press Escape to skip. The effect runs locally, leaves the model untouched and starts with a still scene when reduced motion is enabled.</li>
+        </ul>
+        <p>Dr. Heinz Doofenshmirtz artwork © Disney. <a href="https://en.wikipedia.org/wiki/File:Heinz_Doofenshmirtz.png" target="_blank" rel="noopener noreferrer">Artwork source</a>. Third-party artwork is excluded from the software license.</p>
+        <h3>1.6.0 · Explore and portability</h3>
+        <p>Added optional passkey unlock, encrypted device transfer and mobile presentation. Explore brought dependency analysis, failure simulation, C4 views and local security and SHB reviews together.</p>
+        <h3>Earlier releases</h3>
+        <p>Bundled draw.io and the WebAssembly graph engine, added offline installation, hardened editor loading, introduced encrypted local saves and recovery, and added optional persistent browser storage.</p>
+      </section>
+      <section id="device">
+        <h2>Device storage inside the PWA</h2>
+        <p>
+          Choose this option to edit offline without a cloud account, device
+          folder or exported diagram. The encrypted vault holds your workspace
+          in IndexedDB. Leave GitHub disconnected. The offline cache
+          holds the editor and Help.
+        </p>
+        <ol class="steps">
+          <li>
+            Open the installed app on the device where you plan to work. In
+            <b>Settings → Device storage</b>, choose
+            <b>Request persistent storage</b>. You can also request it during
+            vault setup. Your browser may decide without a prompt.
+          </li>
+          <li>
+            Check the status. <b>Persistent storage granted</b> helps protect
+            site data from eviction when space runs low. With standard storage,
+            a denied request or an unavailable check, allow for automatic
+            cleanup. Reopen Settings to check again. The permission applies to
+            this browser’s storage for the site, including other projects on the
+            same GitHub Pages hostname. Browser profiles and installed apps can
+            have separate storage.
+          </li>
+          <li>
+            <a href="#vault">Enable the vault</a>. If you want no diagram files
+            outside the PWA, select <b>Keep the only copy in this PWA</b>
+            and verify your recovery key. If you already have a vault, opening
+            Settings and requesting persistence is enough. The app leaves
+            existing encrypted saves in place.
+          </li>
+          <li>
+            Wait for <b>Offline ready</b> and a completed encrypted save. Reopen
+            offline and confirm your project is available after unlock.
+            Temporary sessions still lose edits on close, even with persistence.
+          </li>
+        </ol>
+        <p>
+          <b>Persistence cannot restore a lost vault.</b> Clearing site data,
+          removing the app or profile, device failure and browser policies can
+          still delete the only copy. A recovery key unlocks a surviving vault.
+          It cannot recreate missing data. If a loss would be unacceptable, keep
+          a separate encrypted backup. Keep the recovery key separate.
+        </p>
+      </section>
+      <section id="vault">
+        <h2>Enable the vault or migrate an older save</h2>
+        <p>
+          One vault can hold multiple projects. Check that the intended project
+          is visible, back up any other work and close all other editor tabs.
+          Disconnect readable GitHub sync first. If you already have a vault,
+          choose <b>Restore backup</b> or <b>Open GitHub vault</b> instead of
+          creating a new one.
+        </p>
+        <ol>
+          <li>
+            Choose <b>Enable vault</b> in the banner or in Settings beside Docs.
+            Use a unique passphrase of at least 14 characters. Keep the recovery
+            key in a password manager separate from the backup. Either secret
+            unlocks the project. A registered passkey may still open the local
+            vault if you lose both. It cannot unlock a standalone backup on
+            another device.
+          </li>
+          <li>
+            Download and check the encrypted <code>.vault</code> backup, or
+            choose <a href="#device">Keep the only copy in this PWA</a> and
+            accept the risk of losing site data. Paste your recovery key to
+            verify it. Confirm replacement of the browser copy. The app writes
+            the encrypted record and removes its older IndexedDB project in the
+            same transaction. Cancelling leaves the older record intact. Old
+            downloads, Git history, other tabs and system backups may still hold
+            plaintext.
+          </li>
+          <li>
+            If you downloaded a backup, verify it in a separate trusted browser
+            profile using
+            <b>Settings → Restore backup</b>. Enter your passphrase or check
+            <b>Use recovery key</b> and enter the saved key. Compare the model
+            before importing. Reopen with the backup secret in a new profile.
+          </li>
+          <li>
+            Use the lock icon when leaving. The default lock timers are five
+            idle minutes or 30 seconds in the background. The privacy cover
+            appears on hide. Browser suspension can delay timers. Locking
+            reloads the app and disconnects GitHub. Wait for Offline ready
+            before depending on offline unlocking.
+          </li>
+        </ol>
+        <p>
+          Starting another project keeps existing vault projects on this device.
+          Export a workspace backup or individual project backups. Plaintext exports, clipboard
+          copies and screenshots leave the vault. If device storage fails, keep
+          the tab open and download a recovery copy. Treat browser storage as
+          replaceable.
+        </p>
+        <p>
+          Under <b>Wasm engine</b>, run a self-test. A worker checks graph rows
+          with a two-second deadline and a 32 MiB Wasm ceiling. Startup checks
+          the application bundle and Wasm integrity. If verification fails,
+          close other tabs and retry online in a clean browser profile. Preserve
+          your site data and keep the script policy enabled.
+        </p>
+      </section>
+      <section id="sync">
+        <h2>Automatic GitHub commits</h2>
+        <p>
+          Back up your current project first. Use a trusted HTTPS site or
+          localhost in a top-level tab. Choose Connect GitHub, enter a private
+          <code>owner/repo</code>, an existing writable branch and a
+          fine-grained token limited to that repository with Contents read and
+          write. The token stays in memory until you disconnect or reload. Use
+          only a trusted build. Sync checks repository identity, privacy and
+          write access again before uploading. Confirm that all readers are
+          authorized for the full diagram, including hidden metadata.
+        </p>
+        <p>
+          <b>Vault enabled.</b> Use a dedicated private branch without a
+          readable architecture directory. The app commits one
+          <code>diagram-inator.vault</code> file containing encrypted YAML,
+          draw.io XML, Mermaid and layout. GitHub can see metadata such as times
+          and sizes. Choose which version to keep on reconnect. To open it on
+          another device choose <b>Settings → Open GitHub vault</b>, verify the
+          backup and reconnect after unlocking. No passphrase or recovery key is
+          sent to GitHub.
+        </p>
+        <p>
+          <b>Version history.</b> While connected, choose GitHub → Version
+          history to compare a recent revision with the local project. The app
+          shows changed YAML and flags layout and native XML changes. Save a
+          copy or restore the selected version as a new commit. Up to 30 commits
+          are listed. For an older revision, download its .vault from GitHub and
+          restore it from Settings.
+        </p>
+        <p>
+          <b>Vault disabled.</b> GitHub and repository readers can see all four
+          files. Check the branch before enabling sync. An existing architecture
+          folder is loaded and replaces the local project. If absent, the
+          current project initializes it. After edits pause for about two
+          seconds, the app commits the YAML, layout, XML and generated Mermaid
+          together. Select the GitHub button to check sync or disconnect.
+        </p>
+        <p>
+          In vault mode, offline edits are combined in the latest encrypted
+          local save. In a temporary session, keep the tab open until sync
+          succeeds. A connected tab retries pending changes when back online. A
+          new session requires unlocking and reconnecting. If the branch changes
+          or a request fails, sync pauses. Export your work, disconnect and
+          compare it with the branch before reconnecting. There is no automatic
+          conflict resolution or background pull.
+        </p>
+      </section>
+      <section id="files">
+        <h2>Backups and files</h2>
+        <p>
+          The vault stores an encrypted workspace per browser origin.
+          Clearing site data, private browsing and storage eviction can lose it.
+          Use one tab at a time. Prefer <code>.vault</code> backups in encrypted
+          mode. A readable <code>.arch</code> is a ZIP containing the model,
+          layout, Mermaid, native XML and a manifest. Import the bundle to
+          recover your project, or open a single .drawio or YAML file. YAML
+          alone creates a fresh layout. Use trusted files.
+        </p>
+      </section>
+      <section id="limits">
+        <h2>What the converter supports</h2>
+        <p>
+          Choose <b>project name → Import file</b> for a trusted, single- or multi-page
+          draw.io design. Keep the original file. Groups, containers, tables,
+          labels, layers and routing stay in the native XML. Review <b>Import
+          notes</b> before relying on analysis or sharing a file. Hidden layers
+          can contain private information.
+        </p>
+        <p>
+          Ordinary shapes and connected table cells become components.
+          Group frames, table structure, annotations and relative ports normally
+          stay in the drawing unless connected or explicitly marked with
+          <code>archType</code>. The first attached connector between two
+          components provides the relationship. Parallel, reverse, free-ended
+          and self-linked arrows stay in the drawing. Free ends need a point.
+          Grouping alone does not declare a C4 parent or a trust boundary.
+          Use draw.io to remove containers with children or connectors with
+          extra labels. The layout file records canvas coordinates. Native child positions stay relative to their parents.
+        </p>
+        <p>
+          Use up to 24 pages. In Inator Land → Pages, add a page, jump to a component or connect two pages. Draw.io tabs switch views. Keep page IDs stable. Cross-page links live in YAML and need a project bundle to travel with the drawing. Limits per page are 1,302 native cells including layers and labels,
+          64 levels. The whole project supports 300 modeled components and 1,000 relationships.
+          Long native labels use a 120-character preview in YAML. Editing a
+          label in YAML replaces its full native text and may change rich
+          formatting. Use a project bundle or an encrypted backup to keep the
+          drawing. YAML alone cannot recreate drawing-only details.
+          GitHub sync supports XML up to 2 MB. Remote images and online-only
+          libraries are unavailable.
+        </p>
+        <p>
+          If the embedded editor rejects a change, choose <b>Download draft</b>
+          to keep the raw, readable XML privately. <b>Retry import</b> rechecks
+          it, including a rejected draft recovered from an older vault.
+          <b>Restore diagram</b> discards those edits and reloads the last valid
+          version. Save work before closing a temporary session or updating.
+        </p>
+        <p>
+          Includes the open-source draw.io editor v33.0.9.
+          <a href="drawio/LICENSE" download>Apache license</a> ·
+          <a href="drawio/README.md" download>Upstream terms</a> ·
+          <a href="drawio/img/LICENSE" download>Asset restrictions</a>. Other
+          software notices are included in the editor HTML.
+        </p>
+      </section>
+    </main>
+  <script>// Ask only the editor's existing worker to update. Leave activation to the
+// browser so open projects, especially unsaved edits, stay on their version.
+const button = document.getElementById("checkUpdate");
+const result = document.getElementById("updateResult");
+const ready =
+  "Update ready. Back up your work, close all editor and Help tabs and installed app windows, then reopen the editor.";
+const retry =
+  "Could not check or download the update. Reconnect and try again. Keep your site data.";
+
+async function checkUpdate() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg || reg.scope !== new URL("./", location.href).href)
+    return "Open the editor online in this browser first. An installed app may have separate storage.";
+  if (!reg.waiting && !reg.installing) await reg.update();
+  const worker = reg.installing || reg.waiting;
+  if (!worker)
+    return "No pending update found for this browser. Check the editor’s storage label below.";
+  if (worker.state === "installing") {
+    result.textContent = "Downloading and verifying the editor and Help…";
+    await new Promise((resolve) => {
+      const changed = () => {
+        if (worker.state === "installing") return;
+        worker.removeEventListener("statechange", changed);
+        resolve();
+      };
+      worker.addEventListener("statechange", changed);
+      changed();
+    });
+  }
+  return worker.state === "redundant" ? retry : ready;
+}
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    result.textContent = "Checking for updates…";
+    try {
+      result.textContent = await checkUpdate();
+    } catch {
+      result.textContent = retry;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script></body>
+</html>
