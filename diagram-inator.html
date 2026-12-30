@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TpNgUDiuaT/FHSGoyksRm0RYzq+W+U8ho7ukouM8enE=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0q8oesY32/2AK+EjUn3IeQ7w+3joL+6XcTOv9LqyHTI=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1961,6 +1961,14 @@ dialog.workspace {
 .land #l-scrub{width:100%;accent-color:#6545e6}
 #l-measured,.land #l-rulePreview pre{white-space:pre-wrap;overflow-wrap:anywhere}
 
+.guide > iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  background: #f8f9fc;
+}
+
     </style>
   </head>
   <body>
@@ -1993,14 +2001,9 @@ dialog.workspace {
         </svg>
       </button>
       <button id="explore" title="Explore architecture" aria-label="Explore architecture"><b data-i="components"></b><span>Explore</span></button>
-      <a
-        href="help.html"
-        id="docs"
-        target="_blank"
-        rel="noopener"
-        title="Documentation"
-        ><b data-i="help"></b><span>Docs</span></a
-      >
+      <button id="docs" aria-label="Help" aria-haspopup="dialog" title="Documentation">
+        <b data-i="help"></b><span>Docs</span>
+      </button>
       <button id="settings" title="Settings" data-i="settings"></button>
       <button id="lock" title="Lock now" data-i="lock" hidden></button>
       <button id="status"></button>
@@ -2073,7 +2076,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-9S1n4qR/37JN6vZZPkIO55uNPZ+dE19ebsmSAVnf43I=";
+      s.integrity="sha256-hFo4R7wLGamBGaAUfdUzzYV3i9b6hYAlcH7QPXYGmIY=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
