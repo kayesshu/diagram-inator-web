@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FxFSViVX+8Nat7n8pCpn/h9mXMT/PeNU1n+0xnB7Qro=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F6C2BddHvB1M6NMcoH0y5/flpoMj7OdHR7aLx+oq3KE=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1947,6 +1947,7 @@ dialog.workspace {
 .land .station button:after{content:"↗";opacity:.65;margin-left:auto}
 @media(max-width:700px){.land .station{grid-template-columns:1fr 1fr}.land .station button{font-size:13px;padding:8px}}
 @media(max-width:480px){.land .exploreHead strong{display:none}#landJump{width:53vw;max-width:53vw}.land .cmdHead #l-universe{width:100%;justify-content:center}}
+#l-heat{max-width:100%;height:auto;border:1px solid #959cba;border-radius:8px}
 
     </style>
   </head>
@@ -2060,7 +2061,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-KYmpo40cibsNBXo2PF9wnpMXWn8P20mrlrh8VBl+da8=";
+      s.integrity="sha256-wqoK6MqypynSSQdpmgdiGZeFNa5ZWGUmjReGQkQB8lQ=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
