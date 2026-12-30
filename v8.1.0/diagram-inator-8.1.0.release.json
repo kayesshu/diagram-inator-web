@@ -1,0 +1,472 @@
+{
+  "payload": {
+    "release": "8.1.0",
+    "archive": "diagram-inator-8.1.0.zip",
+    "sha256": "476f94ad13edfabbc6e3eb1a40c0b12b907efee8c94011826189beec3306f69f",
+    "sbom": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.5",
+      "version": 1,
+      "metadata": {
+        "component": {
+          "type": "application",
+          "name": "diagram-inator",
+          "version": "8.1.0"
+        }
+      },
+      "components": [
+        {
+          "name": "draw.io",
+          "type": "application",
+          "version": "33.0.9"
+        },
+        {
+          "name": "@codemirror/autocomplete",
+          "version": "6.20.4",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/autocomplete@6.20.4"
+        },
+        {
+          "name": "@codemirror/commands",
+          "version": "6.11.2",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/commands@6.11.2"
+        },
+        {
+          "name": "@codemirror/lang-xml",
+          "version": "6.1.0",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/lang-xml@6.1.0"
+        },
+        {
+          "name": "@codemirror/lang-yaml",
+          "version": "6.1.4",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/lang-yaml@6.1.4"
+        },
+        {
+          "name": "@codemirror/language",
+          "version": "6.13.1",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/language@6.13.1"
+        },
+        {
+          "name": "@codemirror/search",
+          "version": "6.7.3",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/search@6.7.3"
+        },
+        {
+          "name": "@codemirror/state",
+          "version": "6.7.6",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/state@6.7.6"
+        },
+        {
+          "name": "@codemirror/streamparser",
+          "version": "6.0.0",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/streamparser@6.0.0"
+        },
+        {
+          "name": "@codemirror/view",
+          "version": "6.44.5",
+          "type": "library",
+          "purl": "pkg:npm/%40codemirror/view@6.44.5"
+        },
+        {
+          "name": "@esbuild/aix-ppc64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/aix-ppc64@0.28.2"
+        },
+        {
+          "name": "@esbuild/android-arm",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/android-arm@0.28.2"
+        },
+        {
+          "name": "@esbuild/android-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/android-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/android-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/darwin-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/darwin-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/darwin-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/darwin-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/freebsd-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/freebsd-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/freebsd-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-arm",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-ia32",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-ia32@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-loong64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-loong64@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-mips64el",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-mips64el@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-ppc64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-ppc64@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-riscv64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-riscv64@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-s390x",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-s390x@0.28.2"
+        },
+        {
+          "name": "@esbuild/linux-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/netbsd-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/netbsd-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/netbsd-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/openbsd-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/openbsd-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/openbsd-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/openharmony-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/sunos-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/sunos-x64@0.28.2"
+        },
+        {
+          "name": "@esbuild/win32-arm64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/win32-arm64@0.28.2"
+        },
+        {
+          "name": "@esbuild/win32-ia32",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/win32-ia32@0.28.2"
+        },
+        {
+          "name": "@esbuild/win32-x64",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/%40esbuild/win32-x64@0.28.2"
+        },
+        {
+          "name": "@fontsource-variable/inter",
+          "version": "6.0.1",
+          "type": "library",
+          "purl": "pkg:npm/%40fontsource-variable/inter@6.0.1"
+        },
+        {
+          "name": "@fontsource-variable/jetbrains-mono",
+          "version": "6.0.1",
+          "type": "library",
+          "purl": "pkg:npm/%40fontsource-variable/jetbrains-mono@6.0.1"
+        },
+        {
+          "name": "@lezer/common",
+          "version": "1.5.7",
+          "type": "library",
+          "purl": "pkg:npm/%40lezer/common@1.5.7"
+        },
+        {
+          "name": "@lezer/highlight",
+          "version": "1.2.5",
+          "type": "library",
+          "purl": "pkg:npm/%40lezer/highlight@1.2.5"
+        },
+        {
+          "name": "@lezer/lr",
+          "version": "1.4.14",
+          "type": "library",
+          "purl": "pkg:npm/%40lezer/lr@1.4.14"
+        },
+        {
+          "name": "@lezer/xml",
+          "version": "1.0.7",
+          "type": "library",
+          "purl": "pkg:npm/%40lezer/xml@1.0.7"
+        },
+        {
+          "name": "@lezer/yaml",
+          "version": "1.1.0",
+          "type": "library",
+          "purl": "pkg:npm/%40lezer/yaml@1.1.0"
+        },
+        {
+          "name": "@marijn/find-cluster-break",
+          "version": "1.0.4",
+          "type": "library",
+          "purl": "pkg:npm/%40marijn/find-cluster-break@1.0.4"
+        },
+        {
+          "name": "@typescript/typescript-aix-ppc64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-aix-ppc64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-android-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-android-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-darwin-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-darwin-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-darwin-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-darwin-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-freebsd-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-freebsd-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-freebsd-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-freebsd-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-arm",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-arm@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-loong64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-loong64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-mips64el",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-mips64el@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-ppc64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-ppc64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-riscv64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-riscv64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-s390x",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-s390x@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-linux-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-linux-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-netbsd-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-netbsd-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-netbsd-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-netbsd-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-openbsd-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-openbsd-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-openbsd-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-openbsd-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-sunos-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-sunos-x64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-win32-arm64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-win32-arm64@7.1.2"
+        },
+        {
+          "name": "@typescript/typescript-win32-x64",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/%40typescript/typescript-win32-x64@7.1.2"
+        },
+        {
+          "name": "crelt",
+          "version": "1.0.7",
+          "type": "library",
+          "purl": "pkg:npm/crelt@1.0.7"
+        },
+        {
+          "name": "esbuild",
+          "version": "0.28.2",
+          "type": "library",
+          "purl": "pkg:npm/esbuild@0.28.2"
+        },
+        {
+          "name": "fflate",
+          "version": "0.8.4",
+          "type": "library",
+          "purl": "pkg:npm/fflate@0.8.4"
+        },
+        {
+          "name": "jsqr",
+          "version": "1.4.0",
+          "type": "library",
+          "purl": "pkg:npm/jsqr@1.4.0"
+        },
+        {
+          "name": "lucide",
+          "version": "1.96.0",
+          "type": "library",
+          "purl": "pkg:npm/lucide@1.96.0"
+        },
+        {
+          "name": "qrcode-generator",
+          "version": "2.0.4",
+          "type": "library",
+          "purl": "pkg:npm/qrcode-generator@2.0.4"
+        },
+        {
+          "name": "style-mod",
+          "version": "4.1.5",
+          "type": "library",
+          "purl": "pkg:npm/style-mod@4.1.5"
+        },
+        {
+          "name": "typescript",
+          "version": "7.1.2",
+          "type": "library",
+          "purl": "pkg:npm/typescript@7.1.2"
+        },
+        {
+          "name": "w3c-keyname",
+          "version": "2.2.8",
+          "type": "library",
+          "purl": "pkg:npm/w3c-keyname@2.2.8"
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "type": "library",
+          "purl": "pkg:npm/yaml@2.9.1"
+        }
+      ]
+    }
+  },
+  "publicKey": "MCowBQYDK2VwAyEAWMQ+6pmp2HrX9N9ZVdpfdkYI4LWECv+l98KzXJIYnbY=",
+  "signature": "634Z1tgTK8gYLAx1LE9zq+F0T09UKj+oo3rlsWwrjx0ti1uwLdfvvW2cI7oSgVAuTj1ICqO8BbnNIwDTInLVCQ=="
+}
