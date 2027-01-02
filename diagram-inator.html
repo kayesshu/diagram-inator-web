@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0q8oesY32/2AK+EjUn3IeQ7w+3joL+6XcTOv9LqyHTI=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aaDpkad16krME3choixv8ZAGpW5jxNjjEVEDmJ2t/EE=' 'strict-dynamic' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -1969,6 +1969,58 @@ dialog.workspace {
   background: #f8f9fc;
 }
 
+/* A single history bar follows the active dialog so it remains keyboard accessible. */
+.navInator, .navInator > div {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+}
+.navInator {
+  flex:none;
+  padding:3px 14px;
+  background:var(--paper);
+  border-bottom:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+.navInator > div {
+  border-left:1px solid var(--border);
+  margin-left:6px;
+  padding-left:9px;
+  overflow:hidden;
+}
+.navInator > div > * {
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  min-width:0;
+  padding:0 4px;
+}
+.navInator > div > * + *::before { content:"›"; color:var(--muted); margin-right:8px; }
+.navInator [aria-current] { color:var(--ink); font-weight:600; }
+body .navInator button {
+  min-width:0; height:30px; padding:0 5px;
+  color:var(--violet); font-size:12px;
+}
+.navInator > button { flex:none; }
+.navInator > button:enabled:hover { background:#6546ea1a; }
+dialog form > .navInator {
+  position:sticky; top:-24px; z-index:4;
+  padding:4px 0;
+  margin-bottom:14px;
+  background:inherit;
+  background-color:white;
+}
+.night .navInator, .night dialog form > .navInator { background:#232633; }
+.night .navInator button { color:#c3b9ff; }
+@media(max-width:760px) {
+  .navInator { padding:2px 6px; }
+  body .navInator button { height:36px; }
+  body .navInator > button { width:36px; }
+  dialog form > .navInator { top:-18px; }
+}
+
     </style>
   </head>
   <body>
@@ -2018,6 +2070,7 @@ dialog.workspace {
         <b data-i="download"></b>Export<b data-i="down"></b>
       </button>
     </header>
+    <div id="navSlot"></div>
     <div id="storageNotice" role="status" hidden>
       <span id="storageMessage"></span>
       <button id="protect" type="button">Enable vault</button>
@@ -2076,7 +2129,7 @@ dialog.workspace {
     <script type="module">
       const s=document.createElement("script");
       s.type="module";
-      s.integrity="sha256-hFo4R7wLGamBGaAUfdUzzYV3i9b6hYAlcH7QPXYGmIY=";
+      s.integrity="sha256-JJlO8zGW0sjx7vFkB9QjHHXPfPHUsz0e7NdryfFAL8w=";
       s.src="./app.js";
       const tip=document.getElementById("startup");
       tip.textContent="Verifying the application…";
